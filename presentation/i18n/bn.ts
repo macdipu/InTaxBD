@@ -114,7 +114,7 @@ export const BN: Record<string, string> = {
   'Enter your name so we know who we are talking to.': 'নামটা লিখুন, যাতে জানি কার সাথে কথা বলছি।', 'Enter a phone number with at least 10 digits so we can reply.': 'অন্তত ১০ সংখ্যার ফোন নম্বর দিন, যাতে আমরা উত্তর দিতে পারি।',
   'This email looks incomplete. Check it or leave it empty.': 'ইমেইলটা অসম্পূর্ণ মনে হচ্ছে। দেখে নিন, অথবা ফাঁকা রাখুন।', 'Tell us briefly what you need to file.': 'সংক্ষেপে বলুন কী জমা দিতে চান।',
   'All rights reserved.': 'সর্বস্বত্ব সংরক্ষিত।', 'InTaxBD. All rights reserved.': 'InTaxBD. সর্বস্বত্ব সংরক্ষিত।', 'Photos or PDFs on WhatsApp are fine.': 'WhatsApp-এ ছবি বা PDF পাঠালেই চলবে।', 'Certified tax professionals, Dhaka, Bangladesh': 'সার্টিফায়েড কর পেশাজীবী, ঢাকা, বাংলাদেশ',
-  'MD. Reyad Chowdhury': 'এমডি রিয়াদ চৌধুরী', 'CEO, InTaxBD': 'সিইও, InTaxBD', 'CA Professional Level, ICAB': 'CA প্রফেশনাল লেভেল, ICAB', 'MBA & BBA (Finance, University of Dhaka)': 'MBA ও BBA (ফাইন্যান্স, ঢাকা বিশ্ববিদ্যালয়)',
+  'MD. Reyad Chowdhury': 'মোঃ রিয়াদ চৌধুরী', 'CEO, InTaxBD': 'সিইও, InTaxBD', 'CA Professional Level, ICAB': 'CA প্রফেশনাল লেভেল, ICAB', 'MBA & BBA (Finance, University of Dhaka)': 'MBA ও BBA (ফাইন্যান্স, ঢাকা বিশ্ববিদ্যালয়)',
   'Processing': 'প্রসেসিং', 'To prepare your return once documents arrive': 'কাগজ পাওয়ার পর রিটার্ন তৈরিতে', 'Clients': 'ক্লায়েন্ট', 'Individuals and businesses filed for': 'যাদের রিটার্ন আমরা জমা দিয়েছি, ব্যক্তি ও ব্যবসা',
   'Expert': 'বিশেষজ্ঞ', 'Team': 'টিম', 'CA professionals, Income Tax Practitioners (ITP), tax lawyers and accountants': 'CA, আয়কর প্র্যাকটিশনার (ITP), কর আইনজীবী ও হিসাবরক্ষক',
   'Compliance': 'কমপ্লায়েন্স', 'Filed in line with the Income Tax Act 2023': 'আয়কর আইন ২০২৩ মেনে জমা',
