@@ -29,11 +29,16 @@ const ChatBubble: React.FC<Props> = ({ waText, hide, title = 'Need help finding 
     try { localStorage.setItem(KEY, String(Date.now())); } catch { /* ignore */ }
   };
   const open = show && !hide;
+  // Tell the round chat button to step aside while this greeting is on screen.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('intaxbd:nudge', { detail: { open } }));
+    return () => { window.dispatchEvent(new CustomEvent('intaxbd:nudge', { detail: { open: false } })); };
+  }, [open]);
   const state = open ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0';
   return (
     <>
       {/* Desktop only. Phones already have the Chat button in the bottom bar. */}
-      <div className={`fixed bottom-24 right-6 z-30 hidden max-w-[290px] transition-all duration-500 motion-reduce:transition-none lg:block ${state}`}
+      <div className={`fixed bottom-6 right-6 z-30 hidden max-w-[290px] transition-all duration-500 motion-reduce:transition-none lg:block ${state}`}
         aria-hidden={!open} {...(!open ? { inert: true } : {})}>
         <div className="relative rounded-2xl rounded-br-sm border border-rule bg-surface p-4 pr-9 shadow-lg">
           <button type="button" onClick={close} aria-label="Close" className="absolute right-1.5 top-1.5 grid h-8 w-8 place-items-center rounded-full text-muted hover:bg-ink/10">

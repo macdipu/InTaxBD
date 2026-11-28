@@ -120,6 +120,7 @@ export const BN: Record<string, string> = {
   'Compliance': 'কমপ্লায়েন্স', 'Filed in line with the Income Tax Act 2023': 'আয়কর আইন ২০২৩ মেনে জমা',
 
   // ---- Widgets
+  'Prefer a call? We will call you back.': 'কল পছন্দ করেন? আমরা আপনাকে কল করব।', 'Your phone number': 'আপনার ফোন নম্বর', 'Call me': 'কল করুন',
   'Tax experts on WhatsApp': 'WhatsApp-এ কর বিশেষজ্ঞ', 'Assalamu alaikum! Welcome to InTaxBD. How can we help with your income tax return?': 'আসসালামু আলাইকুম! InTaxBD-তে স্বাগতম। আপনার আয়কর রিটার্নে কীভাবে সাহায্য করতে পারি?',
   'How much will my tax return cost?': 'আমার রিটার্নের খরচ কত পড়বে?', 'Which documents do I need?': 'আমার কী কী কাগজ লাগবে?', 'I am a freelancer with foreign income.': 'আমি বিদেশি আয়ের ফ্রিল্যান্সার।',
   'Can you file before the deadline?': 'শেষ তারিখের আগে কি জমা দিতে পারবেন?', 'Type your message…': 'আপনার মেসেজ লিখুন…', 'Type your message': 'আপনার মেসেজ লিখুন', 'Send message': 'মেসেজ পাঠান',

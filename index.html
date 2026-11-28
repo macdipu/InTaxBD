@@ -3,10 +3,52 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>InTaxBD - Income Tax Return Filing in Bangladesh</title>
-    <meta name="description" content="File your Bangladesh income tax return for assessment year 2026-27. Clear fees, 48-hour preparation, and support for individuals, freelancers, NRBs and businesses." />
+    <title>Income Tax Return Filing in Bangladesh | File in 48 Hours | InTaxBD</title>
+    <meta name="description" content="File your Bangladesh income tax return for assessment year 2026-27 with CA professionals and Income Tax Practitioners (ITP). Clear fees from 1,500 Tk, 48-hour preparation, for individuals, freelancers, NRBs and businesses." />
+    <link rel="canonical" href="https://intaxbd.online/" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="InTaxBD" />
+    <meta property="og:locale" content="en_BD" />
+    <meta property="og:url" content="https://intaxbd.online/" />
+    <meta property="og:title" content="Income Tax Return Filing in Bangladesh | File in 48 Hours | InTaxBD" />
+    <meta property="og:description" content="File your Bangladesh income tax return for assessment year 2026-27 with CA professionals and Income Tax Practitioners (ITP). Clear fees from 1,500 Tk, 48-hour preparation." />
+    <meta property="og:image" content="https://intaxbd.online/icon-512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Income Tax Return Filing in Bangladesh | InTaxBD" />
+    <meta name="twitter:description" content="File your Bangladesh income tax return in 48 hours. Clear fees, CA professionals and ITPs." />
+    <meta name="twitter:image" content="https://intaxbd.online/icon-512.png" />
+    <meta name="geo.region" content="BD-C" />
+    <meta name="geo.placename" content="Dhaka" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AccountingService",
+      "name": "InTaxBD",
+      "url": "https://intaxbd.online/",
+      "logo": "https://intaxbd.online/icon-512.png",
+      "image": "https://intaxbd.online/icon-512.png",
+      "description": "Income tax return filing, VAT, company registration (RJSC) and compliance services in Bangladesh by CA professionals, Income Tax Practitioners (ITP) and income tax lawyers.",
+      "telephone": "+8801717170575",
+      "email": "intaxbd.ca@gmail.com",
+      "priceRange": "Tk 1,500 - Tk 25,000",
+      "areaServed": { "@type": "Country", "name": "Bangladesh" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+      "founder": { "@type": "Person", "name": "MD. Reyad Chowdhury", "jobTitle": "CEO" },
+      "knowsLanguage": ["bn", "en"],
+      "makesOffer": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Individual income tax return filing" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Business and company tax services" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "VAT return" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RJSC return and company registration" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Financial statements preparation and internal audit" } }
+      ]
+    }
+    </script>
     <meta name="theme-color" content="#F3F5F8" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#090F1C" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -22,32 +64,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Theme tokens: taken from the InTaxBD logo (navy, check-mark green, charcoal) -->
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              paper: 'rgb(var(--c-paper) / <alpha-value>)',
-              surface: 'rgb(var(--c-surface) / <alpha-value>)',
-              ink: 'rgb(var(--c-ink) / <alpha-value>)',
-              muted: 'rgb(var(--c-muted) / <alpha-value>)',
-              rule: 'rgb(var(--c-rule) / <alpha-value>)',
-              brand: { DEFAULT: 'rgb(var(--c-brand) / <alpha-value>)', deep: 'rgb(var(--c-brand-deep) / <alpha-value>)' },
-              leaf: { DEFAULT: 'rgb(var(--c-leaf) / <alpha-value>)', deep: 'rgb(var(--c-leaf-deep) / <alpha-value>)' },
-              night: 'rgb(var(--c-night) / <alpha-value>)',
-            },
-            fontFamily: {
-              display: ['"Bricolage Grotesque"', 'sans-serif'],
-              sans: ['"Public Sans"', 'sans-serif'],
-            },
-          },
-        },
-      }
-    </script>
 
     <style>
       :root {
@@ -75,6 +92,40 @@
       .confetti { position: absolute; top: 0; left: var(--x); width: 8px; height: 12px; border-radius: 2px; opacity: 0; transform: rotate(var(--r)); animation: confetti-fall 1.4s var(--d) ease-out forwards; }
       @keyframes confetti-fall { 0% { opacity: 1; transform: translateY(-10px) rotate(var(--r)); } 100% { opacity: 0; transform: translateY(160px) rotate(calc(var(--r) + 360deg)); } }
       @media (prefers-reduced-motion: reduce) { .confetti { display: none; } }
+      /* Logo arrow as mouse cursor (generated from presentation/logo/cursor.ts) */
+      /*CURSOR_CSS*/
+
+      /* Live logo cursor (presentation/components/widgets/CursorFx.tsx). Falls back to the static cursor above. */
+      html.cursor-fx, html.cursor-fx * { cursor: none !important; }
+      html.cursor-fx input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]),
+      html.cursor-fx textarea, html.cursor-fx [contenteditable="true"] { cursor: text !important; }
+      .cur { position: fixed; left: 0; top: 0; z-index: 2147483647; pointer-events: none; opacity: 0; will-change: transform; transition: opacity .15s; }
+      .cur--on { opacity: 1; }
+      .cur--text { opacity: 0 !important; }
+      .cur-body { transition: transform .18s var(--ease-stamp); }
+      .cur svg path { stroke: rgb(var(--c-surface)); stroke-width: 26; stroke-linejoin: round; paint-order: stroke fill; }
+      .cur .cur-x { fill: var(--logo-dark); }
+      .cur .cur-check { fill: var(--logo-green); }
+      .cur .cur-arrow path { fill: var(--logo-blue); }
+      .cur .cur-arrow, .cur .cur-check { transform-box: view-box; }
+      .cur .cur-arrow { transform-origin: 1204px 342px; }
+      /* over something clickable: grows, arrow bobs along its own direction, check ticks in */
+      .cur--hover .cur-body { transform: scale(1.2); }
+      .cur--hover .cur-arrow { animation: cur-bob .9s ease-in-out infinite; }
+      .cur--hover .cur-check { animation: cur-pop .35s var(--ease-stamp) both; }
+      /* pressed: squish, then the arrow launches */
+      .cur--down .cur-body { transform: scale(.82); }
+      .cur--click .cur-arrow { animation: cur-launch .55s var(--ease-out) both; }
+      @keyframes cur-bob { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(34px, -46px); } }
+      @keyframes cur-pop { from { transform: scale(.6); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+      @keyframes cur-launch {
+        0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+        45%  { opacity: 0; transform: translate(150px, -200px) scale(1.15); }
+        46%  { opacity: 0; transform: translate(-99px, 105px) scale(.5); }
+        100% { opacity: 1; transform: translate(0, 0) scale(1); }
+      }
+      @media (prefers-reduced-motion: reduce) { .cur *, .cur-body { animation: none !important; transition: none !important; } }
+
       /* App-like feel on touch devices */
       html { -webkit-text-size-adjust: 100%; }
       * { -webkit-tap-highlight-color: transparent; }
@@ -393,72 +444,60 @@
       }
 
       /* ---------- Animated logo ----------
-         Five layers cut from the logo, stacked on one 1974x657 canvas.
+         Pure SVG, five parts on one 1974x657 canvas (see presentation/logo/logoSvg.ts).
          Build order tells the brand story: name is written, the x lands,
          the green check is ticked, and the blue arrow launches upward. */
       :root {
         --ease-out: cubic-bezier(.22, 1, .36, 1);
         --ease-in-out: cubic-bezier(.65, 0, .35, 1);
         --ease-stamp: cubic-bezier(.34, 1.56, .64, 1);
+        --logo-blue: #0d3f80; --logo-dark: #3f3f3d; --logo-green: #8bba36;
       }
-      .ilogo {
-        position: relative;
-        display: block;
-        aspect-ratio: 1974 / 657;
-      }
-      .ilogo > img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        user-select: none;
-        pointer-events: none;
-      }
-      .ilogo .l-arrow { transform-origin: 61% 52%; }
+      html.dark { --logo-blue: #6f9dff; --logo-dark: #d5dbe6; --logo-green: #9bd04a; }
+      .ilogo { position: relative; display: block; aspect-ratio: 1974 / 657; user-select: none; }
+      .ilogo > svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+      .ilogo .l-letters, .ilogo .l-arrow { fill: var(--logo-blue); }
+      .ilogo .l-x, .ilogo .l-bd { fill: var(--logo-dark); }
+      .ilogo .l-check { fill: var(--logo-green); }
+      .ilogo .mk-letters, .ilogo .mk-check { stroke-dasharray: 1; stroke-dashoffset: 0; }
+      .ilogo g { transform-box: view-box; }
+      .ilogo .l-arrow { transform-origin: 1204px 342px; }
 
-      @keyframes il-write {
-        0%   { clip-path: inset(0 97% 0 0); }
-        75%  { clip-path: inset(0 49% 0 0); }
-        100% { clip-path: inset(0 0 0 0); }
+      @keyframes sl-bob {
+        0%, 100% { transform: translate(0, 0); }
+        50%      { transform: translate(24px, -33px); }
       }
-      @keyframes il-rise {
-        from { opacity: 0; transform: translateY(32%); }
+      @keyframes sl-write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+      @keyframes sl-rise {
+        from { opacity: 0; transform: translateY(210px); }
         to   { opacity: 1; transform: translateY(0); }
       }
-      @keyframes il-tick {
-        from { clip-path: inset(0 50% 0 49.5%); }
-        to   { clip-path: inset(0 28% 0 49.5%); }
-      }
-      @keyframes il-arrow-in {
-        0%   { opacity: 0; transform: translate(-5%, 16%) scale(.5); }
-        60%  { opacity: 1; transform: translate(1%, -4%) scale(1.06); }
+      @keyframes sl-arrow-in {
+        0%   { opacity: 0; transform: translate(-99px, 105px) scale(.5); }
+        60%  { opacity: 1; transform: translate(20px, -26px) scale(1.06); }
         100% { opacity: 1; transform: translate(0, 0) scale(1); }
-      }
-      @keyframes il-bob {
-        0%, 100% { transform: translate(0, 0); }
-        50%      { transform: translate(1.2%, -5%); }
       }
       /* Hover: arrow flies off up-right and reloads from the check */
-      @keyframes il-launch {
+      @keyframes sl-launch {
         0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-        40%  { opacity: 0; transform: translate(6%, -22%) scale(1.1); }
-        41%  { opacity: 0; transform: translate(-5%, 16%) scale(.5); }
-        80%  { opacity: 1; transform: translate(.6%, -3%) scale(1.04); }
+        40%  { opacity: 0; transform: translate(118px, -145px) scale(1.1); }
+        41%  { opacity: 0; transform: translate(-99px, 105px) scale(.5); }
+        80%  { opacity: 1; transform: translate(12px, -20px) scale(1.04); }
         100% { opacity: 1; transform: translate(0, 0) scale(1); }
       }
 
-      .ilogo--intro .l-letters { animation: il-write .75s var(--ease-out) .1s both; }
-      .ilogo--intro .l-x       { animation: il-rise .5s var(--ease-out) .5s both; }
-      .ilogo--intro .l-bd      { animation: il-rise .5s var(--ease-out) .6s both; }
-      .ilogo--intro .l-check   { animation: il-tick .42s var(--ease-in-out) .9s both; }
-      .ilogo--intro .l-arrow   { animation: il-arrow-in .55s var(--ease-stamp) 1.2s both; }
+      .ilogo--intro .mk-letters { animation: sl-write .75s var(--ease-out) .1s both; }
+      .ilogo--intro .l-x        { animation: sl-rise .5s var(--ease-out) .5s both; }
+      .ilogo--intro .l-bd       { animation: sl-rise .5s var(--ease-out) .6s both; }
+      .ilogo--intro .mk-check   { animation: sl-write .42s var(--ease-in-out) .9s both; }
+      .ilogo--intro .l-arrow    { animation: sl-arrow-in .55s var(--ease-stamp) 1.2s both; }
 
       @media (hover: hover) {
-        .ilogo-link:hover .l-arrow { animation: il-launch .75s var(--ease-out); }
-        .ilogo-link:hover .l-check { animation: il-tick .4s var(--ease-in-out) .05s both; }
+        .ilogo-link:hover .l-arrow  { animation: sl-launch .75s var(--ease-out); }
+        .ilogo-link:hover .mk-check { animation: sl-write .4s var(--ease-in-out) .05s both; }
       }
-      .ilogo-link:focus-visible .l-arrow { animation: il-launch .75s var(--ease-out); }
-      .ilogo-link:focus-visible .l-check { animation: il-tick .4s var(--ease-in-out) .05s both; }
+      .ilogo-link:focus-visible .l-arrow  { animation: sl-launch .75s var(--ease-out); }
+      .ilogo-link:focus-visible .mk-check { animation: sl-write .4s var(--ease-in-out) .05s both; }
       .ilogo-link:active .ilogo { transform: scale(.97); }
       .ilogo-link .ilogo { transition: transform .12s var(--ease-out); }
 
@@ -479,8 +518,8 @@
         transition: transform .5s var(--ease-out);
       }
       #boot .l-arrow {
-        animation: il-arrow-in .55s var(--ease-stamp) 1.2s both,
-                   il-bob 1.4s ease-in-out 1.9s infinite;
+        animation: sl-arrow-in .55s var(--ease-stamp) 1.2s both,
+                   sl-bob 1.4s ease-in-out 1.9s infinite;
       }
       #boot .boot-bar {
         margin: 28px auto 0;
@@ -502,7 +541,7 @@
       html.boot-done #boot .boot-inner { transform: translateY(-14px) scale(.96); }
 
       @media (prefers-reduced-motion: reduce) {
-        .ilogo > img, #boot .l-arrow, #boot .boot-bar > span { animation: none !important; }
+        .ilogo svg *, #boot .l-arrow, #boot .boot-bar > span { animation: none !important; }
         #boot .boot-bar { display: none; }
       }
 
@@ -532,17 +571,25 @@
     <!-- Boot loader: plain HTML so it shows before the app's JS arrives. Removed by index.tsx. -->
     <div id="boot" role="status" aria-label="Loading InTaxBD">
       <div class="boot-inner">
-        <span class="ilogo ilogo--intro" aria-hidden="true">
-          <img class="l-letters" src="/assets/png/logo-layers/letters.webp" alt="" />
-          <img class="l-x" src="/assets/png/logo-layers/x.webp" alt="" />
-          <img class="l-bd" src="/assets/png/logo-layers/bd.webp" alt="" />
-          <img class="l-check" src="/assets/png/logo-layers/check.webp" alt="" />
-          <img class="l-arrow" src="/assets/png/logo-layers/arrow.webp" alt="" />
-        </span>
+        <span class="ilogo ilogo--intro" aria-hidden="true"><!--LOGO_SVG--></span>
         <div class="boot-bar" aria-hidden="true"><span></span></div>
       </div>
     </div>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Crawler and no-JS fallback. React replaces this when the app starts. -->
+      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">
+        <h1>Income tax return filing in Bangladesh, in 48 hours</h1>
+        <p>InTaxBD helps individuals, freelancers, NRBs and businesses file their income tax return for assessment year 2026-27. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers prepare your return, confirm the figures with you and submit to the NBR. Fees start at 1,500 Tk.</p>
+        <ul>
+          <li>Individual tax return: salaried employees, professionals, NRBs</li>
+          <li>Business tax: proprietorship, partnership, company</li>
+          <li>VAT return, RJSC return, company registration</li>
+          <li>Financial statements, internal audit, SOP development</li>
+          <li>Training on tax, VAT and regulatory compliance</li>
+        </ul>
+        <p><a href="/calculator">Free income tax calculator for Bangladesh</a> · Call 01717170575 · intaxbd.ca@gmail.com</p>
+      </main>
+    </div>
   <script type="module" src="/index.tsx"></script>
 </body>
 </html>

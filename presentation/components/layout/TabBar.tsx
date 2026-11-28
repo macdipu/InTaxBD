@@ -3,6 +3,7 @@ import { Home as HomeIcon, BadgePercent, Calculator, FileText, MessageCircle } f
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { scrollToId } from './Navbar';
 import { openChat } from '../widgets/ChatSheet';
+import { isCalcPath, navigate, linkClick } from '../../router';
 
 // Native-app style bottom navigation for phones and tablets.
 const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }) => {
@@ -10,14 +11,14 @@ const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }
   const tabs = [
     { id: 'home', label: 'Home', icon: HomeIcon },
     { id: 'pricing', label: 'Fees', icon: BadgePercent },
-    { id: 'calc', label: 'Calculate', icon: Calculator, href: '#/calculator' },
+    { id: 'calc', label: 'Calculate', icon: Calculator, href: '/calculator' },
     { id: 'documents', label: 'Papers', icon: FileText },
   ];
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
     // On the calculator page these tabs go back to the landing page and scroll to the section.
-    if (window.location.hash.startsWith('#/calculator')) {
-      window.location.hash = `#${id}`;
+    if (isCalcPath()) {
+      navigate(`/#${id}`);
       return;
     }
     if (id === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -38,7 +39,7 @@ const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }
             const on = active === id;
             return (
               <li key={id}>
-                <a href={href ?? `#${id}`} onClick={href ? undefined : (e) => go(e, id)} aria-current={on ? 'page' : undefined}
+                <a href={href ?? `#${id}`} onClick={href ? linkClick(href) : (e) => go(e, id)} aria-current={on ? 'page' : undefined}
                   className={`tab relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-[22px] text-[11px] transition-colors ${on ? 'font-bold text-brand' : 'font-medium text-muted'}`}>
                   <Icon className={`h-[22px] w-[22px] transition-transform duration-300 ${on ? '-translate-y-px scale-110' : ''}`} strokeWidth={on ? 2.4 : 1.8} aria-hidden="true" />
                   {label}

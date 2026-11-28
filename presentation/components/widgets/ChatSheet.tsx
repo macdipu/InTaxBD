@@ -19,6 +19,7 @@ const QUICK = [
 const ChatSheet: React.FC = () => {
   const contact = ContentRepository.getContact();
   const [open, setOpen] = useState(false);
+  const [nudge, setNudge] = useState(false);
   const [typing, setTyping] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [draft, setDraft] = useState('');
@@ -41,8 +42,13 @@ const ChatSheet: React.FC = () => {
       if (d) setDraft(d);
       setOpen(true);
     };
+    const onNudge = (e: Event) => setNudge(Boolean((e as CustomEvent<{ open: boolean }>).detail?.open));
     window.addEventListener('intaxbd:chat', onOpen);
-    return () => window.removeEventListener('intaxbd:chat', onOpen);
+    window.addEventListener('intaxbd:nudge', onNudge);
+    return () => {
+      window.removeEventListener('intaxbd:chat', onOpen);
+      window.removeEventListener('intaxbd:nudge', onNudge);
+    };
   }, []);
 
   useEffect(() => {
@@ -88,7 +94,7 @@ const ChatSheet: React.FC = () => {
     <>
       {/* Desktop launcher (phones use the Chat tab in the bottom bar) */}
       <button type="button" onClick={() => setOpen(true)} aria-label="Open chat"
-        className={`fixed bottom-6 right-6 z-[55] hidden h-14 w-14 place-items-center rounded-full bg-leaf text-ink shadow-[0_5px_0_0_#4a7f12] transition-all active:translate-y-[3px] active:shadow-[0_2px_0_0_#4a7f12] lg:grid ${open ? 'pointer-events-none scale-75 opacity-0' : 'scale-100 opacity-100'}`}>
+        className={`fixed bottom-6 right-6 z-[55] hidden h-14 w-14 place-items-center rounded-full bg-leaf text-ink shadow-[0_5px_0_0_#4a7f12] transition-all active:translate-y-[3px] active:shadow-[0_2px_0_0_#4a7f12] lg:grid ${open || nudge ? 'pointer-events-none scale-75 opacity-0' : 'scale-100 opacity-100'}`}>
         <MessageCircle className="h-6 w-6" aria-hidden="true" />
       </button>
       <div className={`fixed inset-0 z-[60] bg-ink/50 transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`} onClick={() => setOpen(false)} aria-hidden="true" />

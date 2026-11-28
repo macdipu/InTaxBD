@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { translateBn } from './bn';
+import { track } from '../analytics';
 
 export type Lang = 'en' | 'bn';
 
@@ -53,6 +54,7 @@ export const LangProvider: React.FC<{ children: React.ReactNode }> = ({ children
   useEffect(() => { document.documentElement.lang = lang === 'bn' ? 'bn' : 'en'; }, [lang]);
   const setLang = (l: Lang) => {
     setLangState(l);
+    track('language_switch', { lang: l });
     try { localStorage.setItem('intaxbd-lang', l); } catch { /* ignore */ }
   };
   const t = (k: string, fallback?: string) => (dict[lang] as Record<string, string>)[k] ?? fallback ?? (dict.en as Record<string, string>)[k] ?? k;
@@ -85,7 +87,6 @@ const useDomTranslate = (lang: Lang) => {
   useEffect(() => {
     const textOrig = new Map<Text, { en: string; bn: string }>();
     const attrOrig = new Map<Element, Record<string, { en: string; bn: string }>>();
-    const originalTitle = document.title;
     let busy = false;
 
     const doText = (node: Text) => {
@@ -128,7 +129,6 @@ const useDomTranslate = (lang: Lang) => {
     };
 
     if (lang !== 'bn') return;
-    document.title = 'InTaxBD - বাংলাদেশে আয়কর রিটার্ন জমা';
     const run = (fn: () => void) => { busy = true; try { fn(); } finally { busy = false; } };
     run(() => walk(document.body));
     const mo = new MutationObserver((muts) => {
@@ -147,7 +147,6 @@ const useDomTranslate = (lang: Lang) => {
       mo.disconnect();
       textOrig.forEach((rec, node) => { if (node.isConnected && node.data === rec.bn) node.data = rec.en; });
       attrOrig.forEach((rec, el) => Object.entries(rec).forEach(([a, r]) => { if (el.getAttribute(a) === r.bn) el.setAttribute(a, r.en); }));
-      document.title = originalTitle;
     };
   }, [lang]);
 };

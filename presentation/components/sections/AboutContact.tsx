@@ -20,6 +20,29 @@ const validate = (f: Record<FormKey, string>): Errors => {
   return e;
 };
 
+const CallBack: React.FC = () => {
+  const contact = ContentRepository.getContact();
+  const [num, setNum] = useState('');
+  const ok = num.replace(/\D/g, '').length >= 10;
+  return (
+    <form
+      className="mt-8 rounded-xl border border-white/20 bg-white/5 p-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!ok) return;
+        window.open(`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello InTaxBD, please call me back on ${num.trim()}.`)}`, '_blank', 'noopener');
+      }}
+    >
+      <label htmlFor="cb-phone" className="block font-display text-lg font-semibold tracking-tight">Prefer a call? We will call you back.</label>
+      <div className="mt-3 flex gap-2">
+        <input id="cb-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="Your phone number" value={num} onChange={(e) => setNum(e.target.value)}
+          className="min-w-0 flex-1 rounded-md border border-white/25 bg-white/5 px-4 py-3 text-[16px] text-white placeholder:text-white/40 outline-none focus:border-white/50" />
+        <Button type="submit" variant="accent" disabled={!ok} className="shrink-0 disabled:opacity-50">Call me</Button>
+      </div>
+    </form>
+  );
+};
+
 export const About: React.FC = () => {
   const { lang } = useLang();
   const leader = ContentRepository.getLeadership();
@@ -235,6 +258,8 @@ export const Contact: React.FC = () => {
                   </a>
                 </li>
               </ul>
+
+              <CallBack />
             </div>
 
             <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-5 lg:col-span-7">

@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { MessageCircle, Info, Plus, X, HelpCircle, RotateCcw, Lightbulb } from 'lucide-react';
 import { Button } from '../components/ui/Primitives';
 import Navbar from '../components/layout/Navbar';
+import { linkClick } from '../router';
+import { track } from '../analytics';
 import { useLang } from '../i18n/lang';
 import DeadlineChip from '../components/widgets/DeadlineChip';
 import NbrNews from '../components/widgets/NbrNews';
@@ -226,6 +228,8 @@ const Calculator: React.FC = () => {
     mustFileTrigger: triggers.length > 0,
   };
   const r = calculateTax(input);
+  const used = r.totalIncome > 0;
+  useEffect(() => { if (used) track('calculator_used'); }, [used]);
   const hasIncome = r.totalIncome > 0;
   const maxBand = Math.max(1, ...r.bands.map((b) => b.tax));
 
@@ -261,7 +265,7 @@ const Calculator: React.FC = () => {
         <ol className="mt-6 flex gap-2 overflow-x-auto pb-1 text-[13px] font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {steps.map((s) => (
             <li key={s.n} className="shrink-0">
-              <a href={`#/calculator`} onClick={(e) => { e.preventDefault(); document.getElementById(`step-${s.n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+              <a href="/calculator" onClick={(e) => { e.preventDefault(); document.getElementById(`step-${s.n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
                 className="flex min-h-[40px] items-center gap-2 rounded-full border border-rule bg-surface px-3.5">
                 <span className="grid h-5 w-5 place-items-center rounded-full bg-leaf text-[12px] text-ink">{s.n}</span>{s.t}
               </a>
@@ -481,7 +485,7 @@ const Calculator: React.FC = () => {
             <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
               <MessageCircle className="h-5 w-5" aria-hidden="true" /> {t('calc.expert')}
             </Button>
-            <Button variant="outline" href="#pricing">See our fees</Button>
+            <Button variant="outline" href="/#pricing" onClick={linkClick('/#pricing')}>See our fees</Button>
           </div>
         </section>
       </main>

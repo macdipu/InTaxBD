@@ -4,12 +4,13 @@ import { Button } from '../ui/Primitives';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import AnimatedLogo from '../ui/AnimatedLogo';
 import ThemeToggle from '../ui/ThemeToggle';
+import { navigate } from '../../router';
 import { LangToggle, useLang } from '../../i18n/lang';
 
 const navLinks = [
   { name: 'Services', href: '#services' },
   { name: 'Pricing', href: '#pricing' },
-  { name: 'Tax calculator', href: '#/calculator' },
+  { name: 'Tax calculator', href: '/calculator' },
   { name: 'How it works', href: '#how-it-works' },
   { name: 'Documents', href: '#documents' },
   { name: 'FAQ', href: '#faq' },
@@ -99,8 +100,13 @@ const Navbar: React.FC = () => {
     e.preventDefault();
     setIsMobileOpen(false);
     // Off the landing page (e.g. on the calculator) the section does not exist: go to it via the hash.
-    if (href.startsWith('#/') || !document.getElementById(href.substring(1))) {
-      window.location.hash = href;
+    if (href.startsWith('/')) {
+      navigate(href);
+      return;
+    }
+    // Off the landing page the section does not exist: go to the landing page section.
+    if (!document.getElementById(href.substring(1))) {
+      navigate(`/${href}`);
       return;
     }
     setActiveSection(href.substring(1));
@@ -146,7 +152,7 @@ const Navbar: React.FC = () => {
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? 'true' : undefined}
                   className={`whitespace-nowrap text-[15px] transition-colors ${
-                    link.href === '#/calculator'
+                    link.href === '/calculator'
                       ? 'relative rounded-full bg-leaf px-3.5 py-1.5 font-semibold text-ink shadow-[0_3px_0_0_#4a7f12] hover:bg-[#8cc93f] active:translate-y-[2px] active:shadow-[0_1px_0_0_#4a7f12]'
                       : `py-1.5 font-medium ${isActive ? 'text-ink' : 'text-muted hover:text-ink'}`
                   }`}
@@ -238,7 +244,7 @@ const Navbar: React.FC = () => {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`flex items-center justify-between border-b border-rule py-3.5 font-display text-[28px] font-semibold tracking-tight transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
                   active ? 'text-brand' : 'text-ink'
-                } ${link.href === '#/calculator' ? 'rounded-xl bg-leaf/20 px-3' : ''} ${isMobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'}`}
+                } ${link.href === '/calculator' ? 'rounded-xl bg-leaf/20 px-3' : ''} ${isMobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'}`}
                 style={{ transitionDelay: isMobileOpen ? `${120 + i * 45}ms` : '0ms' }}
               >
                 {t('nav.' + link.name, link.name)}
