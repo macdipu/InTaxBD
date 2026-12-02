@@ -68,8 +68,8 @@ export const ContentRepository = {
 
   // Income bands people pick to tell us their range. No fees attached.
   getPricing: (): PricingTier[] => [
-    { id: 'p1', label: 'Below 4,00,000 Tk' },
-    { id: 'p2', label: '4–10 lacs Tk' },
+    { id: 'p1', label: 'Below 4,00,000 Tk', startFrom: '500 Tk' },
+    { id: 'p2', label: '4–10 lacs Tk', startFrom: '1,000 Tk' },
     { id: 'p3', label: '10–25 lacs Tk' },
     { id: 'p4', label: '25–40 lacs Tk' },
     { id: 'p5', label: '40–60 lacs Tk' },
@@ -196,6 +196,7 @@ export const ContentRepository = {
       label: 'Salaried or TIN holder',
       blurb: 'Employees and professionals with a salary or simple income',
       extras: ['Salary certificate and payslip review', 'Rebate planning for your savings'],
+      extraFrom: { 'Salary certificate and payslip review': 2, 'Rebate planning for your savings': 2 },
       from: { basic: '500 Tk' },
     },
     {
@@ -214,7 +215,9 @@ export const ContentRepository = {
       id: 'company',
       label: 'Company',
       blurb: 'Private and public limited companies',
-      extras: ['Company income tax return', 'RJSC annual return', 'VAT return', 'Financial statements'],
+      leadExtra: 'Company income tax return',
+      extras: ['RJSC annual return', 'VAT return', 'Financial statements'],
+      extraFrom: { 'RJSC annual return': 2, 'VAT return': 2, 'Financial statements': 2 },
     },
   ],
 
@@ -222,6 +225,7 @@ export const ContentRepository = {
     { id: 'basic', label: 'Basic', tagline: 'We file it online for you' },
     { id: 'standard', label: 'Standard', tagline: 'Filing plus tax certificate' },
     { id: 'complete', label: 'Complete', tagline: 'Filing plus year-round support' },
+    { id: 'custom', label: 'Custom', tagline: 'Tick only what you need' },
   ],
 
   // Rows of the comparison table. "level" is the first level (0 Basic, 1 Standard, 2 Complete) that includes it.
@@ -229,7 +233,7 @@ export const ContentRepository = {
     { label: 'Tax calculation by a qualified accountant', level: 0 },
     { label: 'Return prepared for you', level: 0 },
     { label: 'You confirm every figure', level: 0 },
-    { label: 'Filed online with the NBR', level: 0 },
+    { label: 'Filed online with the NBR', level: 0, hideFor: ['company'] },
     { label: 'Acknowledgement receipt', level: 0 },
     { label: 'Tax certificate support', level: 1 },
     { label: 'Help if the NBR sends a notice', level: 2 },

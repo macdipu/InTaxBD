@@ -29,10 +29,39 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
   const level = levels[levelIdx];
 
   const specialMessage = `Hello InTaxBD, I'm a new client and would like to ask about special pricing for my ${year.assessmentYear} return. My total income/assets is ${tier.label}. Reference (if any): `;
-  const message = `Hello InTaxBD, I am a ${type.label.toLowerCase()} and I am interested in the ${level.label} package. My total income/assets is ${tier.label}. Please share your fee for my ${year.assessmentYear} return.`;
 
   // Cell background that runs down the chosen column.
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (label: string) => setPicked((p) => (p.includes(label) ? p.filter((x) => x !== label) : [...p, label]));
+  const isCustom = level.id === 'custom';
+
+  // One table cell. In the Custom column the visitor ticks what they want; elsewhere it shows what the level includes.
+  const cell = (i: number, label: string, included: boolean) => {
+    if (levels[i].id === 'custom') {
+      const on = picked.includes(label);
+      return (
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={on}
+          aria-label={label}
+          onClick={() => { setLevelIdx(i); toggle(label); }}
+          className={`mx-auto grid h-8 w-8 place-items-center rounded-md border-2 transition-colors ${on ? 'border-leaf-deep bg-leaf-deep text-white' : 'border-ink/30 bg-surface hover:border-ink'}`}
+        >
+          {on && <Check className="h-4 w-4" strokeWidth={3} aria-hidden="true" />}
+        </button>
+      );
+    }
+    return included ? (
+      <Check className="mx-auto h-5 w-5 text-leaf-deep" strokeWidth={3} aria-label="Included" />
+    ) : (
+      <Minus className="mx-auto h-4 w-4 text-ink/25" aria-label="Not included" />
+    );
+  };
+
   const col = (i: number) => (i === levelIdx ? 'bg-leaf/10' : '');
+
+  const message = `Hello InTaxBD, I am a ${type.label.toLowerCase()} and I am interested in the ${level.label} package. My total income/assets is ${tier.label}.${isCustom ? (picked.length ? ` I need: ${picked.join(', ')}.` : ' I will tell you which services I need.') : ''} Please share your fee for my ${year.assessmentYear} return.`;
 
   return (
     <Section id="pricing">
@@ -65,7 +94,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
             <button
               key={t.id}
               type="button"
-              onClick={() => setTypeIdx(i)}
+              onClick={() => { setTypeIdx(i); setPicked([]); }}
               aria-pressed={i === typeIdx}
               className={`min-h-[44px] shrink-0 rounded-full border px-5 text-[15px] font-semibold transition-colors ${
                 i === typeIdx ? 'border-ink bg-ink text-white' : 'border-rule bg-surface text-ink hover:border-ink'
@@ -82,7 +111,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
       <div data-reveal className="mt-6 overflow-hidden rounded-2xl border border-ink bg-surface shadow-[5px_5px_0_0_#0E1B33]">
         <table className="w-full table-fixed border-collapse text-left">
           <colgroup>
-            <col className="w-[34%] sm:w-[43%]" />
+            <col className="w-[28%] sm:w-[34%]" />
             {levels.map((l) => <col key={l.id} />)}
           </colgroup>
           <thead>
@@ -103,7 +132,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
                         on ? 'bg-ink text-white' : 'bg-paper text-ink hover:bg-ink/10'
                       }`}
                     >
-                      <span className="font-display text-[14px] font-semibold leading-tight tracking-tight min-[400px]:text-base sm:text-2xl">{l.label}</span>
+                      <span className="font-display text-[14px] font-semibold leading-tight tracking-tight min-[400px]:text-[15px] sm:text-xl">{l.label}</span>
                       <span className={`mt-0.5 hidden text-[12px] font-normal leading-tight sm:block ${on ? 'text-white/70' : 'text-muted'}`}>{l.tagline}</span>
                       <span className={`mt-1.5 text-[12px] font-semibold leading-tight sm:text-[14px] ${on ? 'text-leaf' : price ? 'text-brand' : 'text-muted'}`}>
                         {price ? <span>{`From ${price}`}</span> : <span>Quoted</span>}
@@ -115,31 +144,39 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
             </tr>
           </thead>
           <tbody>
-            {features.map((f) => (
+            {type.leadExtra && (
+              <tr className="border-t border-rule">
+                <th scope="row" className="p-2.5 text-[13px] font-semibold leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{type.leadExtra}</th>
+                {levels.map((l, i) => (
+                  <td key={l.id} className={`px-1 py-3 text-center ${col(i)}`}>
+                    {cell(i, type.leadExtra!, true)}
+                  </td>
+                ))}
+              </tr>
+            )}
+            {features.filter((f) => !f.hideFor?.includes(type.id)).map((f) => (
               <tr key={f.label} className="border-t border-rule">
                 <th scope="row" className="p-2.5 text-[13px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{f.label}</th>
                 {levels.map((l, i) => (
                   <td key={l.id} className={`px-1 py-3 text-center ${col(i)}`}>
-                    {i >= f.level ? (
-                      <Check className="mx-auto h-5 w-5 text-leaf-deep" strokeWidth={3} aria-label="Included" />
-                    ) : (
-                      <Minus className="mx-auto h-4 w-4 text-ink/25" aria-label="Not included" />
-                    )}
+                    {cell(i, f.label, i >= f.level)}
                   </td>
                 ))}
               </tr>
             ))}
-            <tr className="border-t border-ink/30 bg-paper">
-              <th scope="colgroup" colSpan={levels.length + 1} className="px-3 py-2.5 text-[12px] font-semibold uppercase tracking-wide text-muted sm:px-5">
-                Plus for your type
-              </th>
-            </tr>
+            {type.extras.length > 0 && (
+              <tr className="border-t border-ink/30 bg-paper">
+                <th scope="colgroup" colSpan={levels.length + 1} className="px-3 py-2.5 text-[12px] font-semibold uppercase tracking-wide text-muted sm:px-5">
+                  Plus for your type
+                </th>
+              </tr>
+            )}
             {type.extras.map((x) => (
               <tr key={x} className="border-t border-rule">
                 <th scope="row" className="p-2.5 text-[13px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{x}</th>
                 {levels.map((l, i) => (
                   <td key={l.id} className={`px-1 py-3 text-center ${col(i)}`}>
-                    <Check className="mx-auto h-5 w-5 text-leaf-deep" strokeWidth={3} aria-label="Included" />
+                    {cell(i, x, i >= (type.extraFrom?.[x] ?? 0))}
                   </td>
                 ))}
               </tr>

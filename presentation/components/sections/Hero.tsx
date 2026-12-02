@@ -122,11 +122,22 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             <Rule className="mt-3 text-rule" delay={650} />
 
             <div className="relative pt-3" aria-live="polite">
-              <p className="text-sm text-muted">{t('fee.advisory')}</p>
-              <p className="mt-1 font-display text-[52px] font-semibold leading-none tracking-tight text-brand sm:text-6xl">
-                <Odometer value={start.amount} active={rolled} />
-              </p>
-              <p className="mt-2 text-sm text-muted"><span>{`For ${start.audience}.`}</span> <span>{t('fee.vat')}</span></p>
+              {tier.startFrom ? (
+                <>
+                  <p className="text-sm text-muted">{t('fee.advisory')}</p>
+                  <p className="mt-1 font-display text-[52px] font-semibold leading-none tracking-tight text-brand sm:text-6xl">
+                    <Odometer key={tier.startFrom} value={tier.startFrom} active={rolled} />
+                  </p>
+                  <p className="mt-2 text-sm text-muted"><span>{`For ${start.audience}.`}</span> <span>{t('fee.vat')}</span></p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-6 max-w-[62%] font-display text-[34px] font-semibold leading-tight tracking-tight text-brand sm:text-[40px]">
+                    {t('fee.call')}
+                  </p>
+                  <p className="mt-2 text-sm text-muted">{t('fee.callsub')}</p>
+                </>
+              )}
 
 
               <Stamp
