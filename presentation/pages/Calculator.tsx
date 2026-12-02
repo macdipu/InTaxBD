@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { MessageCircle, Info, Plus, X, HelpCircle, RotateCcw, Lightbulb, ArrowLeft, ArrowRight, Phone } from 'lucide-react';
+import { MessageCircle, Info, Plus, X, HelpCircle, RotateCcw, Lightbulb, ArrowLeft, Check, ArrowRight, Phone } from 'lucide-react';
 import { Button } from '../components/ui/Primitives';
 import Navbar from '../components/layout/Navbar';
 import { linkClick, withLang } from '../router';
@@ -257,8 +257,9 @@ const Calculator: React.FC = () => {
   const [triggers, setTriggers] = useState<number[]>(saved?.triggers ?? []);
   const [wealth, setWealth] = useState<string>(saved?.wealth ?? '');
   const [bigAssets, setBigAssets] = useState<boolean>(saved?.bigAssets ?? false);
-  const [view, setView] = useState<'quick' | 'full'>(saved?.view ?? 'quick');
+  const [view, setView] = useState<'start' | 'quick' | 'full'>(saved?.view ?? 'start');
   const [copied, setCopied] = useState(false);
+  const deadlineText = 'The date for individual returns this year is ' + new Date(ContentRepository.getDeadline().date + 'T12:00:00+06:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '.';
   const [rentCommercial, setRentCommercial] = useState<boolean>(saved?.rentCommercial ?? false);
   const [dependants, setDependants] = useState<number>(saved?.dependants ?? 0);
 
@@ -317,7 +318,7 @@ const Calculator: React.FC = () => {
   const message = `Hello InTaxBD, I used the tax calculator for AY ${TAX_RULES.assessmentYear}. Total income about ${tk(r.totalIncome)}, estimated tax ${tk(r.totalTax)}. Please confirm my exact tax and help me file.`;
 
   const categories: [TaxpayerCategory, string][] = [
-    ['general', 'General'], ['womanOrSenior', 'Woman or 65+'], ['disabled', 'Person with disability or third gender'], ['freedomFighter', 'War-wounded freedom fighter or July fighter (gazetted)'],
+    ['general', 'None of these'], ['womanOrSenior', 'Woman or 65+'], ['disabled', 'Person with disability or third gender'], ['freedomFighter', 'War-wounded freedom fighter or July fighter (gazetted)'],
   ];
 
   const setHead = (id: string, patch: Partial<HeadState>) => setHeads((h) => ({ ...h, [id]: { ...h[id], ...patch } }));
@@ -380,18 +381,48 @@ const Calculator: React.FC = () => {
         <p className="text-sm font-semibold text-leaf-deep">Assessment Year {TAX_RULES.assessmentYear} · Income year {TAX_RULES.incomeYear}</p>
         <h1 className="mt-2 font-display text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-5xl">{t('calc.title')}</h1>
         <p className="mt-3 text-[17px] text-muted">{t('calc.intro')}</p>
-        <div className="mt-5 hidden md:block"><DeadlineChip /></div>
-
-        <div className="mt-6 inline-flex overflow-hidden rounded-lg border border-ink/25 text-[15px] font-semibold" role="group" aria-label="Calculator type">
-          {([['quick', 'Quick estimate'], ['full', 'Full calculator']] as const).map(([id, label]) => (
-            <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id}
-              className={`min-h-[44px] px-4 ${view === id ? 'bg-ink text-white' : 'bg-surface'}`}>{label}</button>
+        <ul className="mt-4 flex flex-wrap gap-2 text-[13px] font-semibold text-ink" aria-label="Good to know">
+          {['Free', 'No sign-up', 'Your answers stay on this device'].map((c) => (
+            <li key={c} className="inline-flex items-center gap-1.5 rounded-full bg-leaf/20 px-3 py-1"><Check className="h-3.5 w-3.5 text-leaf-deep" aria-hidden="true" />{c}</li>
           ))}
-        </div>
+        </ul>
+
+        {view === 'start' && (
+          <section className="pop-in-soft mt-8" aria-labelledby="start-title">
+            <h2 id="start-title" className="font-display text-3xl font-semibold tracking-tight">How do you earn money?</h2>
+            <p className="mt-2 text-[16px] text-muted">Pick the one that fits you best. You can add more income later.</p>
+            <div className="mt-5 grid gap-3">
+              <button type="button" onClick={() => setView('quick')} className="group rounded-xl border-2 border-leaf-deep bg-leaf/10 p-5 text-left transition-colors hover:bg-leaf/20">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="font-display text-2xl font-semibold tracking-tight">I get a salary</span>
+                  <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+                <span className="mt-1 block text-[16px] text-muted">Five questions and you see your tax. Best for most employees.</span>
+                <span className="mt-3 inline-block rounded-full bg-leaf-deep px-3 py-1 text-[13px] font-semibold text-white">About 1 minute</span>
+              </button>
+              <button type="button" onClick={() => setView('full')} className="group rounded-xl border-2 border-rule bg-surface p-5 text-left transition-colors hover:border-ink/40">
+                <span className="flex items-center justify-between gap-3">
+                  <span className="font-display text-2xl font-semibold tracking-tight">I have other income</span>
+                  <ArrowRight className="h-5 w-5 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                </span>
+                <span className="mt-1 block text-[16px] text-muted">Rent, business, freelance, farming, interest, or selling gold or a flat. We guide you step by step.</span>
+                <span className="mt-3 inline-block rounded-full bg-ink/10 px-3 py-1 text-[13px] font-semibold">About 3 minutes</span>
+              </button>
+            </div>
+            <p className="mt-4 text-[15px] text-muted">Not sure? Pick the first one. You can add more income any time.</p>
+            <p className="mt-6 text-[14px] text-muted">{deadlineText}</p>
+          </section>
+        )}
+        {view !== 'start' && (
+          <button type="button" onClick={() => setView('start')} className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Start again
+          </button>
+        )}
         {view === 'quick' && <QuickTax onFull={() => setView('full')} />}
 
         {/* Progress: filled up to the current step, earlier steps can be tapped to go back */}
-        <div ref={topRef} className={`mt-8 scroll-mt-24 ${view === 'quick' ? 'hidden' : ''}`}>
+        <div ref={topRef} className={`mt-4 scroll-mt-24 ${view !== 'full' ? 'hidden' : ''}`}>
+          <p className="mb-1 text-[13px] font-semibold text-muted">{`Step ${step} of 4`}</p>
           <ol className="grid grid-cols-4 gap-1.5" aria-label="Progress">
             {steps.map((s) => (
               <li key={s.n}>
@@ -408,8 +439,8 @@ const Calculator: React.FC = () => {
         {/* Step 1 */}
         {view === 'full' && step === 1 && (
           <section className="pop-in-soft mt-6">
-            <h2 className="font-display text-3xl font-semibold tracking-tight">Tell us about you</h2>
-            <p className="mt-2 text-[16px] text-muted">Tap everything that is true. You can pick more than one.</p>
+            <h2 className="font-display text-3xl font-semibold tracking-tight">Where does your money come from?</h2>
+            <p className="mt-2 text-[16px] text-muted">Tap everything that is true. You can pick more than one. Not sure? Pick your best guess.</p>
             <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {PROFILES.map((p) => {
                 const on = profiles.includes(p.id);
@@ -423,7 +454,8 @@ const Calculator: React.FC = () => {
               })}
             </div>
 
-            <p className="mt-8 text-[16px] font-semibold">Who is filing?<Help text="The tax-free amount is higher for women, people 65 or older, people with disability and freedom fighters." /></p>
+            <p className="mt-8 text-[18px] font-semibold">Does one of these describe you?<Help text="The tax-free amount is higher for women, people 65 or older, people with disability and freedom fighters." /></p>
+            <p className="mt-1 text-[14px] text-muted">This only changes how much of your income is tax-free. Most men under 65 pick "None of these".</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {categories.map(([id, label]) => (
                 <button key={id} type="button" onClick={() => setCategory(id)} aria-pressed={category === id}
@@ -432,7 +464,13 @@ const Calculator: React.FC = () => {
                 </button>
               ))}
             </div>
-            <label className="mt-3 flex min-h-[48px] cursor-pointer items-center gap-3 text-[16px]">
+            <details className="group mt-4 rounded-xl border border-rule bg-surface" open={firstTime || dependants > 0 || undefined}>
+              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[16px] font-semibold">
+                More about you (optional)
+                <Plus className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <div className="px-4 pb-4">
+            <label className="flex min-h-[48px] cursor-pointer items-center gap-3 text-[16px]">
               <input type="checkbox" checked={firstTime} onChange={(e) => setFirstTime(e.target.checked)} className="h-5 w-5 accent-[#6FA832]" />
               This is my first time paying income tax
             </label>
@@ -447,6 +485,8 @@ const Calculator: React.FC = () => {
                 <button type="button" onClick={() => setDependants((d) => Math.min(9, d + 1))} aria-label="One more" className="grid h-11 w-11 place-items-center text-xl">+</button>
               </div>
             </div>
+              </div>
+            </details>
           </section>
         )}
 
@@ -567,6 +607,17 @@ const Calculator: React.FC = () => {
                 {r.rebate > 0 ? ` Your investments reduce the tax by ${tk(r.rebate)}.` : ''}
               </p>
             )}
+            <details className="group mt-4 rounded-xl border border-rule bg-surface print:hidden">
+              <summary className="flex min-h-[52px] cursor-pointer list-none items-center justify-between gap-3 px-4 text-[16px] font-semibold">
+                Words explained in plain language
+                <Plus className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <dl className="space-y-3 px-4 pb-4 text-[15px] leading-relaxed">
+                {GLOSSARY.map(([w, d]) => (
+                  <div key={w}><dt className="font-semibold">{w}</dt><dd className="text-muted">{d}</dd></div>
+                ))}
+              </dl>
+            </details>
             <div className="mt-4 flex flex-wrap gap-2 print:hidden">
               <button type="button" onClick={() => window.print()} className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-rule px-4 text-[15px] font-semibold hover:border-ink/40">Print or save as PDF</button>
               <button type="button" onClick={copySummary} className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-rule px-4 text-[15px] font-semibold hover:border-ink/40">{copied ? 'Copied' : 'Copy summary'}</button>
@@ -742,6 +793,14 @@ const AskCard: React.FC<{ question: string; def: HeadDef; state: HeadState; set:
     </div>
   );
 };
+
+const GLOSSARY: [string, string][] = [
+  ['Tax-free limit', 'The part of your yearly income that is not taxed at all.'],
+  ['Rebate', 'A discount on your tax when you save or invest in approved things, such as DPS, savings certificates or life insurance.'],
+  ['TIN', 'Your Taxpayer Identification Number. Every person who files needs one.'],
+  ['TDS', 'Tax that your employer or bank cuts before paying you. It counts as tax you already paid.'],
+  ['Return', 'The yearly form you send to the tax office to show your income and tax.'],
+];
 
 const Notice: React.FC<{ good?: boolean; children: React.ReactNode }> = ({ good, children }) => (
   <p className={`mt-3 rounded-lg border p-3.5 text-[15px] leading-relaxed ${good ? 'border-leaf/60 bg-leaf/10' : 'border-rule bg-surface text-muted'}`}>{children}</p>

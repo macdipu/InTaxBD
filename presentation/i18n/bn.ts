@@ -2,6 +2,23 @@
 // Brand and tax terms people say in English (TIN, TDS, VAT, NBR, WhatsApp, RJSC, ITP, CA) stay in English letters.
 // Native-speaker review recommended before launch.
 export const BN: Record<string, string> = {
+  // ---- Calculator redesign
+  'Free': 'ফ্রি', 'No sign-up': 'সাইন-আপ লাগে না', 'Your answers stay on this device': 'আপনার উত্তর এই ডিভাইসেই থাকে',
+  'How do you earn money?': 'আপনি কীভাবে আয় করেন?', 'Pick the one that fits you best. You can add more income later.': 'যেটি আপনার সবচেয়ে বেশি মেলে সেটি বেছে নিন। পরে আরও আয় যোগ করতে পারবেন।',
+  'I get a salary': 'আমি বেতন পাই', 'Five questions and you see your tax. Best for most employees.': 'পাঁচটি প্রশ্নের উত্তর দিলেই কর দেখতে পাবেন। বেশিরভাগ চাকরিজীবীর জন্য সেরা।',
+  'About 1 minute': 'প্রায় ১ মিনিট', 'I have other income': 'আমার অন্য আয়ও আছে',
+  'Rent, business, freelance, farming, interest, or selling gold or a flat. We guide you step by step.': 'ভাড়া, ব্যবসা, ফ্রিল্যান্স, কৃষি, সুদ, বা স্বর্ণ বা ফ্ল্যাট বিক্রি। আমরা ধাপে ধাপে সাহায্য করব।',
+  'About 3 minutes': 'প্রায় ৩ মিনিট', 'Not sure? Pick the first one. You can add more income any time.': 'নিশ্চিত নন? প্রথমটি বেছে নিন। যেকোনো সময় আরও আয় যোগ করতে পারবেন।',
+  'Start again': 'আবার শুরু করুন',
+  'Where does your money come from?': 'আপনার আয় কোথা থেকে আসে?', 'Tap everything that is true. You can pick more than one. Not sure? Pick your best guess.': 'যা যা সত্যি সবগুলোতে ট্যাপ করুন। একাধিক বেছে নিতে পারেন। নিশ্চিত নন? আন্দাজে বেছে নিন।',
+  'Does one of these describe you?': 'এগুলোর কোনোটি কি আপনার ক্ষেত্রে খাটে?', 'This only changes how much of your income is tax-free. Most men under 65 pick "None of these".': 'এতে শুধু আপনার কতটা আয় করমুক্ত তা বদলায়। ৬৫ বছরের কম বয়সী বেশিরভাগ পুরুষ "এগুলোর কোনোটিই নয়" বেছে নেন।',
+  'None of these': 'এগুলোর কোনোটিই নয়', 'More about you (optional)': 'আপনার সম্পর্কে আরও (ঐচ্ছিক)',
+  'Words explained in plain language': 'কঠিন শব্দের সহজ মানে',
+  'The part of your yearly income that is not taxed at all.': 'বছরের আয়ের যে অংশে কোনো কর লাগে না।',
+  'A discount on your tax when you save or invest in approved things, such as DPS, savings certificates or life insurance.': 'অনুমোদিত খাতে সঞ্চয় বা বিনিয়োগ করলে করের উপর ছাড়, যেমন ডিপিএস, সঞ্চয়পত্র বা জীবন বিমা।',
+  'Your Taxpayer Identification Number. Every person who files needs one.': 'আপনার করদাতা শনাক্তকরণ নম্বর। রিটার্ন দিতে হলে সবার একটি লাগে।',
+  'Tax that your employer or bank cuts before paying you. It counts as tax you already paid.': 'আপনার নিয়োগকর্তা বা ব্যাংক টাকা দেওয়ার আগেই যে কর কেটে রাখে। এটি আপনার আগে দেওয়া কর হিসেবে ধরা হয়।',
+  'Return': 'রিটার্ন', 'The yearly form you send to the tax office to show your income and tax.': 'আপনার আয় ও কর দেখিয়ে প্রতি বছর কর অফিসে যে ফরম জমা দেন।',
   'Refundable deposit or advance held at year end': 'বছর শেষে থাকা ফেরতযোগ্য জামানত বা অগ্রিম',
   'Security deposit or advance rent you must give back. 10% of the balance counts as rent income (NBR guide).': 'ফেরত দিতে হবে এমন জামানত বা অগ্রিম ভাড়া। এর ১০% ভাড়া আয় হিসেবে ধরা হয় (এনবিআর নির্দেশিকা)।',
   'Non-refundable premium (salami) received': 'ফেরতযোগ্য নয় এমন প্রিমিয়াম (সালামি) পাওয়া',
@@ -464,6 +481,7 @@ export const BN: Record<string, string> = {
 const monthsBn = (s: string) => s.replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/g, (m) => MONTHS[m]);
 
 export const BN_RULES: [RegExp, (...m: string[]) => string][] = [
+  [/^Step (\d) of 4$/, (_m, a) => `ধাপ ${a.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])} / ৪`],
   // Guides and packages: text built from numbers. These must come before the generic "% on" rule.
   [/^Your taxable income is above the tax-free limit: (.+) for most people, (.+) for women and people aged 65 or more, (.+) for people with disability and freedom fighters$/, (_m, a, b, c) => `আপনার করযোগ্য আয় করমুক্ত সীমার বেশি: সাধারণ মানুষের জন্য ${a}, নারী ও ৬৫ বা তার বেশি বয়সীদের জন্য ${b}, প্রতিবন্ধী ও মুক্তিযোদ্ধাদের জন্য ${c}`],
   [/^Income tax slabs for assessment year (.+), explained$/, (_m, a) => `করবর্ষ ${a} এর আয়কর স্ল্যাব, সহজ ভাষায়`],
