@@ -16,6 +16,8 @@ const navLinks = [
   { name: 'Documents', href: '#documents' },
   { name: 'NBR news', href: '#nbr-news-section' },
   { name: 'Notice help', href: '/notice' },
+  { name: 'Business tax', href: '/corporate-tax' },
+  { name: 'Guides', href: '/guides' },
   { name: 'FAQ', href: '#faq' },
   { name: 'About', href: '#about' },
 ];

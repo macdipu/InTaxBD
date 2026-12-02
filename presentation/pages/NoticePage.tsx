@@ -18,7 +18,7 @@ const NOTICE_TYPES = [
 
 const STEPS = [
   { icon: Camera, title: 'Send a photo of the notice', body: 'On WhatsApp is fine. Send all pages if there is more than one.' },
-  { icon: FileSearch, title: 'We read it and explain it', body: 'In plain Bangla or English: what the NBR wants, what it means for you and your options. This first review is free.' },
+  { icon: FileSearch, title: 'We read it and explain it', body: 'In plain Bangla or English: what the NBR wants, what it means for you and your options. We tell you first whether this review is free.' },
   { icon: BadgeCheck, title: 'You get a fixed fee first', body: 'We quote before any work starts. Nothing happens until you agree.' },
 ];
 
@@ -44,13 +44,13 @@ const NoticePage: React.FC = () => {
           <div className="mx-auto max-w-4xl">
             <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-leaf-deep">
               NBR notice help
-              <span className="rounded-full bg-leaf px-2.5 py-0.5 text-xs font-bold text-ink">Free first review</span>
+              <span className="rounded-full bg-leaf px-2.5 py-0.5 text-xs font-bold text-ink">Free first review, if we can help</span>
             </p>
             <h1 className="mt-3 font-display text-[36px] font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl">
               Got a notice from the NBR? We read it, explain it and handle it.
             </h1>
             <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted md:text-lg">
-              Send a photo on WhatsApp. A CA, Income Tax Practitioner or income tax lawyer reads it and explains it in plain words. The first review is free. If you want us to handle it, you get a fixed fee before any work starts.
+              Send a photo on WhatsApp. A CA, Income Tax Practitioner or income tax lawyer reads it and explains it in plain words. After we read your notice, we tell you whether the first review is free. If you want us to handle it, you get a fixed fee before any work starts.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button variant="accent" href={wa}>
@@ -134,7 +134,7 @@ const NoticePage: React.FC = () => {
           <div data-reveal className="on-dark rounded-2xl bg-night p-6 text-white md:flex md:items-center md:justify-between md:gap-8 md:p-10">
             <div className="max-w-xl">
               <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight md:text-3xl">Do not wait for the deadline.</h2>
-              <p className="mt-2 text-[16px] leading-relaxed text-white/70">Send the notice today. The first review is free, and we tell you the fee before any work starts.</p>
+              <p className="mt-2 text-[16px] leading-relaxed text-white/70">Send the notice today. After we read it, we tell you whether the first review is free, and we quote any fee before work starts.</p>
             </div>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row md:mt-0 md:shrink-0">
               <Button variant="accent" href={wa}>

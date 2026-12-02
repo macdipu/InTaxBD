@@ -1,6 +1,7 @@
 import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
 import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
-import { ServiceItem, PricingTier, StartingPrice,HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
+import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
+import { getGuides as buildGuides, Guide } from '../content/guides';
 
 // This repository acts as the single source of truth for content, 
 // adhering to the "Clean Architecture" data layer principle.
@@ -183,8 +184,68 @@ export const ContentRepository = {
   getNoticeFaq: (): FaqItem[] => [
     { id: 'n1', question: 'I got a notice from the NBR. What should I do first?', answer: 'Do not ignore it. Notices carry a deadline. Send us a photo of the notice on WhatsApp as soon as you get it, so we have time to read it and prepare your reply.' },
     { id: 'n2', question: 'What do I need to send you?', answer: 'The notice itself, your TIN, your last return if you have it, and any papers the notice mentions. If you are missing something, send what you have and we will tell you what else is needed.' },
-    { id: 'n3', question: 'How much does it cost?', answer: 'Reading your notice and telling you what it means is free. If you want us to handle it, the fee depends on the notice and the work needed, and we give you a fixed fee before we start any work.' },
+    { id: 'n3', question: 'How much does it cost?', answer: 'After we read your notice, we tell you whether the first review is free. If you want us to handle it, the fee depends on the notice and the work needed, and we give you a fixed fee before we start any work.' },
     { id: 'n4', question: 'Will you explain the notice in simple words?', answer: 'Yes. We explain what the NBR is asking, what it means for you and what the options are, in Bangla or English.' },
+  ],
+
+  // Packages: pick a client type, then a level. Only add a price under `from` when you want one shown.
+  // Anything without a price is quoted on WhatsApp.
+  getPackageTypes: (): PackageType[] => [
+    {
+      id: 'salaried',
+      label: 'Salaried or TIN holder',
+      blurb: 'Employees and professionals with a salary or simple income',
+      extras: ['Salary certificate and payslip review', 'Rebate planning for your savings'],
+      from: { basic: '999 Tk' },
+    },
+    {
+      id: 'freelancer',
+      label: 'Freelancer or NRB',
+      blurb: 'Income from abroad, remittance and foreign assets',
+      extras: ['Foreign remittance declaration', 'Investment and asset disclosure'],
+    },
+    {
+      id: 'business',
+      label: 'Business owner',
+      blurb: 'Proprietorship and partnership firms',
+      extras: ['Income and expense statement', 'Financial statements review'],
+    },
+    {
+      id: 'company',
+      label: 'Company',
+      blurb: 'Private and public limited companies',
+      extras: ['Company income tax return', 'RJSC annual return', 'VAT return', 'Financial statements'],
+    },
+  ],
+
+  getPackageLevels: (): PackageLevel[] => [
+    {
+      id: 'basic',
+      label: 'Basic',
+      tagline: 'We prepare, you submit',
+      includes: ['Tax calculation by a qualified accountant', 'Return prepared for you', 'You confirm every figure'],
+    },
+    {
+      id: 'standard',
+      label: 'Standard',
+      tagline: 'We prepare and submit',
+      includes: ['Everything in Basic', 'Submission to the NBR', 'Acknowledgement receipt'],
+    },
+    {
+      id: 'complete',
+      label: 'Complete',
+      tagline: 'Filing plus support',
+      includes: ['Everything in Standard', 'Tax certificate support', 'Help if the NBR sends a notice'],
+    },
+  ],
+
+  getGuides: (): Guide[] => buildGuides(ContentRepository.getDeadline().label),
+
+  getCorporateFaq: (): FaqItem[] => [
+    { id: 'c1', question: 'Which services do you offer for companies and businesses?', answer: 'Company income tax return, VAT return, TDS and VDS returns, RJSC annual returns and company registration, financial statements and bookkeeping, internal audit and SOP development, and tax planning and compliance reviews.' },
+    { id: 'c2', question: 'Can you handle our monthly VAT and TDS?', answer: 'Yes. We can prepare and file monthly VAT and TDS returns and keep your books on a regular basis. Tell us roughly how much activity you have and we quote a fixed monthly fee.' },
+    { id: 'c3', question: 'How do you quote?', answer: 'We ask your company type, size and the services you need, then send a fixed quote. You pay nothing until you accept it.' },
+    { id: 'c4', question: 'What do we need to start?', answer: 'Your trade licence, TIN and BIN if you have them, last year’s return and financial statements, and bank statements. Missing something? Send what you have and we tell you what else is needed.' },
   ],
 
   getLeadership: (): TeamMember => ({

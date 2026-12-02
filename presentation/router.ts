@@ -3,10 +3,18 @@ import type React from 'react';
 //   /            English landing page      /calculator       English calculator
 //   /bn/         Bangla landing page       /bn/calculator    Bangla calculator
 //   /notice      English NBR notice help   /bn/notice        Bangla NBR notice help
+//   /corporate-tax, /guides and their /bn/ twins
 // The language is read from the URL, never guessed from the browser.
 export const CALC_PATH = '/calculator';
 export const NOTICE_PATH = '/notice';
-export type Page = 'home' | 'calc' | 'notice';
+export type Page = 'home' | 'calc' | 'notice' | 'corporate' | 'guides';
+// Every page and its English path. Bangla pages add the /bn prefix.
+export const PAGE_PATHS: Record<Exclude<Page, 'home'>, string> = {
+  calc: CALC_PATH,
+  notice: NOTICE_PATH,
+  corporate: '/corporate-tax',
+  guides: '/guides',
+};
 export type PathLang = 'en' | 'bn';
 
 const BN_PREFIX = '/bn';
@@ -33,7 +41,8 @@ export const withLang = (path: string, lang: PathLang): string => {
 
 export const currentPage = (): Page => {
   const p = stripLang(window.location.pathname);
-  return p === CALC_PATH ? 'calc' : p === NOTICE_PATH ? 'notice' : 'home';
+  const hit = (Object.entries(PAGE_PATHS) as [Exclude<Page, 'home'>, string][]).find(([, path]) => path === p);
+  return hit ? hit[0] : 'home';
 };
 
 export const isCalcPath = () => stripLang(window.location.pathname) === CALC_PATH;

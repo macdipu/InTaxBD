@@ -1,8 +1,8 @@
 import { useLang } from '../../i18n/lang';
-import React from 'react';
+import React, { useState } from 'react';
 import { MessageCircle, BadgePercent, Check } from 'lucide-react';
 import { Section, SectionHeading, Button } from '../ui/Primitives';
-import { Odometer, Rule, PenMark } from '../ui/Motion';
+import { Odometer, PenMark } from '../ui/Motion';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 
 interface PricingProps {
@@ -10,26 +10,26 @@ interface PricingProps {
   onTierChange: (index: number) => void;
 }
 
-const INCLUDED = [
-  'Tax calculation by a qualified accountant',
-  'Review by CA or Income Tax Practitioner',
-  'You confirm every figure before filing',
-  'Submission to the NBR',
-  'Acknowledgement receipt',
-  'Support after filing',
-];
-
-// No fee table on purpose. One starting price, then a quote by income range over WhatsApp.
+// No fee table on purpose. One starting price, then pick a client type and a level to see what is
+// included, and ask for a quote on WhatsApp with the income range.
 const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
   const { lang } = useLang();
   const tiers = ContentRepository.getPricing();
+  const types = ContentRepository.getPackageTypes();
+  const levels = ContentRepository.getPackageLevels();
   const contact = ContentRepository.getContact();
   const year = ContentRepository.getTaxYear();
   const start = ContentRepository.getStartingPrice();
   const tier = tiers[tierIndex];
 
+  const [typeIdx, setTypeIdx] = useState(0);
+  const [levelIdx, setLevelIdx] = useState(1);
+  const type = types[typeIdx];
+  const level = levels[levelIdx];
+  const shownPrice = type.from?.[level.id];
+
   const specialMessage = `Hello InTaxBD, I'm a new client and would like to ask about special pricing for my ${year.assessmentYear} return. My total income/assets is ${tier.label}. Reference (if any): `;
-  const message = `Hello InTaxBD, my total income/assets is ${tier.label}. Please share your fee for my ${year.assessmentYear} return.`;
+  const message = `Hello InTaxBD, I am a ${type.label.toLowerCase()} and I am interested in the ${level.label} package. My total income/assets is ${tier.label}. Please share your fee for my ${year.assessmentYear} return.`;
 
   return (
     <Section id="pricing">
@@ -59,11 +59,60 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
               <Odometer value={start.amount} />
             </p>
             <p className="mt-2 text-[15px] text-muted"><span>{`For ${start.audience}.`}</span> <span>Excluding VAT.</span></p>
-            <Rule className="mt-4 text-rule" />
+          </div>
 
-            <p className="mt-4 text-sm font-semibold">What is included</p>
-            <ul className="mt-2 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
-              {INCLUDED.map((item) => (
+          {/* 1. Who are you */}
+          <div className="mt-6">
+            <p className="text-sm font-semibold">1. Who is the return for?</p>
+            <div role="group" aria-label="Client type" className="mt-2 grid grid-cols-2 gap-2">
+              {types.map((t, i) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => setTypeIdx(i)}
+                  aria-pressed={i === typeIdx}
+                  className={`min-h-[56px] rounded-lg border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors ${
+                    i === typeIdx ? 'border-leaf-deep bg-leaf/15' : 'border-rule bg-surface hover:border-ink/40'
+                  }`}
+                >
+                  {t.label}
+                  <span className="block text-[12px] font-normal text-muted">{t.blurb}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* 2. How much help */}
+          <div className="mt-6">
+            <p className="text-sm font-semibold">2. How much help do you want?</p>
+            <div role="group" aria-label="Package level" className="mt-2 grid grid-cols-3 gap-2">
+              {levels.map((l, i) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => setLevelIdx(i)}
+                  aria-pressed={i === levelIdx}
+                  className={`min-h-[64px] rounded-lg border-2 px-2 py-2 text-center text-[15px] font-semibold transition-colors ${
+                    i === levelIdx ? 'border-ink bg-ink text-white' : 'border-rule bg-surface hover:border-ink/40'
+                  }`}
+                >
+                  {l.label}
+                  <span className={`block text-[11px] font-normal leading-tight ${i === levelIdx ? 'text-white/70' : 'text-muted'}`}>{l.tagline}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* What you get */}
+          <div className="mt-4 rounded-xl border border-rule bg-surface p-5" aria-live="polite">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-display text-xl font-semibold tracking-tight">{`${type.label}: ${level.label}`}</p>
+              <p className="text-[15px] font-semibold text-brand">
+                {shownPrice ? <span>{`From ${shownPrice}`}</span> : <span>Quoted on WhatsApp</span>}
+              </p>
+            </div>
+            <ul className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+              {[...level.includes, ...type.extras].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-[15px]">
                   <Check className="mt-1 h-4 w-4 shrink-0 text-leaf-deep" aria-hidden="true" strokeWidth={3} />
                   {item}
@@ -72,8 +121,9 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
             </ul>
           </div>
 
-          <div className="mt-5">
-            <p className="text-sm font-semibold">Your total income or assets</p>
+          {/* 3. Income range, for the quote */}
+          <div className="mt-6">
+            <p className="text-sm font-semibold">3. Your total income or assets</p>
             <div role="group" aria-label="Total income or assets" className="mt-2 flex flex-wrap gap-2">
               {tiers.map((t, i) => (
                 <button
@@ -91,7 +141,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-col gap-4 rounded-xl bg-night p-5 text-white on-dark sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="on-dark mt-5 flex flex-col gap-4 rounded-xl bg-night p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div aria-live="polite">
               <p className="text-sm text-white/60">{`Your range: ${tier.label}`}</p>
               <p className="mt-1 font-display text-2xl font-semibold leading-tight tracking-tight text-leaf">

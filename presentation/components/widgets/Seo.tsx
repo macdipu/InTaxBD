@@ -52,7 +52,8 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     document.getElementById(id)?.remove();
     if (page === 'calc') return;
     const tr = (s: string) => (lang === 'bn' ? translateBn(s) : s);
-    const faq = page === 'notice' ? ContentRepository.getNoticeFaq() : ContentRepository.getFaq();
+    if (page === 'guides') return;
+    const faq = page === 'notice' ? ContentRepository.getNoticeFaq() : page === 'corporate' ? ContentRepository.getCorporateFaq() : ContentRepository.getFaq();
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
@@ -89,20 +90,23 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     return () => s.remove();
   }, [page, lang]);
 
-  // Notice help: Service schema.
+  // Notice help and corporate pages: Service schema.
   useEffect(() => {
     const id = 'ld-notice';
     document.getElementById(id)?.remove();
-    if (page !== 'notice') return;
+    if (page !== 'notice' && page !== 'corporate') return;
+    const corp = page === 'corporate';
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: lang === 'bn' ? 'NBR আয়কর নোটিশ ও অডিট সহায়তা' : 'NBR income tax notice and audit support',
-      serviceType: 'Tax notice and audit support',
-      url: `${SEO_ORIGIN}${withLang('/notice', lang)}`,
+      name: corp
+        ? (lang === 'bn' ? 'কোম্পানির কর, VAT ও RJSC সেবা' : 'Corporate tax, VAT and RJSC services')
+        : (lang === 'bn' ? 'NBR আয়কর নোটিশ ও অডিট সহায়তা' : 'NBR income tax notice and audit support'),
+      serviceType: corp ? 'Corporate tax, VAT and company compliance' : 'Tax notice and audit support',
+      url: `${SEO_ORIGIN}${withLang(corp ? '/corporate-tax' : '/notice', lang)}`,
       inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
       areaServed: { '@type': 'Country', name: 'Bangladesh' },
       provider: { '@type': 'AccountingService', name: 'InTaxBD', url: SEO_ORIGIN },

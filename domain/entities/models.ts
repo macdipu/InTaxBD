@@ -14,6 +14,23 @@ export interface PricingTier {
   label: string;
 }
 
+export interface PackageType {
+  id: string;
+  label: string;
+  blurb: string;
+  /** Extra items this client type gets on top of the level. */
+  extras: string[];
+  /** Optional shown price per level id. A level with no price is quoted on WhatsApp. */
+  from?: Partial<Record<string, string>>;
+}
+
+export interface PackageLevel {
+  id: string;
+  label: string;
+  tagline: string;
+  includes: string[];
+}
+
 export interface StartingPrice {
   amount: string;
   audience: string;

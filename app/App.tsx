@@ -6,6 +6,8 @@ import CursorFx from '../presentation/components/widgets/CursorFx';
 import Seo from '../presentation/components/widgets/Seo';
 import { LangProvider } from '../presentation/i18n/lang';
 import Notice from '../presentation/pages/NoticePage';
+import Corporate from '../presentation/pages/CorporatePage';
+import Guides from '../presentation/pages/GuidesPage';
 import { currentPage } from '../presentation/router';
 
 // Old links used "#/calculator". Send them to the real path.
@@ -39,7 +41,7 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-paper font-sans text-ink selection:bg-leaf selection:text-ink">
       <LangProvider>
         <Seo page={page} />
-        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : <Home />}
+        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : page === 'corporate' ? <Corporate /> : page === 'guides' ? <Guides /> : <Home />}
         <ChatSheet />
         <CursorFx />
       </LangProvider>

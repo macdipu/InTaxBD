@@ -71,12 +71,11 @@ const staticRoutes = () => ({
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, html);
     };
-    write('index.html', build('home', 'en'));
-    write('calculator/index.html', build('calc', 'en'));
-    write('bn/index.html', build('home', 'bn'));
-    write('bn/calculator/index.html', build('calc', 'bn'));
-    write('notice/index.html', build('notice', 'en'));
-    write('bn/notice/index.html', build('notice', 'bn'));
+    (Object.keys(SEO_META) as Kind[]).forEach((kind) => {
+      const base = SEO_META[kind].path;
+      write(base === '/' ? 'index.html' : `${base.slice(1)}/index.html`, build(kind, 'en'));
+      write(base === '/' ? 'bn/index.html' : `bn${base}/index.html`, build(kind, 'bn'));
+    });
     // Unknown URLs get the English home page (the app then shows it).
     fs.writeFileSync(path.join(dist, '404.html'), build('home', 'en'));
   },

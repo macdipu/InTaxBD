@@ -29,13 +29,35 @@ export const SEO_META = {
   notice: {
     en: {
       title: 'NBR Income Tax Notice Help in Bangladesh | Audit and Notice Support | InTaxBD',
-      desc: 'Got a notice from the NBR? Send us a photo. Free first review by our CA professionals, ITPs and income tax lawyers, an explanation in plain words and a fixed fee before any work. Bangla and English.',
+      desc: 'Got a notice from the NBR? Send us a photo. After we read it, we tell you if the first review is free. CA professionals, ITPs and income tax lawyers explain it in plain words and quote a fixed fee before any work. Bangla and English.',
     },
     bn: {
       title: 'NBR আয়কর নোটিশ সহায়তা | অডিট ও নোটিশ সাপোর্ট | InTaxBD',
-      desc: 'NBR থেকে নোটিশ পেয়েছেন? ছবি তুলে পাঠান। প্রথম পর্যালোচনা ফ্রি। আমাদের CA, ITP ও আয়কর আইনজীবীরা পড়ে সহজ ভাষায় বুঝিয়ে দেবেন, কাজ শুরুর আগেই নির্দিষ্ট ফি জানাবেন। বাংলা ও ইংরেজিতে।',
+      desc: 'NBR থেকে নোটিশ পেয়েছেন? ছবি তুলে পাঠান। পড়ার পর আমরা জানাব প্রথম পর্যালোচনা ফ্রি কিনা। CA, ITP ও আয়কর আইনজীবীরা সহজ ভাষায় বুঝিয়ে দেবেন, কাজ শুরুর আগেই নির্দিষ্ট ফি জানাবেন। বাংলা ও ইংরেজিতে।',
     },
     path: '/notice',
+  },
+  corporate: {
+    en: {
+      title: 'Corporate Tax, VAT and RJSC Services in Bangladesh | InTaxBD',
+      desc: 'Company income tax return, VAT, TDS and VDS, RJSC annual returns, financial statements and bookkeeping for companies and businesses in Bangladesh. Tell us your company type and size and get a fixed quote.',
+    },
+    bn: {
+      title: 'কোম্পানির কর, VAT ও RJSC সেবা, বাংলাদেশ | InTaxBD',
+      desc: 'বাংলাদেশের কোম্পানি ও ব্যবসার জন্য কোম্পানির আয়কর রিটার্ন, VAT, TDS ও VDS, RJSC বার্ষিক রিটার্ন, আর্থিক বিবরণী ও বুককিপিং। আপনার কোম্পানির ধরন ও আকার জানান, নির্দিষ্ট ফি পেয়ে যান।',
+    },
+    path: '/corporate-tax',
+  },
+  guides: {
+    en: {
+      title: 'Income Tax Guides for Bangladesh 2026-27 | Who Must File, TIN, Slabs | InTaxBD',
+      desc: 'Plain-language guides for Bangladesh income tax: who must file a return, what a TIN is, tax slabs for 2026-27, late filing penalties, and tax for freelancers and NRBs. In Bangla and English.',
+    },
+    bn: {
+      title: 'বাংলাদেশের আয়কর গাইড ২০২৬-২৭ | কারা রিটার্ন দেবেন, TIN, স্ল্যাব | InTaxBD',
+      desc: 'বাংলাদেশের আয়করের সহজ গাইড: কারা রিটার্ন দিতে হবে, TIN কী, ২০২৬-২৭ এর কর স্ল্যাব, দেরিতে রিটার্নের জরিমানা, আর ফ্রিল্যান্সার ও প্রবাসীদের কর। বাংলা ও ইংরেজিতে।',
+    },
+    path: '/guides',
   },
 } as const;
 
@@ -92,7 +114,7 @@ export const SEO_FALLBACK = {
   notice: {
     en: {
       h1: 'Got a notice from the NBR? We read it, explain it and handle it',
-      p: 'Send a photo of your income tax notice on WhatsApp. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers read it, explain it in plain words. The first review is free, and you get a fixed fee before any work starts. Covers audit notices, requests for documents, revised returns and late filing penalties.',
+      p: 'Send a photo of your income tax notice on WhatsApp. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers read it, explain it in plain words. After we read it, we tell you whether the first review is free, and you get a fixed fee before any work starts. Covers audit notices, requests for documents, revised returns and late filing penalties.',
       items: [
         'Audit selection notice',
         'Notice asking for documents or an explanation',
@@ -106,13 +128,75 @@ export const SEO_FALLBACK = {
     },
     bn: {
       h1: 'NBR থেকে নোটিশ পেয়েছেন? আমরা পড়ি, বুঝিয়ে দিই, সামলে নিই',
-      p: 'আপনার আয়কর নোটিশের ছবি WhatsApp-এ পাঠান। CA, আয়কর প্র্যাকটিশনার (ITP) ও আয়কর আইনজীবীরা সেটা পড়ে সহজ ভাষায় বুঝিয়ে দেন। প্রথম পর্যালোচনা ফ্রি, আর কাজ শুরুর আগেই নির্দিষ্ট ফি জানান। অডিটের নোটিশ, কাগজ চেয়ে নোটিশ, সংশোধিত রিটার্ন ও দেরিতে রিটার্নের জরিমানা, সবকিছুতে।',
+      p: 'আপনার আয়কর নোটিশের ছবি WhatsApp-এ পাঠান। CA, আয়কর প্র্যাকটিশনার (ITP) ও আয়কর আইনজীবীরা সেটা পড়ে সহজ ভাষায় বুঝিয়ে দেন। নোটিশ পড়ার পর আমরা জানাই প্রথম পর্যালোচনা ফ্রি কিনা, আর কাজ শুরুর আগেই নির্দিষ্ট ফি জানান। অডিটের নোটিশ, কাগজ চেয়ে নোটিশ, সংশোধিত রিটার্ন ও দেরিতে রিটার্নের জরিমানা, সবকিছুতে।',
       items: [
         'অডিটের জন্য নির্বাচনের নোটিশ',
         'কাগজপত্র বা ব্যাখ্যা চেয়ে নোটিশ',
         'ভুলের পর সংশোধিত রিটার্ন',
         'দেরিতে রিটার্নের জরিমানা বা সুদ',
         'বিরোধ ও আপিল নিয়ে আয়কর আইনজীবীর পরামর্শ',
+      ],
+      link: 'InTaxBD-তে ফিরে যান',
+      contact: 'কল করুন 01717170575',
+      switch: 'View in English',
+    },
+  },
+  corporate: {
+    en: {
+      h1: 'Corporate tax, VAT and RJSC services for companies and businesses',
+      p: 'InTaxBD handles company income tax returns, VAT returns, TDS and VDS returns, RJSC annual returns and company registration, financial statements, bookkeeping, internal audit and SOP development. Tell us your company type, size and the services you need and we send a fixed quote. You pay nothing until you accept it.',
+      items: [
+        'Company income tax return',
+        'VAT return and monthly VAT',
+        'TDS and VDS returns',
+        'RJSC annual return and company registration',
+        'Financial statements and bookkeeping',
+        'Internal audit and SOP development',
+      ],
+      link: 'Back to InTaxBD',
+      contact: 'Call 01717170575',
+      switch: 'বাংলায় দেখুন',
+    },
+    bn: {
+      h1: 'কোম্পানি ও ব্যবসার জন্য কর, VAT ও RJSC সেবা',
+      p: 'InTaxBD কোম্পানির আয়কর রিটার্ন, VAT রিটার্ন, TDS ও VDS রিটার্ন, RJSC বার্ষিক রিটার্ন ও কোম্পানি নিবন্ধন, আর্থিক বিবরণী, বুককিপিং, ইন্টারনাল অডিট ও SOP তৈরি সামলায়। আপনার কোম্পানির ধরন, আকার আর কী কী সেবা লাগবে জানান, আমরা নির্দিষ্ট দর পাঠাব। রাজি না হওয়া পর্যন্ত কোনো টাকা লাগবে না।',
+      items: [
+        'কোম্পানির আয়কর রিটার্ন',
+        'VAT রিটার্ন ও মাসিক VAT',
+        'TDS ও VDS রিটার্ন',
+        'RJSC বার্ষিক রিটার্ন ও কোম্পানি নিবন্ধন',
+        'আর্থিক বিবরণী ও বুককিপিং',
+        'ইন্টারনাল অডিট ও SOP তৈরি',
+      ],
+      link: 'InTaxBD-তে ফিরে যান',
+      contact: 'কল করুন 01717170575',
+      switch: 'View in English',
+    },
+  },
+  guides: {
+    en: {
+      h1: 'Income tax guides for Bangladesh, 2026-27',
+      p: 'Plain-language guides from InTaxBD: who must file an income tax return, what a TIN is, income tax slabs for assessment year 2026-27, what happens if you file late, and tax for freelancers and Non-Resident Bangladeshis.',
+      items: [
+        'Who must file an income tax return in Bangladesh?',
+        'What is a TIN and why do you need one?',
+        'Income tax slabs for assessment year 2026-2027, explained',
+        'What happens if you file late?',
+        'Tax for freelancers and Non-Resident Bangladeshis',
+      ],
+      link: 'Back to InTaxBD',
+      contact: 'Call 01717170575',
+      switch: 'বাংলায় দেখুন',
+    },
+    bn: {
+      h1: 'বাংলাদেশের আয়কর গাইড, ২০২৬-২৭',
+      p: 'InTaxBD-র সহজ ভাষার গাইড: কারা আয়কর রিটার্ন দিতে হবে, TIN কী, করবর্ষ ২০২৬-২৭ এর আয়কর স্ল্যাব, দেরিতে রিটার্ন দিলে কী হয়, আর ফ্রিল্যান্সার ও প্রবাসী বাংলাদেশিদের কর।',
+      items: [
+        'বাংলাদেশে কারা আয়কর রিটার্ন দেবেন?',
+        'TIN কী আর কেন লাগে?',
+        'করবর্ষ ২০২৬-২০২৭ এর আয়কর স্ল্যাব, সহজ ভাষায়',
+        'দেরিতে রিটার্ন দিলে কী হয়?',
+        'ফ্রিল্যান্সার ও প্রবাসী বাংলাদেশিদের কর',
       ],
       link: 'InTaxBD-তে ফিরে যান',
       contact: 'কল করুন 01717170575',
