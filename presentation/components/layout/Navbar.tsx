@@ -13,6 +13,7 @@ const navLinks = [
   { name: 'How it works', href: '#how-it-works' },
   { name: 'Pricing', href: '#pricing' },
   { name: 'Tax calculator', href: '/calculator' },
+  { name: 'TDS & VDS calculator', href: '/tds-vds-calculator' },
   { name: 'Documents', href: '#documents' },
   { name: 'NBR news', href: '#nbr-news-section' },
   { name: 'Notice help', href: '/notice' },
@@ -21,10 +22,14 @@ const navLinks = [
   { name: 'FAQ', href: '#faq' },
   { name: 'About', href: '#about' },
 ];
-// Desktop shows the first four as links and tucks the rest under "More" to keep the bar calm.
-const PRIMARY_COUNT = 4;
+// Desktop shows three links plus one "Calculator" menu (the two calculators appear on hover) and tucks
+// the rest under "More" to keep the bar calm. The mobile sheet lists every link.
+const PRIMARY_COUNT = 3;
+const CALC_COUNT = 2;
 const primaryLinks = navLinks.slice(0, PRIMARY_COUNT);
-const moreLinks = navLinks.slice(PRIMARY_COUNT);
+const calcLinks = navLinks.slice(PRIMARY_COUNT, PRIMARY_COUNT + CALC_COUNT);
+const afterCalcLinks = navLinks.slice(PRIMARY_COUNT + CALC_COUNT, PRIMARY_COUNT + CALC_COUNT + 1); // Documents
+const moreLinks = navLinks.slice(PRIMARY_COUNT + CALC_COUNT + afterCalcLinks.length);
 const moreIds = moreLinks.map((l) => l.href.substring(1));
 
 export const scrollToId = (id: string) => {
@@ -145,6 +150,25 @@ const Navbar: React.FC = () => {
     requestAnimationFrame(() => scrollToId(href.substring(1)));
   };
 
+  const renderPrimary = (link: { name: string; href: string }) => {
+    const id = link.href.substring(1);
+    const isActive = activeSection === id;
+    return (
+      <a
+        key={link.name}
+        data-id={id}
+        href={hrefFor(link.href)}
+        onClick={(e) => handleNavClick(e, link.href)}
+        aria-current={isActive ? 'true' : undefined}
+        className={`whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors ${
+          isActive ? 'text-ink' : 'text-muted hover:text-ink'
+        }`}
+      >
+        {t('nav.' + link.name, link.name)}
+      </a>
+    );
+  };
+
   return (
     <>
       <header
@@ -172,26 +196,42 @@ const Navbar: React.FC = () => {
           </a>
 
           <div ref={linksRef} className="relative hidden flex-1 items-center justify-center gap-7 xl:flex 2xl:gap-9">
-            {primaryLinks.map((link) => {
-              const id = link.href.substring(1);
-              const isActive = activeSection === id;
-              return (
-                <a
-                  key={link.name}
-                  data-id={id}
-                  href={hrefFor(link.href)}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  aria-current={isActive ? 'true' : undefined}
-                  className={`whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors ${
-                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  {t('nav.' + link.name, link.name)}
-                </a>
-              );
-            })}
+            {primaryLinks.map(renderPrimary)}
 
-            <div ref={moreRef} data-id="more" className="relative">
+            <div className="group relative">
+              <a
+                href={hrefFor(calcLinks[0].href)}
+                onClick={(e) => handleNavClick(e, calcLinks[0].href)}
+                aria-haspopup="true"
+                className="inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[15px] font-medium text-muted transition-colors hover:text-ink group-focus-within:text-ink"
+              >
+                {t('nav.Calculator', 'Calculator')}
+                <ChevronDown className="h-4 w-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true" />
+              </a>
+              <ul className="invisible absolute left-1/2 top-full z-10 w-56 -translate-x-1/2 rounded-xl border border-rule bg-surface p-1.5 opacity-0 shadow-[0_12px_30px_-10px_rgba(8,18,40,.35)] transition-opacity duration-150 before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                {calcLinks.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={hrefFor(link.href)}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="flex min-h-[40px] items-center rounded-lg px-3 text-[15px] font-medium text-muted transition-colors hover:bg-ink/[.05] hover:text-ink"
+                    >
+                      {t('nav.' + link.name, link.name)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {afterCalcLinks.map(renderPrimary)}
+
+            <div
+              ref={moreRef}
+              data-id="more"
+              className="relative"
+              onPointerEnter={(e) => e.pointerType === 'mouse' && setMoreOpen(true)}
+              onPointerLeave={(e) => e.pointerType === 'mouse' && setMoreOpen(false)}
+            >
               <button
                 type="button"
                 onClick={() => setMoreOpen((v) => !v)}
@@ -208,7 +248,7 @@ const Navbar: React.FC = () => {
               {moreOpen && (
                 <ul
                   id="more-menu"
-                  className="absolute left-1/2 top-full z-10 mt-3 w-48 -translate-x-1/2 rounded-xl border border-rule bg-surface p-1.5 shadow-[0_12px_30px_-10px_rgba(8,18,40,.35)]"
+                  className="absolute left-1/2 top-full z-10 mt-3 w-48 -translate-x-1/2 rounded-xl before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-[''] border border-rule bg-surface p-1.5 shadow-[0_12px_30px_-10px_rgba(8,18,40,.35)]"
                 >
                   {moreLinks.map((link) => (
                     <li key={link.name}>

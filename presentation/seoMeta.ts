@@ -59,6 +59,17 @@ export const SEO_META = {
     },
     path: '/guides',
   },
+  tdsvds: {
+    en: {
+      title: 'TDS and VDS Calculator Bangladesh (Free) | InTaxBD',
+      desc: 'Free TDS and VDS calculator for Bangladesh. Enter the bill and rates to see TDS, VDS, net payable to the vendor and the amount to deposit to the government.',
+    },
+    bn: {
+      title: 'TDS ও VDS ক্যালকুলেটর, বাংলাদেশ (ফ্রি) | InTaxBD',
+      desc: 'ফ্রি TDS ও VDS ক্যালকুলেটর। বিলের পরিমাণ ও হার দিন, বিল কীভাবে করা তা বেছে নিন, আর দেখুন TDS, VDS, ভেন্ডরকে দেয় টাকা ও সরকারি কোষাগারে জমার পরিমাণ।',
+    },
+    path: '/tds-vds-calculator',
+  },
 } as const;
 
 // Plain-HTML body shown to crawlers and before JavaScript loads. React replaces it.
@@ -197,6 +208,34 @@ export const SEO_FALLBACK = {
         'করবর্ষ ২০২৬-২০২৭ এর আয়কর স্ল্যাব, সহজ ভাষায়',
         'দেরিতে রিটার্ন দিলে কী হয়?',
         'ফ্রিল্যান্সার ও প্রবাসী বাংলাদেশিদের কর',
+      ],
+      link: 'InTaxBD-তে ফিরে যান',
+      contact: 'কল করুন 01717170575',
+      switch: 'View in English',
+    },
+  },
+  tdsvds: {
+    en: {
+      h1: 'TDS and VDS calculator for Bangladesh',
+      p: 'Enter the bill amount, the TDS rate and the VDS rate, then choose how the bill is quoted: including or excluding tax and VAT. The calculator shows the TDS, the VDS, the net amount payable to the vendor, the total payable and the amount to deposit to the government. Rates depend on the payment type, so confirm them against the latest NBR provisions.',
+      items: [
+        'Including Tax & Excluding VAT',
+        'Including Tax & VAT',
+        'Excluding Tax & VAT',
+        'Including VAT and Excluding Tax',
+      ],
+      link: 'Back to InTaxBD',
+      contact: 'Call 01717170575',
+      switch: 'বাংলায় দেখুন',
+    },
+    bn: {
+      h1: 'বাংলাদেশের TDS ও VDS ক্যালকুলেটর',
+      p: 'বিলের পরিমাণ, TDS হার ও VDS হার দিন, তারপর বেছে নিন বিলে ট্যাক্স ও VAT ধরা আছে কিনা। ক্যালকুলেটর দেখাবে TDS, VDS, ভেন্ডরকে দেয় নিট টাকা, মোট প্রদেয় ও সরকারি কোষাগারে জমার পরিমাণ। হার পেমেন্টের ধরনের উপর নির্ভর করে, তাই সর্বশেষ NBR বিধান মিলিয়ে নিন।',
+      items: [
+        'ট্যাক্স সহ ও VAT ছাড়া',
+        'ট্যাক্স ও VAT সহ',
+        'ট্যাক্স ও VAT ছাড়া',
+        'VAT সহ ও ট্যাক্স ছাড়া',
       ],
       link: 'InTaxBD-তে ফিরে যান',
       contact: 'কল করুন 01717170575',

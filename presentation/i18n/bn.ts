@@ -2,6 +2,29 @@
 // Brand and tax terms people say in English (TIN, TDS, VAT, NBR, WhatsApp, RJSC, ITP, CA) stay in English letters.
 // Native-speaker review recommended before launch.
 export const BN: Record<string, string> = {
+  // ---- TDS & VDS calculator
+  'TDS & VDS calculator': 'TDS ও VDS ক্যালকুলেটর', 'TDS and VDS calculator': 'TDS ও VDS ক্যালকুলেটর',
+  'How much TDS and VDS on your bill?': 'আপনার বিলে TDS ও VDS কত?',
+  'Enter the bill and the two rates. See what to deduct, what to pay the vendor and what to deposit to the government.': 'বিলের পরিমাণ ও দুটি হার দিন। দেখুন কত কাটতে হবে, ভেন্ডরকে কত দিতে হবে আর সরকারি কোষাগারে কত জমা দিতে হবে।',
+  'Your bill': 'আপনার বিল', 'Bill amount': 'বিলের পরিমাণ', 'TDS rate': 'TDS হার', 'VDS rate': 'VDS হার',
+  'Rates depend on the type of payment. Check the latest NBR rate for your case before paying.': 'হার পেমেন্টের ধরনের উপর নির্ভর করে। টাকা দেওয়ার আগে আপনার ক্ষেত্রে সর্বশেষ NBR হার দেখে নিন।',
+  'How is the bill quoted?': 'বিলটি কীভাবে করা হয়েছে?',
+  'Including Tax & Excluding VAT': 'ট্যাক্স সহ ও VAT ছাড়া', 'Including Tax & VAT': 'ট্যাক্স ও VAT সহ',
+  'Excluding Tax & VAT': 'ট্যাক্স ও VAT ছাড়া', 'Including VAT and Excluding Tax': 'VAT সহ ও ট্যাক্স ছাড়া',
+  'TDS is inside the bill amount (deducted from it); VAT is charged on top. Total payable = Bill + VDS.': 'TDS বিলের টাকার ভেতরেই ধরা (তা থেকে কাটা হয়); VAT উপরে যোগ হয়। মোট প্রদেয় = বিল + VDS।',
+  'Bill amount already includes VAT. VAT is backed out as Bill ÷ (1 + VAT rate) × VAT rate; TDS applies on the amount excluding VAT.': 'বিলের টাকায় VAT ধরা আছে। VAT বের হয় বিল ÷ (১ + VAT হার) × VAT হার দিয়ে; TDS লাগে VAT ছাড়া টাকার উপর।',
+  'Bill amount is the net amount the vendor should receive; TDS is grossed up and VAT added on top, both borne by the payer.': 'বিলের টাকাই ভেন্ডরের হাতে পাওয়ার নিট টাকা; TDS গ্রস-আপ করা হয় আর VAT উপরে যোগ হয়, দুটোই পেমেন্টকারী বহন করেন।',
+  'Bill amount already includes VAT; TDS is not inside it, so TDS is grossed up on the ex-VAT amount and borne by the payer.': 'বিলের টাকায় VAT ধরা আছে; TDS তাতে নেই, তাই VAT ছাড়া টাকার উপর TDS গ্রস-আপ হয় আর পেমেন্টকারী বহন করেন।',
+  'Result': 'ফলাফল', 'Fill in the bill amount and at least one rate to see the result.': 'ফলাফল দেখতে বিলের পরিমাণ ও অন্তত একটি হার দিন।',
+  'TDS amount': 'TDS-এর পরিমাণ', 'VDS amount': 'VDS-এর পরিমাণ', 'Net payable to vendor': 'ভেন্ডরকে নিট প্রদেয়', 'Total payable': 'মোট প্রদেয়',
+  'Total TDS and VDS to deposit to the government': 'সরকারি কোষাগারে জমার মোট TDS ও VDS',
+  'Check: net payable + TDS + VDS = total payable': 'যাচাই: নিট প্রদেয় + TDS + VDS = মোট প্রদেয়',
+  'All four bill types side by side': 'চার ধরনের বিল পাশাপাশি', 'Bill type': 'বিলের ধরন',
+  'This calculator is a guide only. TDS and VDS rates are your inputs. Confirm the rate and treatment for your transaction against the latest NBR provisions before making payment or filing returns.': 'এই ক্যালকুলেটর শুধু দিকনির্দেশনার জন্য। TDS ও VDS হার আপনার দেওয়া তথ্য। টাকা দেওয়া বা রিটার্ন জমার আগে আপনার লেনদেনের হার ও নিয়ম সর্বশেষ NBR বিধানের সাথে মিলিয়ে নিন।',
+  'Need TDS and VDS returns filed for your business?': 'ব্যবসার TDS ও VDS রিটার্ন জমা দিতে চান?',
+  'We prepare and file monthly TDS and VDS returns for companies. Tell us what you pay and we quote a fixed fee first.': 'আমরা কোম্পানির মাসিক TDS ও VDS রিটার্ন তৈরি করে জমা দিই। কী দেন জানান, আগে নির্দিষ্ট ফি জানিয়ে দেব।',
+  'Message us on WhatsApp': 'WhatsApp-এ মেসেজ করুন', 'Business tax services': 'ব্যবসার কর সেবা',
+  'A question about TDS or VDS?': 'TDS বা VDS নিয়ে প্রশ্ন?',
   // ---- Nav, tabs, chrome
   'Services': 'সেবা', 'Pricing': 'ফি', 'Tax calculator': 'কর ক্যালকুলেটর', 'How it works': 'কীভাবে কাজ হয়', 'Documents': 'কাগজপত্র',
   'FAQ': 'প্রশ্নোত্তর', 'About': 'আমাদের কথা', 'Call': 'কল', 'WhatsApp': 'WhatsApp', 'Chat': 'চ্যাট', 'Home': 'হোম', 'Fees': 'ফি',
@@ -12,7 +35,7 @@ export const BN: Record<string, string> = {
 
   // ---- The people behind InTaxBD
   'The people behind InTaxBD': 'InTaxBD-র পেছনের মানুষ', 'Read more': 'আরও পড়ুন', 'Show less': 'কম দেখান',
-  'Md Saddam Hossain': 'মোঃ সাদ্দাম হোসেন', 'Tax, VAT & Corporate Consultant': 'কর, VAT ও কর্পোরেট কনসালট্যান্ট',
+  'Md Saddam Hossain': 'মোঃ সাদ্দাম হোসেন', 'Partner': 'পার্টনার',
   'Income Tax Practitioner (ITP), certified by the NBR': 'আয়কর প্র্যাকটিশনার (ITP), NBR-সনদপ্রাপ্ত', 'LLB, National University': 'LLB, জাতীয় বিশ্ববিদ্যালয়',
   'CACC, M. Shahidul Islam & Co. (Professional Level in progress)': 'CACC, এম. শহিদুল ইসলাম অ্যান্ড কোং (প্রফেশনাল লেভেল চলছে)',
   'Head of Internal Control & Compliance, ICAB': 'ICAB-এর ইন্টারনাল কন্ট্রোল ও কমপ্লায়েন্স বিভাগের প্রধান',
@@ -259,7 +282,7 @@ export const BN: Record<string, string> = {
   'Enter your name so we know who we are talking to.': 'নামটা লিখুন, যাতে জানি কার সাথে কথা বলছি।', 'Enter a phone number with at least 10 digits so we can reply.': 'অন্তত ১০ সংখ্যার ফোন নম্বর দিন, যাতে আমরা উত্তর দিতে পারি।',
   'This email looks incomplete. Check it or leave it empty.': 'ইমেইলটা অসম্পূর্ণ মনে হচ্ছে। দেখে নিন, অথবা ফাঁকা রাখুন।', 'Tell us briefly what you need to file.': 'সংক্ষেপে বলুন কী জমা দিতে চান।',
   'All rights reserved.': 'সর্বস্বত্ব সংরক্ষিত।', 'InTaxBD. All rights reserved.': 'InTaxBD. সর্বস্বত্ব সংরক্ষিত।', 'Photos or PDFs on WhatsApp are fine.': 'WhatsApp-এ ছবি বা PDF পাঠালেই চলবে।', 'Certified tax professionals, Dhaka, Bangladesh': 'সার্টিফায়েড কর পেশাজীবী, ঢাকা, বাংলাদেশ',
-  'MD. Reyad Chowdhury': 'মোঃ রিয়াদ চৌধুরী', 'CEO, InTaxBD': 'সিইও, InTaxBD', 'CA Professional Level, ICAB': 'CA প্রফেশনাল লেভেল, ICAB', 'MBA & BBA (Finance, University of Dhaka)': 'MBA ও BBA (ফাইন্যান্স, ঢাকা বিশ্ববিদ্যালয়)',
+  'MD. Reyad Chowdhury': 'মোঃ রিয়াদ চৌধুরী', 'Managing Partner': 'ম্যানেজিং পার্টনার', 'CA Professional Level, ICAB': 'CA প্রফেশনাল লেভেল, ICAB', 'MBA & BBA (Finance, University of Dhaka)': 'MBA ও BBA (ফাইন্যান্স, ঢাকা বিশ্ববিদ্যালয়)',
   'Processing': 'প্রসেসিং', 'To prepare your return once documents arrive': 'কাগজ পাওয়ার পর রিটার্ন তৈরিতে', 'Clients': 'ক্লায়েন্ট', 'Individuals and businesses filed for': 'যাদের রিটার্ন আমরা জমা দিয়েছি, ব্যক্তি ও ব্যবসা',
   'Expert': 'বিশেষজ্ঞ', 'Team': 'টিম', 'CA professionals, Income Tax Practitioners (ITP), tax lawyers and accountants': 'CA, আয়কর প্র্যাকটিশনার (ITP), কর আইনজীবী ও হিসাবরক্ষক',
   'Compliance': 'কমপ্লায়েন্স', 'Filed in line with the Income Tax Act 2023': 'আয়কর আইন ২০২৩ মেনে জমা',

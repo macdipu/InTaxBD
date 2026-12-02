@@ -8,7 +8,7 @@ export type Lang = 'en' | 'bn';
 // Bangla copy: please have a native speaker review before launch.
 const dict = {
   en: {
-    'nav.Services': 'Services', 'nav.Pricing': 'Pricing', 'nav.Tax calculator': 'Tax calculator', 'nav.How it works': 'How it works',
+    'nav.Services': 'Services', 'nav.Calculator': 'Calculator', 'nav.TDS & VDS calculator': 'TDS & VDS calculator', 'nav.Pricing': 'Pricing', 'nav.Tax calculator': 'Tax calculator', 'nav.How it works': 'How it works',
     'nav.Documents': 'Documents', 'nav.NBR news': 'NBR news', 'nav.Notice help': 'Notice help', 'nav.Business tax': 'Business tax', 'nav.Guides': 'Guides', 'nav.More': 'More', 'nav.FAQ': 'FAQ', 'nav.About': 'About',
     'hero.title': 'File your income tax return in 48 hours.',
     'hero.sub': 'For individuals, freelancers, NRBs and businesses in Bangladesh. You send the documents. We calculate, confirm the figures with you, and submit to the NBR.',
@@ -25,7 +25,7 @@ const dict = {
     'calc.back': 'Back', 'calc.next': 'What happens next',
   },
   bn: {
-    'nav.Services': 'সেবা', 'nav.Pricing': 'ফি', 'nav.Tax calculator': 'কর ক্যালকুলেটর', 'nav.How it works': 'কীভাবে কাজ করে',
+    'nav.Services': 'সেবা', 'nav.Calculator': 'ক্যালকুলেটর', 'nav.TDS & VDS calculator': 'TDS ও VDS ক্যালকুলেটর', 'nav.Pricing': 'ফি', 'nav.Tax calculator': 'কর ক্যালকুলেটর', 'nav.How it works': 'কীভাবে কাজ করে',
     'nav.Documents': 'কাগজপত্র', 'nav.NBR news': 'NBR-এর খবর', 'nav.Notice help': 'নোটিশ সহায়তা', 'nav.Business tax': 'ব্যবসার কর', 'nav.Guides': 'গাইড', 'nav.More': 'আরও', 'nav.FAQ': 'প্রশ্নোত্তর', 'nav.About': 'আমাদের সম্পর্কে',
     'hero.title': '৪৮ ঘণ্টায় আপনার আয়কর রিটার্ন জমা দিন।',
     'hero.sub': 'বাংলাদেশের ব্যক্তি, ফ্রিল্যান্সার, প্রবাসী ও ব্যবসার জন্য। আপনি কাগজপত্র পাঠান। আমরা হিসাব করি, আপনার সাথে মিলিয়ে নিই এবং এনবিআরে জমা দিই।',

@@ -7,13 +7,14 @@ import type React from 'react';
 // The language is read from the URL, never guessed from the browser.
 export const CALC_PATH = '/calculator';
 export const NOTICE_PATH = '/notice';
-export type Page = 'home' | 'calc' | 'notice' | 'corporate' | 'guides';
+export type Page = 'home' | 'calc' | 'notice' | 'corporate' | 'guides' | 'tdsvds';
 // Every page and its English path. Bangla pages add the /bn prefix.
 export const PAGE_PATHS: Record<Exclude<Page, 'home'>, string> = {
   calc: CALC_PATH,
   notice: NOTICE_PATH,
   corporate: '/corporate-tax',
   guides: '/guides',
+  tdsvds: '/tds-vds-calculator',
 };
 export type PathLang = 'en' | 'bn';
 

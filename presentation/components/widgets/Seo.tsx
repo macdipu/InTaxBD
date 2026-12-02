@@ -50,9 +50,9 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
   useEffect(() => {
     const id = 'ld-faq';
     document.getElementById(id)?.remove();
-    if (page === 'calc') return;
+    if (page === 'calc' || page === 'tdsvds') return;
     const tr = (s: string) => (lang === 'bn' ? translateBn(s) : s);
-    if (page === 'guides') return;
+    if (page === 'guides' || page === 'tdsvds') return;
     const faq = page === 'notice' ? ContentRepository.getNoticeFaq() : page === 'corporate' ? ContentRepository.getCorporateFaq() : ContentRepository.getFaq();
     const s = document.createElement('script');
     s.id = id;
@@ -71,15 +71,18 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
   useEffect(() => {
     const id = 'ld-calc';
     document.getElementById(id)?.remove();
-    if (page !== 'calc') return;
+    if (page !== 'calc' && page !== 'tdsvds') return;
+    const tds = page === 'tdsvds';
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: lang === 'bn' ? 'বাংলাদেশ আয়কর ক্যালকুলেটর' : 'Bangladesh Income Tax Calculator',
-      url: `${SEO_ORIGIN}${withLang('/calculator', lang)}`,
+      name: tds
+        ? (lang === 'bn' ? 'বাংলাদেশের TDS ও VDS ক্যালকুলেটর' : 'Bangladesh TDS and VDS Calculator')
+        : (lang === 'bn' ? 'বাংলাদেশ আয়কর ক্যালকুলেটর' : 'Bangladesh Income Tax Calculator'),
+      url: `${SEO_ORIGIN}${withLang(tds ? '/tds-vds-calculator' : '/calculator', lang)}`,
       inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',

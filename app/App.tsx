@@ -8,6 +8,7 @@ import { LangProvider } from '../presentation/i18n/lang';
 import Notice from '../presentation/pages/NoticePage';
 import Corporate from '../presentation/pages/CorporatePage';
 import Guides from '../presentation/pages/GuidesPage';
+import TdsVds from '../presentation/pages/TdsVdsPage';
 import { currentPage } from '../presentation/router';
 
 // Old links used "#/calculator". Send them to the real path.
@@ -41,7 +42,7 @@ const App: React.FC = () => {
     <div className="min-h-screen bg-paper font-sans text-ink selection:bg-leaf selection:text-ink">
       <LangProvider>
         <Seo page={page} />
-        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : page === 'corporate' ? <Corporate /> : page === 'guides' ? <Guides /> : <Home />}
+        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : page === 'corporate' ? <Corporate /> : page === 'guides' ? <Guides /> : page === 'tdsvds' ? <TdsVds /> : <Home />}
         <ChatSheet />
         <CursorFx />
       </LangProvider>

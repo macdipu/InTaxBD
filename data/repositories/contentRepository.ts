@@ -166,7 +166,7 @@ export const ContentRepository = {
   getTeamMembers: (): TeamMember[] => [
     {
       name: 'Md Saddam Hossain',
-      role: 'Tax, VAT & Corporate Consultant',
+      role: 'Partner',
       qualifications: [
         'Income Tax Practitioner (ITP), certified by the NBR',
         'MBA & BBA (Finance, University of Dhaka)',
@@ -251,7 +251,7 @@ export const ContentRepository = {
 
   getLeadership: (): TeamMember => ({
     name: 'MD. Reyad Chowdhury',
-    role: 'CEO, InTaxBD',
+    role: 'Managing Partner',
     qualifications: [
       'CA Professional Level, ICAB',
       'MBA & BBA (Finance, University of Dhaka)',
