@@ -1,3 +1,7 @@
 @tailwind base;
+@media print {
+  header, .fixed, [data-noprint] { display: none !important; }
+  body { background: #fff !important; }
+}
 @tailwind components;
 @tailwind utilities;

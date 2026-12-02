@@ -1,7 +1,7 @@
 // Page titles and descriptions for search engines, in both languages.
 // Shared by the running app (Seo.tsx) and the build step (vite.config.ts) that writes the static
 // HTML for each URL, so crawlers and link previews see the right text without running JavaScript.
-export const SEO_ORIGIN = 'https://intaxbd.online';
+export const SEO_ORIGIN = 'https://intaxbd.com';
 
 export const SEO_META = {
   home: {

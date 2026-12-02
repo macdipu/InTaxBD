@@ -55,8 +55,8 @@ export const ContentRepository = {
     phoneHref: 'tel:01717170575',
     whatsappNumber: '8801717170575',
     email: 'intaxbd.ca@gmail.com',
-    website: 'www.intaxbd.online',
-    websiteHref: 'https://www.intaxbd.online',
+    website: 'www.intaxbd.com',
+    websiteHref: 'https://www.intaxbd.com',
   }),
 
   // Individual return deadline, set by the site owner. The NBR feed overrides it if a notice states a date.

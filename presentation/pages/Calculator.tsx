@@ -9,6 +9,7 @@ import DeadlineChip from '../components/widgets/DeadlineChip';
 import NbrNews from '../components/widgets/NbrNews';
 import TabBar from '../components/layout/TabBar';
 import ChatBubble from '../components/widgets/ChatBubble';
+import QuickTax from '../components/widgets/QuickTax';
 import { ContentRepository } from '../../data/repositories/contentRepository';
 import { calculateTax, TAX_RULES, TaxInput, TaxpayerCategory } from '../../domain/tax/bangladeshTax';
 
@@ -18,7 +19,8 @@ const fmt = (s: string) => (s ? clean(s).toLocaleString('en-IN') : '');
 const uid = () => Math.random().toString(36).slice(2, 8);
 
 type Period = 'year' | 'month';
-interface LineDef { id: string; label: string; help?: string; sign: 1 | -1; period: Period }
+/** cap = most that counts per year (rebate rules, NBR guide 2026-27 pp. 59-60) */
+interface LineDef { id: string; label: string; help?: string; sign: 1 | -1; period: Period; cap?: number }
 interface Extra { id: string; label: string; v: string; p: Period; sign: 1 | -1 }
 interface HeadState {
   mode: 'total' | 'items';
@@ -38,6 +40,16 @@ interface HeadDef {
   lines: LineDef[];
   addLabel: string;
   tip?: string;
+  /** hide the single-total entry: each line is taxed on its own (e.g. capital gains) */
+  itemsOnly?: boolean;
+  /** which entry mode a new card opens in (default: one total) */
+  startMode?: 'total' | 'items';
+  /** a visible note about pay that is NOT taxed, shown in both entry modes */
+  notTaxed?: string;
+  /** warn when other lines are filled but this required line (e.g. basic pay) is empty */
+  requiredLine?: { id: string; hint: string };
+  /** lines also shown beside the single total, so they are not missed (e.g. bonus) */
+  totalExtras?: string[];
   /** whether "minus" lines exist (costs) */
   hasCosts?: boolean;
 }
@@ -45,16 +57,33 @@ interface HeadDef {
 const HEADS: HeadDef[] = [
   {
     id: 'salary', title: 'Salary', intro: 'Money from a job: company, bank, NGO, school, government.',
-    totalLabel: 'Total salary', totalHelp: 'Everything you get from your employer before any tax is cut', example: 'Example: 45,000 a month',
-    defaultPeriod: 'month', addLabel: 'Add another pay item',
+    totalLabel: 'Total salary', totalHelp: 'Your regular pay before any tax is cut. Add bonus and other allowances below.', example: 'Example: 45,000 a month',
+    defaultPeriod: 'month', addLabel: 'Add another pay item', totalExtras: ['festival', 'incentive', 'other'],
     tip: 'Look at your payslip or salary certificate. Use the gross amount, before deductions.',
     lines: [
       { id: 'basic', label: 'Basic salary', sign: 1, period: 'month' },
       { id: 'hra', label: 'House rent allowance', sign: 1, period: 'month' },
       { id: 'medical', label: 'Medical allowance', sign: 1, period: 'month' },
       { id: 'conv', label: 'Conveyance allowance', sign: 1, period: 'month' },
-      { id: 'festival', label: 'Festival bonus', help: 'Eid bonus, usually twice a year', sign: 1, period: 'year' },
+      { id: 'festival', label: 'Festival bonus', help: 'Add both Eid bonuses together, for the year.', sign: 1, period: 'year' },
+      { id: 'incentive', label: 'Performance bonus or incentive', sign: 1, period: 'year' },
       { id: 'other', label: 'Other allowances or overtime', sign: 1, period: 'month' },
+      { id: 'leave', label: 'Leave encashment', sign: 1, period: 'year' },
+      { id: 'car', label: 'Company car provided', help: 'Counted at 15,000 a month up to 1500cc, 20,000 up to 2000cc, 30,000 up to 2500cc, 50,000 above. Enter that figure.', sign: 1, period: 'month' },
+      { id: 'house', label: 'Company-provided housing (monthly rent value)', help: 'Only if your employer gives you a house free or pays all the rent.', sign: 1, period: 'month' },
+    ],
+  },
+  {
+    id: 'salaryGovt', title: 'Salary (government job)', intro: 'For government staff, public bodies, state-owned banks, insurers and financial companies, police and BGB.',
+    totalLabel: 'Basic pay', totalHelp: 'Your monthly basic pay, before any deduction.', example: 'Example: 35,500 a month',
+    defaultPeriod: 'month', addLabel: 'Add another taxable pay item', totalExtras: ['festival', 'incentive'],
+    tip: 'The usual one-third salary exemption does not apply to you.',
+    notTaxed: 'Only basic pay, festival allowance and bonus are taxed. Leave out medical, house rent, entertainment, Bangla New Year and other allowances in your pay order.',
+    requiredLine: { id: 'basic', hint: 'Add your basic pay to see the correct tax. Right now only the bonus is counted.' },
+    lines: [
+      { id: 'basic', label: 'Basic pay', sign: 1, period: 'month' },
+      { id: 'festival', label: 'Festival allowance or Eid bonus', help: 'Add both Eid bonuses together, for the year.', sign: 1, period: 'year' },
+      { id: 'incentive', label: 'Incentive or other bonus', sign: 1, period: 'year' },
     ],
   },
   {
@@ -81,12 +110,15 @@ const HEADS: HeadDef[] = [
       { id: 'interest', label: 'Home loan interest paid', sign: -1, period: 'year' },
       { id: 'landtax', label: 'Land tax or council tax', sign: -1, period: 'year' },
       { id: 'insure', label: 'Insurance on the property', sign: -1, period: 'year' },
+      { id: 'advance', label: 'Refundable deposit or advance held at year end', help: 'Security deposit or advance rent you must give back. 10% of the balance counts as rent income (NBR guide).', sign: 1, period: 'year' },
+      { id: 'premium', label: 'Non-refundable premium (salami) received', help: 'Counts in full. If it covers several years, enter only the share for this year (lease length or 5 years, whichever is less).', sign: 1, period: 'year' },
     ],
   },
   {
     id: 'agri', title: 'Farming', intro: 'Income from crops, fish, livestock or poultry.',
     totalLabel: 'Net farming income', totalHelp: 'Sales minus the cost of farming', example: 'Example: 3,00,000 for the year',
     defaultPeriod: 'year', addLabel: 'Add another item', hasCosts: true,
+    notTaxed: 'If farming and bank interest are your only income, up to 5 lakh Tk of farming income may be tax-free (NBR guide). We confirm this when you file.',
     lines: [
       { id: 'sales', label: 'Sales of produce', sign: 1, period: 'year' },
       { id: 'costs', label: 'Seeds, feed, labour and other costs', sign: -1, period: 'year' },
@@ -96,23 +128,27 @@ const HEADS: HeadDef[] = [
     id: 'other', title: 'Other income', intro: 'Bank interest, dividend, pension, gifts, or anything else.',
     totalLabel: 'Total other income', totalHelp: 'All other money you received in the year', example: 'Example: 40,000 for the year',
     defaultPeriod: 'year', addLabel: 'Add another income',
+    notTaxed: 'Tax-free, so leave these out: government pension, government gratuity up to 2.5 crore, money sent home from abroad (remittance), and payouts from an approved provident or pension fund.',
     lines: [
-      { id: 'interest', label: 'Bank or savings interest', sign: 1, period: 'year' },
-      { id: 'dividend', label: 'Dividend from shares', sign: 1, period: 'year' },
-      { id: 'pension', label: 'Pension', sign: 1, period: 'month' },
+      { id: 'interest', label: 'Bank or savings interest', help: 'Enter the amount before tax was cut. The tax cut goes under "Tax you already paid".', sign: 1, period: 'year' },
+      { id: 'dividend', label: 'Dividend from shares', help: 'Enter the amount before tax was cut.', sign: 1, period: 'year' },
+      { id: 'pension', label: 'Pension from a private employer', sign: 1, period: 'month' },
       { id: 'other', label: 'Anything else', sign: 1, period: 'year' },
     ],
   },
   {
     id: 'invest', title: 'Your investments', intro: 'Money you put into approved savings. This can give you a tax rebate.',
     totalLabel: 'Total invested', totalHelp: 'Everything you invested in the year', example: 'Example: 3,00,000 for the year',
-    defaultPeriod: 'year', addLabel: 'Add another investment',
-    tip: 'Keep the receipts. We will check which ones qualify when you file.',
+    defaultPeriod: 'year', addLabel: 'Add another investment', startMode: 'items',
+    tip: 'Add each saving you have. Savings certificates count up to 5,00,000 and DPS up to 1,20,000 a year. Keep the receipts. We will check which ones qualify when you file.',
     lines: [
-      { id: 'sanchay', label: 'Savings certificates (Sanchayapatra)', sign: 1, period: 'year' },
-      { id: 'dps', label: 'DPS or fixed savings', sign: 1, period: 'month' },
+      { id: 'sanchay', label: 'Savings certificates (Sanchayapatra)', help: 'Counts up to 5,00,000.', sign: 1, period: 'year', cap: 500000 },
+      { id: 'dps', label: 'DPS or fixed savings', help: 'Counts up to 1,20,000 a year.', sign: 1, period: 'month', cap: 120000 },
       { id: 'life', label: 'Life insurance premium', sign: 1, period: 'year' },
-      { id: 'shares', label: 'Shares or mutual funds', sign: 1, period: 'year' },
+      { id: 'pf', label: "Provident fund or office savings fund (your share and your employer's)", help: 'Government provident fund, or a fund approved by the NBR.', sign: 1, period: 'year' },
+      { id: 'welfare', label: 'Welfare fund or group insurance contribution', sign: 1, period: 'year' },
+      { id: 'pension', label: 'Approved pension or superannuation fund', help: "Your and your employer's contribution to an approved fund.", sign: 1, period: 'year' },
+      { id: 'shares', label: 'New shares, mutual funds or ETF (listed)', help: 'Only new purchases on the stock exchange count.', sign: 1, period: 'year' },
       { id: 'zakat', label: 'Zakat fund or approved donation', sign: 1, period: 'year' },
     ],
   },
@@ -124,18 +160,29 @@ const HEADS: HeadDef[] = [
       { id: 'tdssal', label: 'Tax cut from salary (TDS)', sign: 1, period: 'month' },
       { id: 'tdsbank', label: 'Tax cut from bank interest', sign: 1, period: 'year' },
       { id: 'adv', label: 'Advance tax paid', sign: 1, period: 'year' },
-      { id: 'car', label: 'Tax paid on a car or other items', sign: 1, period: 'year' },
+      { id: 'car', label: 'Tax paid on a car or other items', help: 'Advance tax paid when you register a car or renew its fitness: 25,000 up to 1500cc, 50,000 up to 2000cc, 75,000 up to 2500cc, 2,00,000 up to 3000cc, 2,50,000 up to 3500cc, 4,00,000 up to 4500cc, 5,00,000 above.', sign: 1, period: 'year' },
+    ],
+  },
+  {
+    id: 'gains', title: 'Selling gold or a flat', intro: 'Profit from selling gold ornaments, or from a flat you received from a developer. These are taxed at their own flat rates.',
+    totalLabel: 'Total profit', totalHelp: 'Sale price minus what it cost you', example: '', defaultPeriod: 'year', addLabel: 'Add another item',
+    itemsOnly: true, startMode: 'items',
+    lines: [
+      { id: 'gold', label: 'Profit on gold ornaments sold (sale price minus cost)', help: 'Taxed at 5%, apart from your other income.', sign: 1, period: 'year' },
+      { id: 'flat', label: 'Profit on a developer flat (value minus cost)', help: 'Taxed at 15%, apart from your other income.', sign: 1, period: 'year' },
     ],
   },
 ];
 
 const PROFILES: { id: string; label: string; heads: string[]; note?: string }[] = [
   { id: 'none', label: 'No income now', heads: [], note: 'Student, unemployed or homemaker' },
-  { id: 'salary', label: 'I have a job', heads: ['salary'] },
+  { id: 'govt', label: 'Government job', heads: ['salaryGovt'], note: 'Civil service, public body, state-owned bank or insurer, police, BGB' },
+  { id: 'private', label: 'Other job', heads: ['salary'], note: 'Private company, bank, NGO, school and any other employer' },
   { id: 'business', label: 'Business or freelance', heads: ['business'] },
   { id: 'rent', label: 'I earn rent', heads: ['rent'] },
   { id: 'agri', label: 'Farming', heads: ['agri'] },
   { id: 'other', label: 'Pension, interest, other', heads: ['other'] },
+  { id: 'gains', label: 'Selling gold or a flat', heads: ['gains'], note: 'Gold ornaments, or a flat from a developer' },
 ];
 
 const TRIGGERS = [
@@ -145,20 +192,35 @@ const TRIGGERS = [
   'I am a member of a professional body (doctor, lawyer, engineer, accountant)',
   'I already have a TIN and filed last year',
   'I want a tax certificate for a bank loan, visa, tender or business',
+  'I am a company director, or a shareholder who also works for the company',
+  'I am a partner in a firm or association',
+  'I work in a management or executive post in a business',
+  'I took a loan of more than 20 lakh Tk',
+  'I hold a fixed deposit of 10 lakh Tk or more',
+  'I bought savings certificates worth more than 10 lakh Tk',
+  'My child studies in an English-medium school in a city corporation, district town or municipality',
+  'I have a gas or electricity connection in a city corporation or cantonment area',
+  'I am a member of a registered club',
+  'I have stood in a union council, municipality, city corporation or national election',
+  'I import or export goods',
 ];
 
 const emptyHead = (d: HeadDef): HeadState => ({
-  mode: 'total', period: d.defaultPeriod, total: '',
+  mode: d.startMode ?? 'total', period: d.defaultPeriod, total: '',
   lines: Object.fromEntries(d.lines.map((l) => [l.id, { v: '', p: l.period }])), extras: [],
 });
 
 const headTotals = (d: HeadDef, h: HeadState) => {
   const k = (p: Period) => (p === 'month' ? 12 : 1);
-  if (h.mode === 'total') return { plus: clean(h.total) * k(h.period), minus: 0 };
+  const capped = (l: LineDef | undefined, a: number) => (l?.cap ? Math.min(a, l.cap) : a);
+  if (h.mode === 'total') {
+    const extra = (d.totalExtras ?? []).reduce((sum, id) => sum + clean(h.lines[id]?.v ?? '') * k(h.lines[id]?.p ?? 'year'), 0);
+    return { plus: clean(h.total) * k(h.period) + extra, minus: 0 };
+  }
   let plus = 0;
   let minus = 0;
   d.lines.forEach((l) => {
-    const a = clean(h.lines[l.id]?.v ?? '') * k(h.lines[l.id]?.p ?? l.period);
+    const a = capped(l, clean(h.lines[l.id]?.v ?? '') * k(h.lines[l.id]?.p ?? l.period));
     l.sign === 1 ? (plus += a) : (minus += a);
   });
   h.extras.forEach((x) => {
@@ -168,16 +230,17 @@ const headTotals = (d: HeadDef, h: HeadState) => {
   return { plus, minus };
 };
 
-const KEY = 'intaxbd-calc-v1';
+const KEY = 'intaxbd-calc-v3';
 
 const Calculator: React.FC = () => {
   const contact = ContentRepository.getContact();
   const { t, lang } = useLang();
-  const docs = ContentRepository.getDocuments();
 
   const initial = () => {
     try {
       const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
+      // Older saved answers had one "I have a job" option. It becomes "Private job".
+      if (raw?.profiles?.includes('salary')) raw.profiles = raw.profiles.map((p: string) => (p === 'salary' ? 'private' : p));
       if (raw) return raw;
     } catch { /* ignore */ }
     return null;
@@ -193,32 +256,50 @@ const Calculator: React.FC = () => {
   );
   const [triggers, setTriggers] = useState<number[]>(saved?.triggers ?? []);
   const [wealth, setWealth] = useState<string>(saved?.wealth ?? '');
+  const [bigAssets, setBigAssets] = useState<boolean>(saved?.bigAssets ?? false);
+  const [view, setView] = useState<'quick' | 'full'>(saved?.view ?? 'quick');
+  const [copied, setCopied] = useState(false);
+  const [rentCommercial, setRentCommercial] = useState<boolean>(saved?.rentCommercial ?? false);
+  const [dependants, setDependants] = useState<number>(saved?.dependants ?? 0);
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ category, firstTime, profiles, showAll, heads, triggers, wealth }));
+      localStorage.setItem(KEY, JSON.stringify({ category, firstTime, profiles, showAll, heads, triggers, wealth, bigAssets, rentCommercial, dependants, view }));
     } catch { /* storage unavailable */ }
-  }, [category, firstTime, profiles, showAll, heads, triggers, wealth]);
+  }, [category, firstTime, profiles, showAll, heads, triggers, wealth, bigAssets, rentCommercial, dependants, view]);
 
   const reset = () => {
     setCategory('general'); setFirstTime(false); setProfiles([]); setShowAll(false);
-    setHeads(Object.fromEntries(HEADS.map((d) => [d.id, emptyHead(d)]))); setTriggers([]); setWealth('');
+    setHeads(Object.fromEntries(HEADS.map((d) => [d.id, emptyHead(d)]))); setTriggers([]); setWealth(''); setBigAssets(false); setRentCommercial(false); setDependants(0);
   };
 
   const toggleProfile = (id: string) =>
     setProfiles((p) => (id === 'none' ? (p.includes('none') ? [] : ['none']) : (p.includes(id) ? p.filter((x) => x !== id) : [...p.filter((x) => x !== 'none'), id])));
 
-  const incomeHeadIds = ['salary', 'business', 'rent', 'agri', 'other'];
+  const incomeHeadIds = ['salaryGovt', 'salary', 'business', 'rent', 'agri', 'other', 'gains'];
   const visibleIncome = showAll ? incomeHeadIds : incomeHeadIds.filter((id) => PROFILES.some((p) => profiles.includes(p.id) && p.heads.includes(id)));
   const hasIncomeProfile = visibleIncome.length > 0;
   const onlyNone = profiles.length > 0 && profiles.every((p) => p === 'none') && !showAll;
 
   const T = (id: string) => headTotals(HEADS.find((h) => h.id === id)!, heads[id]);
+  const lineYear = (head: string, id: string) => clean(heads[head]?.lines[id]?.v ?? '') * (heads[head]?.lines[id]?.p === 'month' ? 12 : 1);
+  // Guide: farming income up to 5 lakh is tax-free when farming and bank interest are the only income.
+  const otherNonInterest = T('other').plus - lineYear('other', 'interest');
+  const agriExemptEligible = T('agri').plus > 0 && T('salary').plus + T('salaryGovt').plus + T('business').plus + T('rent').plus + lineYear('gains', 'gold') + lineYear('gains', 'flat') + otherNonInterest <= 0;
   const input: TaxInput = {
     category, firstTime,
     salary: T('salary').plus,
+    salaryGovt: T('salaryGovt').plus,
+    bigAssets,
+    rentCommercial,
+    disabledDependants: dependants,
+    goldGain: lineYear('gains', 'gold'),
+    flatGain: lineYear('gains', 'flat'),
     business: Math.max(0, T('business').plus - T('business').minus),
-    rentReceived: T('rent').plus,
+    rentReceived: Math.max(0, T('rent').plus - lineYear('rent', 'advance') - lineYear('rent', 'premium')),
+    rentAdvanceBalance: lineYear('rent', 'advance'),
+    rentPremium: lineYear('rent', 'premium'),
+    agriExemptEligible,
     rentInterestAndTaxes: T('rent').minus,
     agriculture: Math.max(0, T('agri').plus - T('agri').minus),
     otherIncome: T('other').plus,
@@ -230,18 +311,48 @@ const Calculator: React.FC = () => {
   const r = calculateTax(input);
   const used = r.totalIncome > 0;
   useEffect(() => { if (used) track('calculator_used'); }, [used]);
-  const hasIncome = r.totalIncome > 0;
+  const hasIncome = r.totalIncome > 0 || r.capitalGainsTax > 0;
   const maxBand = Math.max(1, ...r.bands.map((b) => b.tax));
 
   const message = `Hello InTaxBD, I used the tax calculator for AY ${TAX_RULES.assessmentYear}. Total income about ${tk(r.totalIncome)}, estimated tax ${tk(r.totalTax)}. Please confirm my exact tax and help me file.`;
 
   const categories: [TaxpayerCategory, string][] = [
-    ['general', 'General'], ['womanOrSenior', 'Woman or 65+'], ['disabled', 'Person with disability'], ['freedomFighter', 'Freedom fighter'],
+    ['general', 'General'], ['womanOrSenior', 'Woman or 65+'], ['disabled', 'Person with disability or third gender'], ['freedomFighter', 'War-wounded freedom fighter or July fighter (gazetted)'],
   ];
 
   const setHead = (id: string, patch: Partial<HeadState>) => setHeads((h) => ({ ...h, [id]: { ...h[id], ...patch } }));
 
-  const needDocs = docs.filter((d) => d.id === 'all' || (d.id === 'employees' && (visibleIncome.includes('salary'))) || (d.id === 'business' && visibleIncome.includes('business')) || d.id === 'new');
+  // Papers to keep, from the NBR Income Tax Guide 2026-27, pp. 16-18.
+  const hasHead = (id: string) => visibleIncome.includes(id);
+  const papers = [
+    'Your TIN and national ID',
+    'Bank statements for the income year',
+    ...(hasHead('salary') || hasHead('salaryGovt') ? ['Salary statement (payslip or salary certificate)'] : []),
+    ...(hasHead('rent') ? ['Rent agreement or rent receipts, and the bank statement showing rent received', 'City corporation, municipal and land tax receipts', 'Bank loan interest certificate, if you bought or built the property with a loan', 'Property insurance premium receipts'] : []),
+    ...(hasHead('agri') ? ['Sharecropping papers, if you share the crop', 'Papers backing your costs, if you claim more than 60% of sales as cost'] : []),
+    ...(hasHead('business') ? ['Income statement and balance sheet for the year'] : []),
+    ...(hasHead('other') ? ['Bank interest certificate, dividend warrant or share broker statement'] : []),
+    ...(hasHead('gains') ? ['Copy of the sale deed or developer agreement', 'Copy of the challan, if tax was paid on the sale'] : []),
+    ...(input.investment > 0 ? ['Proof of each investment, for example life insurance premium receipts'] : []),
+    ...(input.taxPaid > 0 ? ['Tax deduction certificates (TDS) and payment challans'] : []),
+  ];
+
+  const summaryText = [
+    `InTaxBD tax estimate, assessment year ${TAX_RULES.assessmentYear}`,
+    `Taxable income: ${tk(r.totalIncome)}`,
+    `Tax-free limit: ${tk(r.threshold)}`,
+    `Tax before rebate: ${tk(r.taxBeforeRebate)}`,
+    r.rebate > 0 ? `Investment rebate: ${tk(r.rebate)}` : '',
+    r.surcharge > 0 ? `Wealth surcharge: ${tk(r.surcharge)}` : '',
+    r.capitalGainsTax > 0 ? `Tax on gold and flat profit: ${tk(r.capitalGainsTax)}` : '',
+    `Total tax: ${tk(r.totalTax)}`,
+    r.taxPaid > 0 ? `Already paid: ${tk(r.taxPaid)}` : '',
+    r.balance > 0 ? `Still to pay: ${tk(r.balance)}` : r.balance < 0 ? `May get back: ${tk(-r.balance)}` : '',
+    'This is an estimate. A qualified accountant will confirm your exact tax. www.intaxbd.com',
+  ].filter(Boolean).join('\n');
+  const copySummary = () => {
+    navigator.clipboard?.writeText(summaryText).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 2000); }).catch(() => undefined);
+  };
 
   // One question group per screen. The estimate follows the visitor along the bottom bar.
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
@@ -271,8 +382,16 @@ const Calculator: React.FC = () => {
         <p className="mt-3 text-[17px] text-muted">{t('calc.intro')}</p>
         <div className="mt-5 hidden md:block"><DeadlineChip /></div>
 
+        <div className="mt-6 inline-flex overflow-hidden rounded-lg border border-ink/25 text-[15px] font-semibold" role="group" aria-label="Calculator type">
+          {([['quick', 'Quick estimate'], ['full', 'Full calculator']] as const).map(([id, label]) => (
+            <button key={id} type="button" onClick={() => setView(id)} aria-pressed={view === id}
+              className={`min-h-[44px] px-4 ${view === id ? 'bg-ink text-white' : 'bg-surface'}`}>{label}</button>
+          ))}
+        </div>
+        {view === 'quick' && <QuickTax onFull={() => setView('full')} />}
+
         {/* Progress: filled up to the current step, earlier steps can be tapped to go back */}
-        <div ref={topRef} className="mt-8 scroll-mt-24">
+        <div ref={topRef} className={`mt-8 scroll-mt-24 ${view === 'quick' ? 'hidden' : ''}`}>
           <ol className="grid grid-cols-4 gap-1.5" aria-label="Progress">
             {steps.map((s) => (
               <li key={s.n}>
@@ -287,7 +406,7 @@ const Calculator: React.FC = () => {
         </div>
 
         {/* Step 1 */}
-        {step === 1 && (
+        {view === 'full' && step === 1 && (
           <section className="pop-in-soft mt-6">
             <h2 className="font-display text-3xl font-semibold tracking-tight">Tell us about you</h2>
             <p className="mt-2 text-[16px] text-muted">Tap everything that is true. You can pick more than one.</p>
@@ -317,11 +436,22 @@ const Calculator: React.FC = () => {
               <input type="checkbox" checked={firstTime} onChange={(e) => setFirstTime(e.target.checked)} className="h-5 w-5 accent-[#6FA832]" />
               This is my first time paying income tax
             </label>
+            <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-rule bg-surface p-3">
+              <p className="text-[15px] leading-snug">
+                <span className="font-semibold">Disabled children or dependants you support</span>
+                <span className="block text-[13px] text-muted">Each one adds 50,000 Tk to your tax-free amount.</span>
+              </p>
+              <div className="inline-flex shrink-0 items-center overflow-hidden rounded-md border border-ink/25" role="group" aria-label="Disabled children or dependants">
+                <button type="button" onClick={() => setDependants((d) => Math.max(0, d - 1))} disabled={dependants === 0} aria-label="One fewer" className="grid h-11 w-11 place-items-center text-xl disabled:opacity-40">−</button>
+                <span className="grid h-11 w-9 place-items-center text-[17px] font-semibold" aria-live="polite">{dependants}</span>
+                <button type="button" onClick={() => setDependants((d) => Math.min(9, d + 1))} aria-label="One more" className="grid h-11 w-11 place-items-center text-xl">+</button>
+              </div>
+            </div>
           </section>
         )}
 
         {/* Step 2 */}
-        {step === 2 && (
+        {view === 'full' && step === 2 && (
           <section className="pop-in-soft mt-6">
             <h2 className="font-display text-3xl font-semibold tracking-tight">Your income this year</h2>
             <p className="mt-2 text-[16px] text-muted">Add what you earned in the income year. Rough numbers are fine.</p>
@@ -336,7 +466,15 @@ const Calculator: React.FC = () => {
             )}
             <div className="mt-5 space-y-5">
               {visibleIncome.map((id) => (
-                <HeadCard key={id} def={HEADS.find((h) => h.id === id)!} state={heads[id]} set={(patch) => setHead(id, patch)} />
+                <div key={id}>
+                  <HeadCard def={HEADS.find((h) => h.id === id)!} state={heads[id]} set={(patch) => setHead(id, patch)} />
+                  {id === 'rent' && (
+                    <label className="mt-2 flex min-h-[48px] cursor-pointer items-start gap-3 px-1 text-[15px]">
+                      <input type="checkbox" checked={rentCommercial} onChange={(e) => setRentCommercial(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6FA832]" />
+                      This is a shop, office or other business property (a 30% repair allowance applies, instead of 25% for a home)
+                    </label>
+                  )}
+                </div>
               ))}
             </div>
             {profiles.length > 0 && !showAll && (
@@ -353,7 +491,7 @@ const Calculator: React.FC = () => {
         )}
 
         {/* Step 3 */}
-        {step === 3 && (
+        {view === 'full' && step === 3 && (
           <section className="pop-in-soft mt-6">
             <h2 className="font-display text-3xl font-semibold tracking-tight">Ways to pay less</h2>
             <p className="mt-2 text-[16px] text-muted">Optional. Skip anything that does not apply.</p>
@@ -389,6 +527,10 @@ const Calculator: React.FC = () => {
                   <div>
                     <label htmlFor="wealth" className="font-semibold">Net wealth (advanced)<Help text="All your assets (land, flats, cars, savings, gold) minus loans. A surcharge only applies above 4 crore Tk. Leave blank if below." /></label>
                     <MoneyInput id="wealth" value={wealth} onChange={setWealth} className="mt-2" />
+                    <label className="mt-3 flex min-h-[48px] cursor-pointer items-start gap-3 text-[15px]">
+                      <input type="checkbox" checked={bigAssets} onChange={(e) => setBigAssets(e.target.checked)} className="mt-1 h-5 w-5 shrink-0 accent-[#6FA832]" />
+                      I own more than one car, or a house over 8,000 sq ft (this adds a 10% surcharge on your tax, even if your wealth is under 4 crore)
+                    </label>
                   </div>
                 </div>
               </details>
@@ -397,12 +539,12 @@ const Calculator: React.FC = () => {
         )}
 
         {/* Step 4: the answer */}
-        {step === 4 && (
+        {view === 'full' && step === 4 && (
           <section className="pop-in-soft mt-6">
             <div className="rounded-xl border border-ink bg-surface p-5 shadow-[5px_5px_0_0_#0E1B33] sm:p-6" aria-live="polite">
               <p className="text-sm text-muted">{t('calc.result')}</p>
               <p className="mt-1 font-display text-[52px] font-semibold leading-none tracking-tight text-brand sm:text-6xl">{tk(r.totalTax)}</p>
-              {r.totalTax > 0 && <p className="mt-1 text-sm text-muted">About {tk(r.totalTax / 12)} a month if you set it aside.</p>}
+              {r.totalTax > 0 && <p className="mt-1 text-sm text-muted">{`About ${tk(r.totalTax / 12)} a month if you set it aside.`}</p>}
               <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 {!hasIncome && !r.belowLimitButTriggered
                   ? 'Add your income to see your tax.'
@@ -417,6 +559,17 @@ const Calculator: React.FC = () => {
                   {r.balance > 0 ? `You still need to pay ${tk(r.balance)}` : r.balance < 0 ? `You may get back ${tk(-r.balance)}` : 'Nothing more to pay'}
                 </div>
               )}
+            </div>
+
+            {hasIncome && r.totalIncome > r.threshold && (
+              <p className="mt-4 text-[15px] leading-relaxed text-muted">
+                {`Your taxable income is ${tk(r.totalIncome)}. The first ${tk(r.threshold)} is tax-free, and the rest is taxed in steps from 10% to 30%.`}
+                {r.rebate > 0 ? ` Your investments reduce the tax by ${tk(r.rebate)}.` : ''}
+              </p>
+            )}
+            <div className="mt-4 flex flex-wrap gap-2 print:hidden">
+              <button type="button" onClick={() => window.print()} className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-rule px-4 text-[15px] font-semibold hover:border-ink/40">Print or save as PDF</button>
+              <button type="button" onClick={copySummary} className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-rule px-4 text-[15px] font-semibold hover:border-ink/40">{copied ? 'Copied' : 'Copy summary'}</button>
             </div>
 
             {/* What to do with the number */}
@@ -441,7 +594,7 @@ const Calculator: React.FC = () => {
                 <span>Invest about <b>{tk(r.extraRebateAvailable / TAX_RULES.rebate.investmentRate)}</b> more in approved savings and your tax could drop by up to <b>{tk(r.extraRebateAvailable)}</b>.</span>
               </p>
             )}
-            {visibleIncome.includes('salary') && input.taxPaid === 0 && input.salary > r.threshold && (
+            {(visibleIncome.includes('salary') || visibleIncome.includes('salaryGovt')) && input.taxPaid === 0 && input.salary + (input.salaryGovt ?? 0) > r.threshold && (
               <p className="mt-3 text-[13px] text-muted">Tip: tax is often already cut from salary. Add it under "Tax you already paid" so you do not pay twice.</p>
             )}
 
@@ -455,10 +608,12 @@ const Calculator: React.FC = () => {
                 <dl className="space-y-2 text-[15px]">
                   <Row label="Taxable income" value={tk(r.totalIncome)} />
                   {r.salaryExempt > 0 && <Row label="Salary part not taxed" value={`− ${tk(r.salaryExempt)}`} muted />}
+                  {r.agriExempt > 0 && <Row label="Farming income tax-free (up to 5 lakh Tk)" value={`− ${tk(r.agriExempt)}`} muted />}
                   <Row label="Tax-free limit" value={tk(r.threshold)} muted />
                   <Row label="Tax on slabs" value={tk(r.taxBeforeRebate)} />
                   {r.rebate > 0 && <Row label="Investment rebate" value={`− ${tk(r.rebate)}`} good />}
                   {r.minimumApplied && <Row label="Minimum tax applied" value={tk(r.taxAfterRebate)} />}
+                  {r.capitalGainsTax > 0 && <Row label="Tax on gold and flat profit (5% and 15%)" value={`+ ${tk(r.capitalGainsTax)}`} />}
                   {r.surcharge > 0 && <Row label={`Wealth surcharge (${r.surchargeRate * 100}%)`} value={`+ ${tk(r.surcharge)}`} />}
                   <Row label={t('calc.total')} value={tk(r.totalTax)} bold />
                   {r.taxPaid > 0 && <Row label="Already paid" value={`− ${tk(r.taxPaid)}`} muted />}
@@ -488,7 +643,7 @@ const Calculator: React.FC = () => {
               <div className="mt-5 rounded-xl bg-leaf/10 p-4">
                 <p className="font-display text-lg font-semibold tracking-tight">Papers to keep ready</p>
                 <ul className="mt-2 space-y-1 text-[15px]">
-                  {needDocs.map((d) => <li key={d.id}><b>{d.category}:</b> {d.items.join(', ')}</li>)}
+                  {papers.map((p) => <li key={p} className="flex gap-2"><span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-deep" aria-hidden="true" />{p}</li>)}
                 </ul>
               </div>
             )}
@@ -505,7 +660,7 @@ const Calculator: React.FC = () => {
             <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
               <Info className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
-                An estimate for common cases. It does not cover capital gains, foreign income, company tax, or special exemptions.
+                An estimate for common cases. It does not cover company tax, partnership shares, foreign income or special exemptions.
                 Rates can change with each Finance Act. A qualified accountant will confirm your exact tax.
               </span>
             </p>
@@ -531,7 +686,7 @@ const Calculator: React.FC = () => {
       </main>
 
       {/* Steps 1 to 3: the estimate and the next move stay in reach */}
-      {step < 4 && (
+      {view === 'full' && step < 4 && (
         <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg lg:bottom-5">
           <div className="min-w-0" aria-live="polite">
             {step === 1 || !showEstimate ? (
@@ -629,10 +784,35 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
   const setLine = (id: string, patch: Partial<{ v: string; p: Period }>) => set({ lines: { ...state.lines, [id]: { ...state.lines[id], ...patch } } });
   const setExtra = (id: string, patch: Partial<Extra>) => set({ extras: state.extras.map((x) => (x.id === id ? { ...x, ...patch } : x)) });
 
+  const renderLine = (l: LineDef) => (
+    <div key={l.id}>
+      <label htmlFor={`${def.id}-${l.id}`} className="block text-[15px] font-semibold">
+        {l.label}{l.sign === -1 && <span className="ml-1.5 rounded bg-ink/10 px-1.5 py-0.5 text-[11px] font-bold text-ink/70">minus</span>}
+      </label>
+      {l.help && <p className="text-[13px] text-muted">{l.help}</p>}
+      <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
+        <MoneyInput id={`${def.id}-${l.id}`} value={state.lines[l.id].v} onChange={(v) => setLine(l.id, { v })} className="min-w-0 flex-1" />
+        <PeriodToggle value={state.lines[l.id].p} onChange={(p) => setLine(l.id, { p })} />
+      </div>
+      {state.lines[l.id].p === 'month' && clean(state.lines[l.id].v) > 0 && (
+        <p className="mt-1 text-[13px] text-muted">{fmt(state.lines[l.id].v)} × 12 = {tk(clean(state.lines[l.id].v) * 12)} a year</p>
+      )}
+    </div>
+  );
+  const extraLines = def.lines.filter((l) => def.totalExtras?.includes(l.id));
+  const basicEntered = !def.requiredLine || (state.mode === 'total' ? clean(state.total) > 0 : clean(state.lines[def.requiredLine.id]?.v ?? '') > 0);
+  const extrasSum = state.mode === 'total' ? t.plus - clean(state.total) * (state.period === 'month' ? 12 : 1) : 0;
+
   return (
     <div className="rounded-xl border border-rule bg-surface p-4 sm:p-5">
       <h3 className="font-display text-xl font-semibold tracking-tight">{def.title}</h3>
       <p className="text-[14px] text-muted">{def.intro}</p>
+      {def.notTaxed && (
+        <p className="mt-2 flex items-start gap-2 rounded-lg bg-leaf/10 p-3 text-[14px] leading-snug">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+          {def.notTaxed}
+        </p>
+      )}
 
       {state.mode === 'total' ? (
         <div className="mt-4">
@@ -642,22 +822,17 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
             <PeriodToggle value={state.period} onChange={(p) => set({ period: p })} />
           </div>
           <p className="mt-1.5 text-[13px] text-muted">{def.example}</p>
+          {extraLines.length > 0 && (
+            <div className="mt-4 space-y-3.5 border-t border-rule pt-4">
+              <p className="text-[14px] font-semibold text-muted">Also add, if you get them (not in the total above)</p>
+              {extraLines.map(renderLine)}
+            </div>
+          )}
           <button type="button" onClick={() => set({ mode: 'items' })} className="mt-1 min-h-[44px] text-[14px] font-semibold text-brand underline">Not sure of the total? Break it down</button>
         </div>
       ) : (
         <div className="mt-4 space-y-3.5">
-          {def.lines.map((l) => (
-            <div key={l.id}>
-              <label htmlFor={`${def.id}-${l.id}`} className="block text-[15px] font-semibold">
-                {l.label}{l.sign === -1 && <span className="ml-1.5 rounded bg-ink/10 px-1.5 py-0.5 text-[11px] font-bold text-ink/70">minus</span>}
-              </label>
-              {l.help && <p className="text-[13px] text-muted">{l.help}</p>}
-              <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:items-center">
-                <MoneyInput id={`${def.id}-${l.id}`} value={state.lines[l.id].v} onChange={(v) => setLine(l.id, { v })} className="min-w-0 flex-1" />
-                <PeriodToggle value={state.lines[l.id].p} onChange={(p) => setLine(l.id, { p })} />
-              </div>
-            </div>
-          ))}
+          {def.lines.map(renderLine)}
 
           {state.extras.map((x) => (
             <div key={x.id} className="rounded-lg border border-dashed border-ink/30 p-3">
@@ -683,7 +858,7 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
             </div>
           ))}
 
-          <button type="button" onClick={() => set({ mode: 'total' })} className="block min-h-[44px] text-[14px] font-semibold text-muted underline">Back to one total</button>
+          {!def.itemsOnly && <button type="button" onClick={() => set({ mode: 'total' })} className="block min-h-[44px] text-[14px] font-semibold text-muted underline">Back to one total</button>}
           <button type="button" onClick={() => set({ extras: [...state.extras, { id: uid(), label: '', v: '', p: def.defaultPeriod, sign: def.hasCosts ? -1 : 1 }] })}
             className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand">
             <Plus className="h-4 w-4" aria-hidden="true" /> {def.addLabel}
@@ -691,9 +866,13 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
         </div>
       )}
 
+      {def.requiredLine && t.plus > 0 && !basicEntered && (
+        <p role="alert" className="mt-4 rounded-md border border-ink/20 bg-surface px-3 py-2 text-[14px] font-semibold">{def.requiredLine.hint}</p>
+      )}
+
       {net !== 0 && (
         <p className="mt-4 rounded-md bg-leaf/15 px-3 py-2 text-[15px] font-semibold">
-          {def.hasCosts && t.minus > 0 ? `${tk(t.plus)} − ${tk(t.minus)} = ` : state.mode === 'items' ? 'Sum: ' : state.period === 'month' && state.mode === 'total' ? `${tk(clean(state.total))} × 12 = ` : 'Yearly total: '}
+          {def.hasCosts && t.minus > 0 ? `${tk(t.plus)} − ${tk(t.minus)} = ` : state.mode === 'items' ? 'Sum: ' : state.period === 'month' && state.mode === 'total' && extrasSum === 0 ? `${tk(clean(state.total))} × 12 = ` : 'Yearly total: '}
           {tk(net)}{def.hasCosts && net < 0 ? ' (a loss counts as zero)' : ''}
         </p>
       )}
