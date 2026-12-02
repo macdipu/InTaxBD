@@ -64,7 +64,7 @@ export const ContentRepository = {
 
   // The only public price. Change it here and it updates everywhere on the page.
   // Everything else is quoted per client, by income and the work involved.
-  getStartingPrice: (): StartingPrice => ({ amount: '999 Tk', audience: 'existing TIN holders' }),
+  getStartingPrice: (): StartingPrice => ({ amount: '500 Tk', audience: 'existing TIN holders' }),
 
   // Income bands people pick to tell us their range. No fees attached.
   getPricing: (): PricingTier[] => [
@@ -128,7 +128,7 @@ export const ContentRepository = {
     {
       id: 'f1b',
       question: 'How much does it cost?',
-      answer: 'It starts from 999 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.'
+      answer: 'It starts from 500 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.'
     },
     {
       id: 'f2',
@@ -196,7 +196,7 @@ export const ContentRepository = {
       label: 'Salaried or TIN holder',
       blurb: 'Employees and professionals with a salary or simple income',
       extras: ['Salary certificate and payslip review', 'Rebate planning for your savings'],
-      from: { basic: '999 Tk' },
+      from: { basic: '500 Tk' },
     },
     {
       id: 'freelancer',
@@ -219,9 +219,9 @@ export const ContentRepository = {
   ],
 
   getPackageLevels: (): PackageLevel[] => [
-    { id: 'basic', label: 'Basic', tagline: 'We prepare, you submit' },
-    { id: 'standard', label: 'Standard', tagline: 'We prepare and submit' },
-    { id: 'complete', label: 'Complete', tagline: 'Filing plus support' },
+    { id: 'basic', label: 'Basic', tagline: 'We file it online for you' },
+    { id: 'standard', label: 'Standard', tagline: 'Filing plus tax certificate' },
+    { id: 'complete', label: 'Complete', tagline: 'Filing plus year-round support' },
   ],
 
   // Rows of the comparison table. "level" is the first level (0 Basic, 1 Standard, 2 Complete) that includes it.
@@ -229,10 +229,11 @@ export const ContentRepository = {
     { label: 'Tax calculation by a qualified accountant', level: 0 },
     { label: 'Return prepared for you', level: 0 },
     { label: 'You confirm every figure', level: 0 },
-    { label: 'Submission to the NBR', level: 1 },
-    { label: 'Acknowledgement receipt', level: 1 },
-    { label: 'Tax certificate support', level: 2 },
+    { label: 'Filed online with the NBR', level: 0 },
+    { label: 'Acknowledgement receipt', level: 0 },
+    { label: 'Tax certificate support', level: 1 },
     { label: 'Help if the NBR sends a notice', level: 2 },
+    { label: 'Tax planning advice', level: 2 },
   ],
 
   getGuides: (): Guide[] => buildGuides(ContentRepository.getDeadline().label),

@@ -53,7 +53,7 @@ const CorporatePage: React.FC = () => {
   const generic = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent('Hello InTaxBD, I would like a quote for my business.')}`;
 
   const chip = (on: boolean) =>
-    `min-h-[48px] rounded-lg border-2 px-4 text-[15px] font-semibold transition-colors ${on ? 'border-leaf bg-leaf text-ink' : 'border-white/25 bg-white/5 text-white hover:border-white/60'}`;
+    `min-h-[44px] rounded-lg border-2 px-3 text-[14px] font-semibold transition-colors sm:px-4 sm:text-[15px] ${on ? 'border-leaf bg-leaf text-ink' : 'border-white/25 bg-white/5 text-white hover:border-white/60'}`;
 
   return (
     <div className="min-h-screen bg-paper text-ink">

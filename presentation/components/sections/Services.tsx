@@ -2,21 +2,18 @@ import { useLang } from '../../i18n/lang';
 import React from 'react';
 import { Section, SectionHeading, Button } from '../ui/Primitives';
 import { Rule, Tick } from '../ui/Motion';
+import { MessageCircle } from 'lucide-react';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { scrollToId } from '../layout/Navbar';
-
-// Where each line of service usually starts on the fee scale.
-const startingTier: Record<string, number> = { individual: 1, business: 3, special: 1 };
 
 const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChange }) => {
   const { lang, tx } = useLang();
   const services = ContentRepository.getServices();
   const additional = ContentRepository.getAdditionalServices();
 
-  const seeFee = (id: string) => {
-    onTierChange(startingTier[id] ?? 1);
-    scrollToId('pricing');
-  };
+  const contact = ContentRepository.getContact();
+  const quoteHref = (title: string) =>
+    `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello InTaxBD, I would like a quote for: ${title}.`)}`;
 
   return (
     <Section id="services" className="border-t border-rule bg-surface">
@@ -58,13 +55,14 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
                   <h3 className="nudge font-display text-2xl font-semibold leading-tight tracking-tight">
                     {service.title}
                   </h3>
-                  <button
-                    type="button"
-                    onClick={() => seeFee(service.id)}
-                    className="mt-3 hidden min-h-[44px] text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand md:inline-block"
+                  <a
+                    href={quoteHref(service.title)}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-3 hidden min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand md:inline-flex"
                   >
-                    Get a quote
-                  </button>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
+                  </a>
                 </div>
                 <ul className="space-y-2.5 md:col-span-7 md:space-y-3">
                   {service.description.map((item, i) => (
@@ -76,13 +74,14 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
                     </li>
                   ))}
                 </ul>
-                <button
-                  type="button"
-                  onClick={() => seeFee(service.id)}
-                  className="min-h-[44px] justify-self-start text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 md:hidden"
+                <a
+                  href={quoteHref(service.title)}
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 justify-self-start text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 md:hidden"
                 >
-                  Get a quote
-                </button>
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
+                </a>
               </div>
             </div>
           ))}

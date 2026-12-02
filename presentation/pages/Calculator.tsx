@@ -269,7 +269,7 @@ const Calculator: React.FC = () => {
         <p className="text-sm font-semibold text-leaf-deep">Assessment Year {TAX_RULES.assessmentYear} · Income year {TAX_RULES.incomeYear}</p>
         <h1 className="mt-2 font-display text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-5xl">{t('calc.title')}</h1>
         <p className="mt-3 text-[17px] text-muted">{t('calc.intro')}</p>
-        <div className="mt-5"><DeadlineChip /></div>
+        <div className="mt-5 hidden md:block"><DeadlineChip /></div>
 
         {/* Progress: filled up to the current step, earlier steps can be tapped to go back */}
         <div ref={topRef} className="mt-8 scroll-mt-24">

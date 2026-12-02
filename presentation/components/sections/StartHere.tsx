@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Briefcase, Laptop, Plane, Store, Building2 } from 'lucide-react';
 import { Section, SectionHeading, Button } from '../ui/Primitives';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { useLang } from '../../i18n/lang';
 
 // Each persona picks a starting fee tier, the services that fit and the document groups to gather.
 const PERSONAS = [
-  { id: 'salaried', label: 'Salaried', tier: 0, services: ['Individual tax return', 'Tax certificate support', 'Rebate planning'], docs: ['all', 'employees'] },
-  { id: 'freelancer', label: 'Freelancer', tier: 1, services: ['Freelancer income tax', 'Tax planning', 'Tax certificate support'], docs: ['all', 'additional'] },
-  { id: 'nrb', label: 'NRB (abroad)', tier: 1, services: ['NRB tax return', 'Investment & asset disclosure'], docs: ['all', 'new'] },
-  { id: 'business', label: 'Business owner', tier: 2, services: ['Proprietorship / partnership return', 'Financial statements', 'VAT return'], docs: ['all', 'business'] },
-  { id: 'company', label: 'Company', tier: 3, services: ['Company return', 'RJSC return', 'Financial statements', 'Internal audit & SOP'], docs: ['all', 'business'] },
+  { id: 'salaried', label: 'Salaried', icon: Briefcase, blurb: 'Job at a company, bank or office', tier: 0, services: ['Individual tax return', 'Tax certificate support', 'Rebate planning'], docs: ['all', 'employees'] },
+  { id: 'freelancer', label: 'Freelancer', icon: Laptop, blurb: 'Online or contract income', tier: 1, services: ['Freelancer income tax', 'Tax planning', 'Tax certificate support'], docs: ['all', 'additional'] },
+  { id: 'nrb', label: 'NRB (abroad)', icon: Plane, blurb: 'Living and earning abroad', tier: 1, services: ['NRB tax return', 'Investment & asset disclosure'], docs: ['all', 'new'] },
+  { id: 'business', label: 'Business owner', icon: Store, blurb: 'Shop, firm or partnership', tier: 2, services: ['Proprietorship / partnership return', 'Financial statements', 'VAT return'], docs: ['all', 'business'] },
+  { id: 'company', label: 'Company', icon: Building2, blurb: 'Private or public limited', tier: 3, services: ['Company return', 'RJSC return', 'Financial statements', 'Internal audit & SOP'], docs: ['all', 'business'] },
 ] as const;
 
 const StartHere: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChange }) => {
@@ -29,14 +29,19 @@ const StartHere: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChan
     <Section id="start" className="border-t border-rule">
       <SectionHeading title={t('start.title')} intro={t('start.sub')} />
       <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-        {PERSONAS.map((p) => {
+        {PERSONAS.map((p, idx) => {
           const on = pick?.id === p.id;
+          const Icon = p.icon;
           return (
             <button key={p.id} type="button" onClick={() => choose(p)} aria-pressed={on}
-              className={`min-h-[72px] rounded-xl border-2 p-3.5 text-left font-display text-lg font-semibold tracking-tight transition-all ${
+              className={`flex min-h-[112px] flex-col items-start gap-1 rounded-xl border-2 p-3.5 text-left transition-all ${idx === PERSONAS.length - 1 ? 'col-span-2 md:col-span-1' : ''} ${
                 on ? 'border-leaf-deep bg-leaf/15' : 'border-rule bg-surface hover:-translate-y-0.5 hover:border-ink/40'
               }`}>
-              {p.label}
+              <span className={`grid h-9 w-9 place-items-center rounded-full ${on ? 'bg-leaf text-ink' : 'bg-ink/[.06] text-ink'}`}>
+                <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span className="font-display text-lg font-semibold leading-tight tracking-tight">{p.label}</span>
+              <span className="text-[13px] leading-snug text-muted">{p.blurb}</span>
             </button>
           );
         })}

@@ -29,6 +29,11 @@ export const BN: Record<string, string> = {
   'Saddam holds both a BBA and an MBA in Finance from the University of Dhaka, alongside an LLB from National University, a multidisciplinary background that bridges financial acumen with legal precision. Further strengthening his accounting and auditing expertise, he completed his Chartered Accountancy Course (CACC) at M. Shahidul Islam & Co., having cleared the Certificate Level and currently advancing through the Professional Level.':
     'সাদ্দাম ঢাকা বিশ্ববিদ্যালয় থেকে ফাইন্যান্সে BBA ও MBA এবং জাতীয় বিশ্ববিদ্যালয় থেকে LLB করেছেন। আর্থিক বুঝ আর আইনি নিখুঁততার এই মিশ্র পটভূমি তাঁর শক্তি। হিসাব ও অডিটে দক্ষতা বাড়াতে তিনি এম. শহিদুল ইসলাম অ্যান্ড কোং-এ চার্টার্ড অ্যাকাউন্ট্যান্সি কোর্স (CACC) করেছেন। সার্টিফিকেট লেভেল পাস করেছেন এবং বর্তমানে প্রফেশনাল লেভেলে এগোচ্ছেন।',
 
+  'Required. We reply on WhatsApp.': 'আবশ্যক। আমরা WhatsApp-এ উত্তর দিই।',
+
+  // ---- Start here
+  'Job at a company, bank or office': 'কোম্পানি, ব্যাংক বা অফিসের চাকরি', 'Online or contract income': 'অনলাইন বা চুক্তিভিত্তিক আয়', 'Living and earning abroad': 'বিদেশে থেকে আয় করেন', 'Shop, firm or partnership': 'দোকান, ফার্ম বা অংশীদারি', 'Private or public limited': 'প্রাইভেট বা পাবলিক লিমিটেড',
+
   // ---- Home teasers
   'Running a company or business?': 'কোম্পানি বা ব্যবসা চালাচ্ছেন?', 'Company return, VAT, TDS, RJSC and books. Tell us the type and size and get a fixed quote.': 'কোম্পানির রিটার্ন, VAT, TDS, RJSC আর হিসাবের খাতা। ধরন ও আকার জানান, নির্দিষ্ট ফি পেয়ে যান।',
   'Get a business quote': 'ব্যবসার জন্য ফি জানুন', 'Not sure where you stand?': 'কোথায় দাঁড়িয়ে আছেন বুঝতে পারছেন না?', 'Plain guides: who must file, what a TIN is, tax slabs and what late filing costs.': 'সহজ গাইড: কারা রিটার্ন দেবেন, TIN কী, কর স্ল্যাব আর দেরিতে জমা দিলে কী খরচ।', 'Read the guides': 'গাইড পড়ুন',
@@ -39,7 +44,8 @@ export const BN: Record<string, string> = {
   'Salaried or TIN holder': 'চাকরিজীবী বা TIN আছে', 'Employees and professionals with a salary or simple income': 'বেতনভোগী ও পেশাজীবী, যাদের আয় বেতন বা সহজ ধরনের',
   'Freelancer or NRB': 'ফ্রিল্যান্সার বা প্রবাসী', 'Income from abroad, remittance and foreign assets': 'বিদেশ থেকে আয়, রেমিট্যান্স ও বিদেশি সম্পদ',
   'Proprietorship and partnership firms': 'একক মালিকানা ও অংশীদারি প্রতিষ্ঠান', 'Private and public limited companies': 'প্রাইভেট ও পাবলিক লিমিটেড কোম্পানি',
-  'Basic': 'বেসিক', 'Standard': 'স্ট্যান্ডার্ড', 'Complete': 'কমপ্লিট', 'We prepare, you submit': 'আমরা তৈরি করি, আপনি জমা দেন', 'We prepare and submit': 'আমরা তৈরি করি ও জমা দিই', 'Filing plus support': 'জমার সাথে সহায়তা',
+  'Basic': 'বেসিক', 'Standard': 'স্ট্যান্ডার্ড', 'Complete': 'কমপ্লিট', 'We file it online for you': 'আমরা অনলাইনে জমা দিয়ে দিই', 'Filing plus tax certificate': 'জমার সাথে ট্যাক্স সার্টিফিকেট', 'Filing plus year-round support': 'জমার সাথে সারা বছর সহায়তা',
+  'Filed online with the NBR': 'NBR-এ অনলাইনে জমা', 'Tax planning advice': 'কর পরিকল্পনা পরামর্শ',
   'Return prepared for you': 'আপনার জন্য রিটার্ন তৈরি', 'You confirm every figure': 'প্রতিটা অঙ্ক আপনি দেখে নেন', 'Everything in Basic': 'বেসিকের সবকিছু', 'Everything in Standard': 'স্ট্যান্ডার্ডের সবকিছু', 'Help if the NBR sends a notice': 'NBR নোটিশ পাঠালে সাহায্য',
   'Salary certificate and payslip review': 'বেতনের সার্টিফিকেট ও পেস্লিপ যাচাই', 'Rebate planning for your savings': 'আপনার সঞ্চয়ের জন্য রিবেট পরিকল্পনা', 'Foreign remittance declaration': 'বৈদেশিক রেমিট্যান্স ঘোষণা', 'Investment and asset disclosure': 'বিনিয়োগ ও সম্পদের বিবরণ',
   'Income and expense statement': 'আয়-ব্যয়ের বিবরণী', 'Company income tax return': 'কোম্পানির আয়কর রিটার্ন', 'RJSC annual return': 'RJSC বার্ষিক রিটার্ন',
@@ -183,7 +189,7 @@ export const BN: Record<string, string> = {
   'We reply with your fee on WhatsApp': 'আপনার ফি আমরা WhatsApp-এ জানিয়ে দেব', 'Get my quote': 'আমার ফি জানুন', 'Get a quote': 'ফি জানুন',
   'For existing TIN holders. Your exact fee depends on your income, we confirm it before we start.': 'যাদের TIN আছে তাদের জন্য। আপনার সঠিক ফি আয়ের উপর নির্ভর করে, কাজ শুরুর আগেই জানিয়ে দেব।',
   'How much does it cost?': 'খরচ কত পড়বে?',
-  'It starts from 999 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.': 'যাদের TIN আছে তাদের জন্য ৯৯৯ টাকা থেকে শুরু। সঠিক ফি আপনার আয় আর কাজের উপর নির্ভর করে, তাই আয়ের পরিসীমা মেসেজ করে জানান, কাজ শুরুর আগেই আমরা একটা নির্দিষ্ট ফি জানিয়ে দেব। ফি VAT ছাড়া।',
+  'It starts from 500 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.': 'যাদের TIN আছে তাদের জন্য ৫০০ টাকা থেকে শুরু। সঠিক ফি আপনার আয় আর কাজের উপর নির্ভর করে, তাই আয়ের পরিসীমা মেসেজ করে জানান, কাজ শুরুর আগেই আমরা একটা নির্দিষ্ট ফি জানিয়ে দেব। ফি VAT ছাড়া।',
   'Below 4,00,000 Tk': '৪ লাখ টাকার নিচে', '4–10 lacs Tk': '৪–১০ লাখ টাকা', '10–25 lacs Tk': '১০–২৫ লাখ টাকা', '25–40 lacs Tk': '২৫–৪০ লাখ টাকা',
   '40–60 lacs Tk': '৪০–৬০ লাখ টাকা', '60 lacs–1 crore Tk': '৬০ লাখ–১ কোটি টাকা', 'More than 1 crore Tk': '১ কোটি টাকার বেশি',
 

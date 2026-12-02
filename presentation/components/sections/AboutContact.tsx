@@ -10,6 +10,7 @@ const fieldClass =
   'mt-2 block w-full rounded-md border border-white/25 bg-white/5 px-4 py-3 text-[16px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/50 focus:bg-white/10';
 
 type FormKey = 'name' | 'phone' | 'email' | 'reference' | 'message';
+const REQUIRED: FormKey[] = ['name', 'phone', 'message'];
 type Errors = Partial<Record<FormKey, string>>;
 
 const validate = (f: Record<FormKey, string>): Errors => {
@@ -227,6 +228,7 @@ export const Contact: React.FC = () => {
     <div className={extra}>
       <label htmlFor={`f-${key}`} className="block text-sm font-medium text-white/80">
         {label}
+        {REQUIRED.includes(key) && <span aria-hidden="true" className="ml-0.5 text-leaf">*</span>}
       </label>
       <div
         key={shakeKey.field === key ? shakeKey.n : 0}
@@ -379,6 +381,7 @@ export const Contact: React.FC = () => {
                   </Stamp>
                 </div>
               </div>
+              <p className="text-[13px] text-white/60"><span aria-hidden="true" className="text-leaf">*</span> Required. We reply on WhatsApp.</p>
             </form>
           </div>
 

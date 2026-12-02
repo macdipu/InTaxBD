@@ -44,22 +44,7 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
     };
   }, [slipIn, reduce]);
 
-  // While dragging, the stamp lifts; on release it stamps the new fee.
-  const [lifted, setLifted] = useState(false);
-  const [stampKey, setStampKey] = useState(0);
-  const restamp = () => {
-    setLifted(false);
-    setStampKey((k) => k + 1);
-  };
-  const onPointerDown = () => {
-    if (!stamped) return;
-    setLifted(true);
-    window.addEventListener('pointerup', restamp, { once: true });
-    window.addEventListener('pointercancel', restamp, { once: true });
-  };
-
   const message = `Hello InTaxBD, my total income/assets is ${tier.label}. Please share your fee for my ${year.assessmentYear} return.`;
-  const fill = (tierIndex / (tiers.length - 1)) * 100;
 
   return (
     <section id="home" className="overflow-x-clip px-5 pb-14 pt-24 sm:px-8 md:px-10 md:pb-24 md:pt-36">
@@ -85,23 +70,23 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             {t('hero.sub')}
           </p>
 
-          <div className="rv-fade mt-6 md:mt-8"><DeadlineChip /></div>
-
           <div
-            className="rv-fade mt-9 hidden flex-wrap gap-3 lg:flex"
+            className="rv-fade mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap md:mt-9"
             style={{ '--d': '520ms' } as React.CSSProperties}
           >
             <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {t('hero.fees')}
             </Button>
-            <Button variant="outline" href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToId('how-it-works'); }}>
-              {t('hero.how')}
-            </Button>
             <Button variant="primary" href={withLang('/calculator', lang)} onClick={linkClick('/calculator')} className="relative">
               <Calculator className="h-4 w-4" aria-hidden="true" /> {t('calc.nav')}
             </Button>
+            <Button variant="outline" href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToId('how-it-works'); }} className="hidden sm:inline-flex">
+              {t('hero.how')}
+            </Button>
           </div>
+
+          <div className="rv-fade mt-7 md:mt-9"><DeadlineChip /></div>
         </div>
 
         {/* Right: the return slip (fee finder) */}
@@ -120,61 +105,19 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             </div>
             <Rule className="mt-3 text-ink" delay={500} />
 
-            <p id="fee-help" className="mt-4 text-sm text-muted">
+            <label htmlFor="hero-range" className="mt-4 block text-sm text-muted">
               {t('fee.help')}
-            </p>
-            <p className="mt-1 h-8 overflow-hidden font-display text-[22px] font-semibold tracking-tight" aria-hidden="true">
-              <span key={tier.id} className="swap-in">
-                {tier.label}
-              </span>
-            </p>
-
-            <div className="mt-3">
-              <input
-                type="range"
-                min={0}
-                max={tiers.length - 1}
-                step={1}
-                value={tierIndex}
-                onChange={(e) => onTierChange(Number(e.target.value))}
-                onPointerDown={onPointerDown}
-                onKeyUp={() => stamped && restamp()}
-                className="fee-range"
-                style={{ '--fill': `${fill}%` } as React.CSSProperties}
-                aria-label="Total income or assets"
-                aria-describedby="fee-help"
-                aria-valuetext={tier.label}
-              />
-              <div className="flex justify-between px-[15px]" aria-hidden="true">
-                {tiers.map((t, i) => (
-                  <span
-                    key={t.id}
-                    className={`h-2 w-px transition-colors duration-200 ${i <= tierIndex ? 'bg-ink' : 'bg-rule'}`}
-                    style={{ transitionDelay: `${Math.abs(i - tierIndex) * 25}ms` }}
-                  />
-                ))}
-              </div>
-              <div className="mt-1.5 flex justify-between text-xs text-muted" aria-hidden="true">
-                <span>Below 4 lacs</span>
-                <span>Over 1 crore</span>
-              </div>
-            </div>
-
-            <div className="-mx-1 mt-3 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label="Quick pick">
+            </label>
+            <select
+              id="hero-range"
+              value={tierIndex}
+              onChange={(e) => onTierChange(Number(e.target.value))}
+              className="mt-2 block min-h-[48px] w-full rounded-md border border-ink/30 bg-surface px-3 text-[17px] font-semibold text-ink outline-none focus:border-brand"
+            >
               {tiers.map((t, i) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => { onTierChange(i); if (stamped) restamp(); }}
-                  aria-pressed={i === tierIndex}
-                  className={`min-h-[36px] shrink-0 rounded-full border px-3 text-[13px] font-semibold transition-colors ${
-                    i === tierIndex ? 'border-ink bg-ink text-white' : 'border-rule text-ink hover:border-ink'
-                  }`}
-                >
-                  {t.label}
-                </button>
+                <option key={t.id} value={i}>{t.label}</option>
               ))}
-            </div>
+            </select>
 
             <Rule className="mt-3 text-rule" delay={650} />
 
@@ -188,8 +131,6 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
 
               <Stamp
                 show={stamped}
-                lifted={lifted}
-                stampKey={stampKey}
                 className="absolute right-0 top-3 sm:right-1"
               >
                 Ready to file
@@ -229,18 +170,6 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             </button>
           </div>
 
-          {/* Mobile: secondary links sit under the slip */}
-          <Button variant="accent" fullWidth href={withLang('/calculator', lang)} onClick={linkClick('/calculator')} className="relative mt-6 lg:hidden">
-            <Calculator className="h-4 w-4" aria-hidden="true" /> {t('calc.nav')}
-          </Button>
-          <div className="mt-3 grid grid-cols-2 gap-3 lg:hidden">
-            <Button variant="outline" href="#pricing" onClick={(e) => { e.preventDefault(); scrollToId('pricing'); }} className="!px-3">
-              Get a quote
-            </Button>
-            <Button variant="outline" href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToId('how-it-works'); }} className="!px-3">
-              How it works
-            </Button>
-          </div>
         </div>
       </div>
 

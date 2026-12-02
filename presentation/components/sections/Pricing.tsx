@@ -24,7 +24,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
   const tier = tiers[tierIndex];
 
   const [typeIdx, setTypeIdx] = useState(0);
-  const [levelIdx, setLevelIdx] = useState(1);
+  const [levelIdx, setLevelIdx] = useState(0);
   const type = types[typeIdx];
   const level = levels[levelIdx];
 
@@ -82,28 +82,28 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
       <div data-reveal className="mt-6 overflow-hidden rounded-2xl border border-ink bg-surface shadow-[5px_5px_0_0_#0E1B33]">
         <table className="w-full table-fixed border-collapse text-left">
           <colgroup>
-            <col className="w-[40%] sm:w-[43%]" />
+            <col className="w-[34%] sm:w-[43%]" />
             {levels.map((l) => <col key={l.id} />)}
           </colgroup>
           <thead>
             <tr>
-              <th scope="col" className="p-3 align-bottom sm:p-5">
+              <th scope="col" className="p-2.5 align-bottom sm:p-5">
                 <span className="text-[12px] font-semibold uppercase tracking-wide text-muted">What is included</span>
               </th>
               {levels.map((l, i) => {
                 const on = i === levelIdx;
                 const price = type.from?.[l.id];
                 return (
-                  <th key={l.id} scope="col" className={`p-1.5 align-bottom sm:p-3 ${col(i)}`}>
+                  <th key={l.id} scope="col" className={`p-1 align-bottom sm:p-3 ${col(i)}`}>
                     <button
                       type="button"
                       onClick={() => setLevelIdx(i)}
                       aria-pressed={on}
-                      className={`flex min-h-[88px] w-full flex-col items-center justify-center rounded-xl px-1 py-2 text-center transition-colors sm:min-h-[104px] ${
+                      className={`flex min-h-[80px] w-full flex-col items-center justify-center rounded-lg px-0.5 py-2 text-center transition-colors sm:min-h-[104px] sm:rounded-xl sm:px-1 ${
                         on ? 'bg-ink text-white' : 'bg-paper text-ink hover:bg-ink/10'
                       }`}
                     >
-                      <span className="font-display text-lg font-semibold leading-tight tracking-tight sm:text-2xl">{l.label}</span>
+                      <span className="font-display text-[14px] font-semibold leading-tight tracking-tight min-[400px]:text-base sm:text-2xl">{l.label}</span>
                       <span className={`mt-0.5 hidden text-[12px] font-normal leading-tight sm:block ${on ? 'text-white/70' : 'text-muted'}`}>{l.tagline}</span>
                       <span className={`mt-1.5 text-[12px] font-semibold leading-tight sm:text-[14px] ${on ? 'text-leaf' : price ? 'text-brand' : 'text-muted'}`}>
                         {price ? <span>{`From ${price}`}</span> : <span>Quoted</span>}
@@ -117,7 +117,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
           <tbody>
             {features.map((f) => (
               <tr key={f.label} className="border-t border-rule">
-                <th scope="row" className="p-3 text-[14px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{f.label}</th>
+                <th scope="row" className="p-2.5 text-[13px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{f.label}</th>
                 {levels.map((l, i) => (
                   <td key={l.id} className={`px-1 py-3 text-center ${col(i)}`}>
                     {i >= f.level ? (
@@ -136,7 +136,7 @@ const Pricing: React.FC<PricingProps> = ({ tierIndex, onTierChange }) => {
             </tr>
             {type.extras.map((x) => (
               <tr key={x} className="border-t border-rule">
-                <th scope="row" className="p-3 text-[14px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{x}</th>
+                <th scope="row" className="p-2.5 text-[13px] font-medium leading-snug sm:px-5 sm:py-3.5 sm:text-[15px]">{x}</th>
                 {levels.map((l, i) => (
                   <td key={l.id} className={`px-1 py-3 text-center ${col(i)}`}>
                     <Check className="mx-auto h-5 w-5 text-leaf-deep" strokeWidth={3} aria-label="Included" />
