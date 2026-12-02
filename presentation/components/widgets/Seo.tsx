@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useLang } from '../../i18n/lang';
 import { translateBn } from '../../i18n/bn';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
-import { withLang } from '../../router';
+import { withLang, type Page } from '../../router';
 import { SEO_META, SEO_ORIGIN } from '../../seoMeta';
 
 const setMeta = (sel: string, attr: string, value: string) => {
@@ -26,11 +26,11 @@ const setAlternates = (basePath: string) => {
 
 // Keeps the page title, description, canonical, hreflang and social tags in step with the current
 // page and language, and adds structured data. Every language has its own URL (/ and /bn/).
-const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
+const Seo: React.FC<{ page: Page }> = ({ page }) => {
   const { lang } = useLang();
 
   useEffect(() => {
-    const m = SEO_META[calc ? 'calc' : 'home'];
+    const m = SEO_META[page === 'home' ? 'home' : page];
     const text = m[lang];
     const url = `${SEO_ORIGIN}${withLang(m.path, lang)}`;
     document.title = text.title;
@@ -44,15 +44,15 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     setMeta('meta[property="og:locale"]', 'content', lang === 'bn' ? 'bn_BD' : 'en_BD');
     setMeta('meta[property="og:locale:alternate"]', 'content', lang === 'bn' ? 'en_BD' : 'bn_BD');
     setAlternates(m.path);
-  }, [calc, lang]);
+  }, [page, lang]);
 
-  // FAQ rich results (landing page only), in the page language.
+  // FAQ rich results (landing and notice pages), in the page language.
   useEffect(() => {
     const id = 'ld-faq';
     document.getElementById(id)?.remove();
-    if (calc) return;
+    if (page === 'calc') return;
     const tr = (s: string) => (lang === 'bn' ? translateBn(s) : s);
-    const faq = ContentRepository.getFaq();
+    const faq = page === 'notice' ? ContentRepository.getNoticeFaq() : ContentRepository.getFaq();
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
@@ -64,13 +64,13 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [calc, lang]);
+  }, [page, lang]);
 
   // Calculator: WebApplication schema.
   useEffect(() => {
     const id = 'ld-calc';
     document.getElementById(id)?.remove();
-    if (!calc) return;
+    if (page !== 'calc') return;
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
@@ -87,7 +87,29 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [calc, lang]);
+  }, [page, lang]);
+
+  // Notice help: Service schema.
+  useEffect(() => {
+    const id = 'ld-notice';
+    document.getElementById(id)?.remove();
+    if (page !== 'notice') return;
+    const s = document.createElement('script');
+    s.id = id;
+    s.type = 'application/ld+json';
+    s.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: lang === 'bn' ? 'NBR আয়কর নোটিশ ও অডিট সহায়তা' : 'NBR income tax notice and audit support',
+      serviceType: 'Tax notice and audit support',
+      url: `${SEO_ORIGIN}${withLang('/notice', lang)}`,
+      inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
+      areaServed: { '@type': 'Country', name: 'Bangladesh' },
+      provider: { '@type': 'AccountingService', name: 'InTaxBD', url: SEO_ORIGIN },
+    });
+    document.head.appendChild(s);
+    return () => s.remove();
+  }, [page, lang]);
 
   return null;
 };

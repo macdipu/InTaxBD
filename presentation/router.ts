@@ -2,8 +2,11 @@ import type React from 'react';
 // Tiny path router. Each language has its own real URL so search engines can index both:
 //   /            English landing page      /calculator       English calculator
 //   /bn/         Bangla landing page       /bn/calculator    Bangla calculator
+//   /notice      English NBR notice help   /bn/notice        Bangla NBR notice help
 // The language is read from the URL, never guessed from the browser.
 export const CALC_PATH = '/calculator';
+export const NOTICE_PATH = '/notice';
+export type Page = 'home' | 'calc' | 'notice';
 export type PathLang = 'en' | 'bn';
 
 const BN_PREFIX = '/bn';
@@ -26,6 +29,11 @@ export const withLang = (path: string, lang: PathLang): string => {
   const base = stripLang(path);
   if (lang === 'en') return base;
   return base === '/' ? `${BN_PREFIX}/` : `${BN_PREFIX}${base}`;
+};
+
+export const currentPage = (): Page => {
+  const p = stripLang(window.location.pathname);
+  return p === CALC_PATH ? 'calc' : p === NOTICE_PATH ? 'notice' : 'home';
 };
 
 export const isCalcPath = () => stripLang(window.location.pathname) === CALC_PATH;

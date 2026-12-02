@@ -6,6 +6,7 @@ import ChatBubble from '../components/widgets/ChatBubble';
 import Services from '../components/sections/Services';
 import Pricing from '../components/sections/Pricing';
 import QuoteStrip from '../components/sections/QuoteStrip';
+import NoticeTeaser from '../components/sections/NoticeTeaser';
 import Process from '../components/sections/Process';
 import Documents from '../components/sections/Documents';
 import FAQ from '../components/sections/FAQ';
@@ -44,6 +45,7 @@ const Home: React.FC = () => {
         <QuoteStrip waText="Hello InTaxBD, I would like a quote to file my income tax return." />
         <Documents />
         <Section id="nbr-news-section" className="border-t border-rule empty:hidden"><NbrNews /></Section>
+        <NoticeTeaser />
         <FAQ />
         <AboutContact />
       </main>

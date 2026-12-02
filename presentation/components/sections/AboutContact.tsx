@@ -4,6 +4,7 @@ import { Phone, Mail, Globe, MessageCircle, Loader2, BadgePercent, ChevronDown }
 import { Section, SectionHeading, Button } from '../ui/Primitives';
 import { PenMark, Rule, Stamp } from '../ui/Motion';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
+import { TeamMember } from '../../../domain/entities/models';
 
 const fieldClass =
   'mt-2 block w-full rounded-md border border-white/25 bg-white/5 px-4 py-3 text-[16px] text-white placeholder:text-white/40 outline-none transition-colors focus:border-white/50 focus:bg-white/10';
@@ -43,9 +44,61 @@ const CallBack: React.FC = () => {
   );
 };
 
+const PersonCard: React.FC<{ m: TeamMember }> = ({ m }) => {
+  const [open, setOpen] = useState(false);
+  const bio = m.bio ?? [];
+  return (
+  <li className="rounded-xl border border-rule bg-surface p-5 sm:p-6">
+    <div className="flex items-center gap-4">
+      {m.photo && (
+        <img
+          src={m.photo}
+          alt={`Portrait of ${m.name}`}
+          width={160}
+          height={200}
+          loading="lazy"
+          className="h-24 w-20 shrink-0 rounded-lg object-cover object-top sm:h-28 sm:w-24"
+        />
+      )}
+      <div className="min-w-0">
+        <p className="font-display text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{m.name}</p>
+        <p className="mt-0.5 text-[15px] font-medium text-brand">{m.role}</p>
+      </div>
+    </div>
+    <ul className="mt-4 space-y-1 text-[14px] leading-snug text-muted">
+      {m.qualifications.map((q) => (
+        <li key={q} className="flex gap-2">
+          <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-leaf-deep" aria-hidden="true" />
+          {q}
+        </li>
+      ))}
+    </ul>
+    {bio.length > 0 && (
+      <div className="mt-4 border-t border-rule pt-4 text-[15px] leading-relaxed text-ink/85">
+        {open ? (
+          <div className="space-y-3">{bio.map((p) => <p key={p}>{p}</p>)}</div>
+        ) : (
+          <p className="line-clamp-3">{bio[0]}</p>
+        )}
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          className="mt-2 inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-brand"
+        >
+          {open ? 'Show less' : 'Read more'}
+          <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      </div>
+    )}
+  </li>
+  );
+};
+
 export const About: React.FC = () => {
   const { lang } = useLang();
   const leader = ContentRepository.getLeadership();
+  const people = [leader, ...ContentRepository.getTeamMembers()];
   const team = [
     ['CA professionals', 'Chartered accountants for audit, accounts and financial statements'],
     ['Income Tax Practitioners (ITP)', 'Registered practitioners who prepare and file your return'],
@@ -57,93 +110,72 @@ export const About: React.FC = () => {
   return (
     <>
       <Section id="about">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          {/* Leader portrait: side by side with the caption on phones */}
-          <figure data-reveal className="flex items-end gap-5 sm:gap-8 lg:col-span-4 lg:block">
-            <div className="rv-print w-32 shrink-0 overflow-hidden rounded-xl sm:w-44 lg:w-56">
-              <img
-                src={leader.photo}
-                alt={`Portrait of ${leader.name}`}
-                width={720}
-                height={964}
-                loading="lazy"
-                className="aspect-[3/4] w-full object-cover object-top"
-              />
-            </div>
-            <figcaption className="rv-fade lg:mt-5" style={{ '--d': '400ms' } as React.CSSProperties}>
-              <p className="font-display text-xl font-semibold leading-tight tracking-tight sm:text-2xl">{leader.name}</p>
-              <p className="mt-0.5 text-[15px] font-medium text-brand">{leader.role}</p>
-              <ul className="mt-2 space-y-0.5 text-[13px] leading-snug text-muted sm:text-sm">
-                {leader.qualifications.map((q) => (
-                  <li key={q}>{q}</li>
-                ))}
-              </ul>
-            </figcaption>
-          </figure>
+        <SectionHeading
+          title="Simplifying tax for individuals, small businesses and companies"
+          intro="Expert guidance for Tax, VAT, Regulatory Compliance and Company Affairs (RJSC), from one team of CA professionals, Income Tax Practitioners (ITP), income tax lawyers and qualified accountants."
+        />
 
-          <div className="lg:col-span-8">
-            <SectionHeading
-              title="Simplifying tax for individuals, small businesses and companies"
-              intro="Expert guidance for Tax, VAT, Regulatory Compliance and Company Affairs (RJSC), from one team of CA professionals, Income Tax Practitioners (ITP), income tax lawyers and qualified accountants."
-            />
+        <div data-reveal className="mt-10 md:mt-14">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">The people behind InTaxBD</h3>
+          <ul className="mt-6 grid items-start gap-6 md:grid-cols-2">
+            {people.map((m) => <PersonCard key={m.name} m={m} />)}
+          </ul>
+        </div>
 
-            <ul data-reveal className="mt-8 grid gap-x-8 gap-y-1 sm:grid-cols-2 md:mt-10">
-              {expertise.map((item, i) => (
-                <li key={item}>
-                  <Rule className="text-ink" delay={i * 90} />
-                  <p
-                    className="rv-fade py-3 font-display text-xl font-semibold tracking-tight"
-                    style={{ '--d': `${150 + i * 90}ms` } as React.CSSProperties}
-                  >
-                    {item}
-                  </p>
-                </li>
-              ))}
-            </ul>
-
-            <div data-reveal className="mt-10 md:mt-12">
-              <h3 className="font-display text-2xl font-semibold tracking-tight">The team behind your return</h3>
-              <p className="mt-2 max-w-2xl text-[15px] text-muted">
-                You do not deal with one person. You get a full team, so every part of your filing is checked by the right expert.
+        <ul data-reveal className="mt-12 grid gap-x-8 gap-y-1 sm:grid-cols-2 md:mt-16">
+          {expertise.map((item, i) => (
+            <li key={item}>
+              <Rule className="text-ink" delay={i * 90} />
+              <p
+                className="rv-fade py-3 font-display text-xl font-semibold tracking-tight"
+                style={{ '--d': `${150 + i * 90}ms` } as React.CSSProperties}
+              >
+                {item}
               </p>
-              <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                {team.map(([role, what]) => (
-                  <li key={role} className="relative rounded-lg border border-rule bg-surface p-4 pl-5">
-                    <span className="absolute inset-y-3 left-0 w-[3px] rounded bg-leaf" aria-hidden="true" />
-                    <p className="font-semibold text-ink">{role}</p>
-                    <p className="mt-0.5 text-[14px] leading-snug text-muted">{what}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </li>
+          ))}
+        </ul>
 
-            <div data-reveal className="mt-10 rounded-xl bg-surface p-5 md:mt-12 md:p-8">
-              <h3 className="font-display text-2xl font-semibold tracking-tight">What we stand for</h3>
-              <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink/85">
-                {lang === 'bn' ? (
-                  <>
-                    আমরা প্রতিটা রিটার্ন বানাই <PenMark delay={400}>সততার</PenMark> সাথে, আয়কর আইন ২০২৩ মেনে{' '}
-                    <PenMark delay={700}>নিয়মমাফিক</PenMark> জমা দিই, আর অঙ্কগুলো দেখি <PenMark delay={1000}>নিখুঁতভাবে</PenMark>।
-                    আপনার তথ্য শুধু NBR-কে দেওয়া হয়।
-                  </>
-                ) : (
-                  <>
-                    We prepare every return with <PenMark delay={400}>integrity</PenMark>, file it in{' '}
-                    <PenMark delay={700}>compliance</PenMark> with the Income Tax Act 2023, and check the figures with{' '}
-                    <PenMark delay={1000}>precision</PenMark>. Your information is shared only with the NBR.
-                  </>
-                )}
-              </p>
-              <div className="mt-6">
-                <p className="font-display text-xl font-semibold tracking-tight text-brand">{leader.name}</p>
-                <span className="mt-1.5 block w-48 border-t border-ink" aria-hidden="true" />
-                <p className="mt-1 text-[13px] text-muted">{leader.role}</p>
-              </div>
-            </div>
+        <div data-reveal className="mt-10 md:mt-12">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">The team behind your return</h3>
+          <p className="mt-2 max-w-2xl text-[15px] text-muted">
+            You do not deal with one person. You get a full team, so every part of your filing is checked by the right expert.
+          </p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {team.map(([role, what]) => (
+              <li key={role} className="relative rounded-lg border border-rule bg-surface p-4 pl-5">
+                <span className="absolute inset-y-3 left-0 w-[3px] rounded bg-leaf" aria-hidden="true" />
+                <p className="font-semibold text-ink">{role}</p>
+                <p className="mt-0.5 text-[14px] leading-snug text-muted">{what}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div data-reveal className="mt-10 rounded-xl bg-surface p-5 md:mt-12 md:p-8">
+          <h3 className="font-display text-2xl font-semibold tracking-tight">What we stand for</h3>
+          <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-ink/85">
+            {lang === 'bn' ? (
+              <>
+                আমরা প্রতিটা রিটার্ন বানাই <PenMark delay={400}>সততার</PenMark> সাথে, আয়কর আইন ২০২৩ মেনে{' '}
+                <PenMark delay={700}>নিয়মমাফিক</PenMark> জমা দিই, আর অঙ্কগুলো দেখি <PenMark delay={1000}>নিখুঁতভাবে</PenMark>।
+                আপনার তথ্য শুধু NBR-কে দেওয়া হয়।
+              </>
+            ) : (
+              <>
+                We prepare every return with <PenMark delay={400}>integrity</PenMark>, file it in{' '}
+                <PenMark delay={700}>compliance</PenMark> with the Income Tax Act 2023, and check the figures with{' '}
+                <PenMark delay={1000}>precision</PenMark>. Your information is shared only with the NBR.
+              </>
+            )}
+          </p>
+          <div className="mt-6">
+            <p className="font-display text-xl font-semibold tracking-tight text-brand">{leader.name}</p>
+            <span className="mt-1.5 block w-48 border-t border-ink" aria-hidden="true" />
+            <p className="mt-1 text-[13px] text-muted">{leader.role}</p>
           </div>
         </div>
       </Section>
-
     </>
   );
 };

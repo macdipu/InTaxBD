@@ -3,7 +3,7 @@ import { Home as HomeIcon, BadgePercent, Calculator, FileText, MessageCircle } f
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { scrollToId } from './Navbar';
 import { openChat } from '../widgets/ChatSheet';
-import { isCalcPath, navigate, linkClick, withLang } from '../../router';
+import { currentPage, navigate, linkClick, withLang } from '../../router';
 import { useLang } from '../../i18n/lang';
 
 // Native-app style bottom navigation for phones and tablets.
@@ -18,8 +18,8 @@ const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }
   ];
   const go = (e: React.MouseEvent, id: string) => {
     e.preventDefault();
-    // On the calculator page these tabs go back to the landing page and scroll to the section.
-    if (isCalcPath()) {
+    // Off the landing page these tabs go back to the landing page and scroll to the section.
+    if (currentPage() !== 'home') {
       navigate(`/#${id}`);
       return;
     }

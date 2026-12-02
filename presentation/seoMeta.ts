@@ -26,6 +26,17 @@ export const SEO_META = {
     },
     path: '/calculator',
   },
+  notice: {
+    en: {
+      title: 'NBR Income Tax Notice Help in Bangladesh | Audit and Notice Support | InTaxBD',
+      desc: 'Got a notice from the NBR? Send us a photo. Free first review by our CA professionals, ITPs and income tax lawyers, an explanation in plain words and a fixed fee before any work. Bangla and English.',
+    },
+    bn: {
+      title: 'NBR আয়কর নোটিশ সহায়তা | অডিট ও নোটিশ সাপোর্ট | InTaxBD',
+      desc: 'NBR থেকে নোটিশ পেয়েছেন? ছবি তুলে পাঠান। প্রথম পর্যালোচনা ফ্রি। আমাদের CA, ITP ও আয়কর আইনজীবীরা পড়ে সহজ ভাষায় বুঝিয়ে দেবেন, কাজ শুরুর আগেই নির্দিষ্ট ফি জানাবেন। বাংলা ও ইংরেজিতে।',
+    },
+    path: '/notice',
+  },
 } as const;
 
 // Plain-HTML body shown to crawlers and before JavaScript loads. React replaces it.
@@ -73,6 +84,36 @@ export const SEO_FALLBACK = {
       h1: 'বাংলাদেশের আয়কর ক্যালকুলেটর, ২০২৬-২৭',
       p: 'করবর্ষ ২০২৬-২৭-এর জন্য ফ্রি ক্যালকুলেটর। বেতন, ব্যবসা, ফ্রিল্যান্স ও ভাড়া আয়ের জন্য। স্ল্যাব, রিবেট, ন্যূনতম কর আর বাকি থাকা কর দেখে নিন।',
       items: [] as string[],
+      link: 'InTaxBD-তে ফিরে যান',
+      contact: 'কল করুন 01717170575',
+      switch: 'View in English',
+    },
+  },
+  notice: {
+    en: {
+      h1: 'Got a notice from the NBR? We read it, explain it and handle it',
+      p: 'Send a photo of your income tax notice on WhatsApp. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers read it, explain it in plain words. The first review is free, and you get a fixed fee before any work starts. Covers audit notices, requests for documents, revised returns and late filing penalties.',
+      items: [
+        'Audit selection notice',
+        'Notice asking for documents or an explanation',
+        'Revised return after a mistake',
+        'Late filing penalty or interest',
+        'Advice on disputes and appeals by income tax lawyers',
+      ],
+      link: 'Back to InTaxBD',
+      contact: 'Call 01717170575',
+      switch: 'বাংলায় দেখুন',
+    },
+    bn: {
+      h1: 'NBR থেকে নোটিশ পেয়েছেন? আমরা পড়ি, বুঝিয়ে দিই, সামলে নিই',
+      p: 'আপনার আয়কর নোটিশের ছবি WhatsApp-এ পাঠান। CA, আয়কর প্র্যাকটিশনার (ITP) ও আয়কর আইনজীবীরা সেটা পড়ে সহজ ভাষায় বুঝিয়ে দেন। প্রথম পর্যালোচনা ফ্রি, আর কাজ শুরুর আগেই নির্দিষ্ট ফি জানান। অডিটের নোটিশ, কাগজ চেয়ে নোটিশ, সংশোধিত রিটার্ন ও দেরিতে রিটার্নের জরিমানা, সবকিছুতে।',
+      items: [
+        'অডিটের জন্য নির্বাচনের নোটিশ',
+        'কাগজপত্র বা ব্যাখ্যা চেয়ে নোটিশ',
+        'ভুলের পর সংশোধিত রিটার্ন',
+        'দেরিতে রিটার্নের জরিমানা বা সুদ',
+        'বিরোধ ও আপিল নিয়ে আয়কর আইনজীবীর পরামর্শ',
+      ],
       link: 'InTaxBD-তে ফিরে যান',
       contact: 'কল করুন 01717170575',
       switch: 'View in English',

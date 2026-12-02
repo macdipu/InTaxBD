@@ -50,5 +50,7 @@ export interface TeamMember {
   name: string;
   role: string;
   qualifications: string[];
-  photo: string;
+  photo?: string;
+  /** Short biography, one paragraph per entry. The first is shown, the rest sit under "Read full bio". */
+  bio?: string[];
 }

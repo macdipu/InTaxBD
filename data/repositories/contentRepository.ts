@@ -1,4 +1,5 @@
 import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
+import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
 import { ServiceItem, PricingTier, StartingPrice,HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
 
 // This repository acts as the single source of truth for content, 
@@ -160,10 +161,46 @@ export const ContentRepository = {
     },
   ],
 
+  // Other named team members, shown beside the leader under "The people behind InTaxBD".
+  getTeamMembers: (): TeamMember[] => [
+    {
+      name: 'Md Saddam Hossain',
+      role: 'Tax, VAT & Corporate Consultant',
+      qualifications: [
+        'Income Tax Practitioner (ITP), certified by the NBR',
+        'MBA & BBA (Finance, University of Dhaka)',
+        'LLB, National University',
+        'CACC, M. Shahidul Islam & Co. (Professional Level in progress)',
+      ],
+      photo: saddamPhoto,
+      bio: [
+        'Md Saddam Hossain is a seasoned Tax, VAT, and Corporate Consultant with over five years of practical experience helping businesses and individuals navigate complex regulatory landscapes. Certified as an Income Tax Practitioner (ITP) by the National Board of Revenue (NBR), he specializes in comprehensive tax planning, VAT compliance, and Registrar of Joint Stock Companies and Firms (RJSC) affairs.',
+        'Saddam holds both a BBA and an MBA in Finance from the University of Dhaka, alongside an LLB from National University, a multidisciplinary background that bridges financial acumen with legal precision. Further strengthening his accounting and auditing expertise, he completed his Chartered Accountancy Course (CACC) at M. Shahidul Islam & Co., having cleared the Certificate Level and currently advancing through the Professional Level.',
+      ],
+    },
+  ],
+
+  getNoticeFaq: (): FaqItem[] => [
+    { id: 'n1', question: 'I got a notice from the NBR. What should I do first?', answer: 'Do not ignore it. Notices carry a deadline. Send us a photo of the notice on WhatsApp as soon as you get it, so we have time to read it and prepare your reply.' },
+    { id: 'n2', question: 'What do I need to send you?', answer: 'The notice itself, your TIN, your last return if you have it, and any papers the notice mentions. If you are missing something, send what you have and we will tell you what else is needed.' },
+    { id: 'n3', question: 'How much does it cost?', answer: 'Reading your notice and telling you what it means is free. If you want us to handle it, the fee depends on the notice and the work needed, and we give you a fixed fee before we start any work.' },
+    { id: 'n4', question: 'Will you explain the notice in simple words?', answer: 'Yes. We explain what the NBR is asking, what it means for you and what the options are, in Bangla or English.' },
+  ],
+
   getLeadership: (): TeamMember => ({
     name: 'MD. Reyad Chowdhury',
     role: 'CEO, InTaxBD',
-    qualifications: ['CA Professional Level, ICAB', 'MBA & BBA (Finance, University of Dhaka)'],
+    qualifications: [
+      'CA Professional Level, ICAB',
+      'MBA & BBA (Finance, University of Dhaka)',
+      'Head of Internal Control & Compliance, ICAB',
+    ],
     photo: leaderPhoto,
+    bio: [
+      "Md. Reyad Chowdhury is a Finance, Taxation, Internal Control, and Compliance professional with over seven years of experience across institutional governance, financial services, regulatory compliance, and business advisory. He is currently Assistant Director and Head of the Internal Control & Compliance Department at the Institute of Chartered Accountants of Bangladesh (ICAB), where he leads internal audit, risk management, regulatory compliance, and the organisation's internal control framework.",
+      'Alongside his role at ICAB, Reyad has been serving for over five years as Managing Partner of IntaxBD, a consultancy firm providing tax, VAT, and corporate advisory services to individuals and businesses. His practice covers personal and corporate Income Tax planning, return preparation, Tax and VAT compliance, and corporate regulatory services, including filings with the Registrar of Joint Stock Companies and Firms (RJSC). He helps clients meet their statutory obligations with confidence and manage complex regulatory requirements.',
+      'Reyad began his career in 2018 as a Territory Officer at bKash Limited, where he gained hands-on experience in financial services, business development, commercial operations, and distribution network management. He then moved into institutional administration, governance, and regulatory compliance, building the expertise he applies today.',
+      'He holds a Bachelor of Business Administration (BBA) and a Master of Business Administration (MBA), both in Finance, from the University of Dhaka. He is also pursuing the Chartered Accountancy qualification with ICAB and has completed 12 of 17 examination papers. His multidisciplinary background combines financial expertise, practical tax and corporate advisory experience, and institutional governance, providing a comprehensive understanding of both business and regulatory environments.',
+    ],
   })
 };

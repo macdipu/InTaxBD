@@ -28,4 +28,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.online/calculator" />
     <lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://intaxbd.online/notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.online/notice" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.online/bn/notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.online/notice" />
+    <lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.online/bn/notice</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.online/notice" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.online/bn/notice" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.online/notice" />
+    <lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority>
+  </url>
 </urlset>

@@ -17,7 +17,7 @@ const inlineLogo = () => ({
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-// One static HTML file per URL and language: /, /calculator, /bn/, /bn/calculator.
+// One static HTML file per URL and language: /, /calculator, /notice and their /bn/ twins.
 // Each has its own title, description, canonical, hreflang pairs and a crawler-readable body,
 // so Google and link previews see the right language without running JavaScript.
 const staticRoutes = () => ({
@@ -27,12 +27,13 @@ const staticRoutes = () => ({
     const dist = path.resolve(__dirname, 'dist');
     const home = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-    const urlOf = (kind: 'home' | 'calc', lang: 'en' | 'bn') => {
-      const base = kind === 'home' ? '/' : '/calculator';
-      return SEO_ORIGIN + (lang === 'en' ? base : kind === 'home' ? '/bn/' : '/bn/calculator');
+    type Kind = keyof typeof SEO_META;
+    const urlOf = (kind: Kind, lang: 'en' | 'bn') => {
+      const base = SEO_META[kind].path;
+      return SEO_ORIGIN + (lang === 'en' ? base : base === '/' ? '/bn/' : `/bn${base}`);
     };
 
-    const build = (kind: 'home' | 'calc', lang: 'en' | 'bn') => {
+    const build = (kind: Kind, lang: 'en' | 'bn') => {
       const meta = SEO_META[kind][lang];
       const fb = SEO_FALLBACK[kind][lang];
       const url = urlOf(kind, lang);
@@ -74,6 +75,8 @@ const staticRoutes = () => ({
     write('calculator/index.html', build('calc', 'en'));
     write('bn/index.html', build('home', 'bn'));
     write('bn/calculator/index.html', build('calc', 'bn'));
+    write('notice/index.html', build('notice', 'en'));
+    write('bn/notice/index.html', build('notice', 'bn'));
     // Unknown URLs get the English home page (the app then shows it).
     fs.writeFileSync(path.join(dist, '404.html'), build('home', 'en'));
   },

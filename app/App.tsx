@@ -5,23 +5,24 @@ import ChatSheet from '../presentation/components/widgets/ChatSheet';
 import CursorFx from '../presentation/components/widgets/CursorFx';
 import Seo from '../presentation/components/widgets/Seo';
 import { LangProvider } from '../presentation/i18n/lang';
-import { isCalcPath } from '../presentation/router';
+import Notice from '../presentation/pages/NoticePage';
+import { currentPage } from '../presentation/router';
 
 // Old links used "#/calculator". Send them to the real path.
 if (window.location.hash.startsWith('#/calculator')) window.history.replaceState({}, '', '/calculator');
 
 const App: React.FC = () => {
-  const [calc, setCalc] = useState(isCalcPath);
+  const [page, setPage] = useState(currentPage);
 
   useEffect(() => {
     const onNav = () => {
-      const next = isCalcPath();
-      setCalc((prev) => {
+      const next = currentPage();
+      setPage((prev) => {
         if (prev !== next) {
           window.scrollTo(0, 0);
           // Landing page link like /#pricing: scroll to it once the page has rendered.
           const id = window.location.hash.slice(1);
-          if (!next && id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 700);
+          if (next === 'home' && id) window.setTimeout(() => document.getElementById(id)?.scrollIntoView(), 700);
         }
         return next;
       });
@@ -37,8 +38,8 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-paper font-sans text-ink selection:bg-leaf selection:text-ink">
       <LangProvider>
-        <Seo calc={calc} />
-        {calc ? <Calculator /> : <Home />}
+        <Seo page={page} />
+        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : <Home />}
         <ChatSheet />
         <CursorFx />
       </LangProvider>
