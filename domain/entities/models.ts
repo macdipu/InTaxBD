@@ -7,10 +7,16 @@ export interface ServiceItem {
   iconName: string;
 }
 
+// An income band. Bands are only used to tell us the client's range for a quote.
+// No fee is attached on purpose: fees are quoted per client and can change.
 export interface PricingTier {
   id: string;
   label: string;
-  price: string;
+}
+
+export interface StartingPrice {
+  amount: string;
+  audience: string;
 }
 
 export interface HowItWorksStep {

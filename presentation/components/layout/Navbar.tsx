@@ -1,21 +1,28 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone, MessageCircle, ChevronDown } from 'lucide-react';
 import { Button } from '../ui/Primitives';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import AnimatedLogo from '../ui/AnimatedLogo';
 import ThemeToggle from '../ui/ThemeToggle';
-import { navigate } from '../../router';
+import { navigate, withLang } from '../../router';
 import { LangToggle, useLang } from '../../i18n/lang';
 
+// Order follows the visitor's journey: what we do, how it works, what it costs, try the calculator.
 const navLinks = [
   { name: 'Services', href: '#services' },
+  { name: 'How it works', href: '#how-it-works' },
   { name: 'Pricing', href: '#pricing' },
   { name: 'Tax calculator', href: '/calculator' },
-  { name: 'How it works', href: '#how-it-works' },
   { name: 'Documents', href: '#documents' },
+  { name: 'NBR news', href: '#nbr-news-section' },
   { name: 'FAQ', href: '#faq' },
   { name: 'About', href: '#about' },
 ];
+// Desktop shows the first four as links and tucks the rest under "More" to keep the bar calm.
+const PRIMARY_COUNT = 4;
+const primaryLinks = navLinks.slice(0, PRIMARY_COUNT);
+const moreLinks = navLinks.slice(PRIMARY_COUNT);
+const moreIds = moreLinks.map((l) => l.href.substring(1));
 
 export const scrollToId = (id: string) => {
   const target = document.getElementById(id);
@@ -30,9 +37,13 @@ const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('');
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
   const contact = ContentRepository.getContact();
   const year = ContentRepository.getTaxYear();
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  // Real-path links follow the page language so crawlers stay inside one language.
+  const hrefFor = (h: string) => (h.startsWith('/') ? withLang(h, lang) : h);
 
   const progressRef = useRef<HTMLSpanElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
@@ -76,7 +87,8 @@ const Navbar: React.FC = () => {
   // One underline that slides to the active link.
   useLayoutEffect(() => {
     const measure = () => {
-      const el = linksRef.current?.querySelector<HTMLElement>(`[data-id="${activeSection}"]`);
+      const key = moreIds.includes(activeSection) ? 'more' : activeSection;
+      const el = linksRef.current?.querySelector<HTMLElement>(`[data-id="${key}"]`);
       if (!el) return setUnderline((u) => ({ ...u, show: false }));
       setUnderline({ x: el.offsetLeft, w: el.offsetWidth, show: true });
     };
@@ -84,6 +96,21 @@ const Navbar: React.FC = () => {
     window.addEventListener('resize', measure);
     return () => window.removeEventListener('resize', measure);
   }, [activeSection]);
+
+  // "More" menu: closes on outside click or Escape.
+  useEffect(() => {
+    if (!moreOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!moreRef.current?.contains(e.target as Node)) setMoreOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMoreOpen(false);
+    document.addEventListener('mousedown', onDown);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [moreOpen]);
 
   useEffect(() => {
     if (!isMobileOpen) return;
@@ -99,6 +126,7 @@ const Navbar: React.FC = () => {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMobileOpen(false);
+    setMoreOpen(false);
     // Off the landing page (e.g. on the calculator) the section does not exist: go to it via the hash.
     if (href.startsWith('/')) {
       navigate(href);
@@ -140,27 +168,63 @@ const Navbar: React.FC = () => {
             />
           </a>
 
-          <div ref={linksRef} className="relative hidden flex-1 items-center justify-center gap-5 xl:flex 2xl:gap-7">
-            {navLinks.map((link) => {
+          <div ref={linksRef} className="relative hidden flex-1 items-center justify-center gap-7 xl:flex 2xl:gap-9">
+            {primaryLinks.map((link) => {
               const id = link.href.substring(1);
               const isActive = activeSection === id;
               return (
                 <a
                   key={link.name}
                   data-id={id}
-                  href={link.href}
+                  href={hrefFor(link.href)}
                   onClick={(e) => handleNavClick(e, link.href)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`whitespace-nowrap text-[15px] transition-colors ${
-                    link.href === '/calculator'
-                      ? 'relative rounded-full bg-leaf px-3.5 py-1.5 font-semibold text-ink shadow-[0_3px_0_0_#4a7f12] hover:bg-[#8cc93f] active:translate-y-[2px] active:shadow-[0_1px_0_0_#4a7f12]'
-                      : `py-1.5 font-medium ${isActive ? 'text-ink' : 'text-muted hover:text-ink'}`
+                  className={`whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors ${
+                    isActive ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
                   {t('nav.' + link.name, link.name)}
                 </a>
               );
             })}
+
+            <div ref={moreRef} data-id="more" className="relative">
+              <button
+                type="button"
+                onClick={() => setMoreOpen((v) => !v)}
+                aria-expanded={moreOpen}
+                aria-haspopup="true"
+                aria-controls="more-menu"
+                className={`inline-flex items-center gap-1 whitespace-nowrap py-1.5 text-[15px] font-medium transition-colors ${
+                  moreIds.includes(activeSection) || moreOpen ? 'text-ink' : 'text-muted hover:text-ink'
+                }`}
+              >
+                {t('nav.More', 'More')}
+                <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
+              </button>
+              {moreOpen && (
+                <ul
+                  id="more-menu"
+                  className="absolute left-1/2 top-full z-10 mt-3 w-48 -translate-x-1/2 rounded-xl border border-rule bg-surface p-1.5 shadow-[0_12px_30px_-10px_rgba(8,18,40,.35)]"
+                >
+                  {moreLinks.map((link) => (
+                    <li key={link.name}>
+                      <a
+                        href={hrefFor(link.href)}
+                        onClick={(e) => handleNavClick(e, link.href)}
+                        aria-current={activeSection === link.href.substring(1) ? 'true' : undefined}
+                        className={`flex min-h-[40px] items-center rounded-lg px-3 text-[15px] font-medium transition-colors hover:bg-ink/[.05] ${
+                          activeSection === link.href.substring(1) ? 'text-ink' : 'text-muted hover:text-ink'
+                        }`}
+                      >
+                        {t('nav.' + link.name, link.name)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
             <span
               aria-hidden="true"
               className="absolute -bottom-0.5 left-0 h-[3px] rounded-full bg-leaf transition-[transform,width,opacity] duration-[400ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
@@ -175,9 +239,18 @@ const Navbar: React.FC = () => {
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
             <LangToggle />
             <ThemeToggle />
-            <Button variant="primary" href={contact.phoneHref} className="!min-h-0 !px-4 !py-2.5">
+            <span className="mx-1 h-6 w-px bg-rule" aria-hidden="true" />
+            <Button variant="outline" href={contact.phoneHref} className="!min-h-0 !px-3 !py-2.5 2xl:!px-4">
               <Phone className="h-4 w-4" aria-hidden="true" />
-              Call<span className="hidden 2xl:inline"> {contact.phoneDisplay}</span>
+              <span className="sr-only 2xl:not-sr-only">Call {contact.phoneDisplay}</span>
+            </Button>
+            <Button
+              variant="accent"
+              href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent('Hello InTaxBD, I would like a quote to file my income tax return.')}`}
+              className="!min-h-0 !px-4 !py-2.5"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t('bar.confirm')}
             </Button>
           </div>
 
@@ -240,7 +313,7 @@ const Navbar: React.FC = () => {
             return (
               <a
                 key={link.name}
-                href={link.href}
+                href={hrefFor(link.href)}
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`flex items-center justify-between border-b border-rule py-3.5 font-display text-[28px] font-semibold tracking-tight transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
                   active ? 'text-brand' : 'text-ink'

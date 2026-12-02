@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { MessageCircle, Info, Plus, X, HelpCircle, RotateCcw, Lightbulb } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { MessageCircle, Info, Plus, X, HelpCircle, RotateCcw, Lightbulb, ArrowLeft, ArrowRight, Phone } from 'lucide-react';
 import { Button } from '../components/ui/Primitives';
 import Navbar from '../components/layout/Navbar';
-import { linkClick } from '../router';
+import { linkClick, withLang } from '../router';
 import { track } from '../analytics';
 import { useLang } from '../i18n/lang';
 import DeadlineChip from '../components/widgets/DeadlineChip';
@@ -172,7 +172,7 @@ const KEY = 'intaxbd-calc-v1';
 
 const Calculator: React.FC = () => {
   const contact = ContentRepository.getContact();
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const docs = ContentRepository.getDocuments();
 
   const initial = () => {
@@ -243,158 +243,167 @@ const Calculator: React.FC = () => {
 
   const needDocs = docs.filter((d) => d.id === 'all' || (d.id === 'employees' && (visibleIncome.includes('salary'))) || (d.id === 'business' && visibleIncome.includes('business')) || d.id === 'new');
 
+  // One question group per screen. The estimate follows the visitor along the bottom bar.
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const topRef = useRef<HTMLDivElement>(null);
+  const go = (n: 1 | 2 | 3 | 4) => {
+    setStep(n);
+    window.setTimeout(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+  };
+  const start = ContentRepository.getStartingPrice();
+  const canContinue = step !== 1 || profiles.length > 0 || showAll;
+  const showEstimate = hasIncome || r.belowLimitButTriggered;
+
   const steps = [
-    { n: 1, t: t('calc.s1') },
-    { n: 2, t: t('calc.s2') },
-    { n: 3, t: t('calc.s3') },
-    { n: 4, t: t('calc.s4') },
+    { n: 1 as const, t: t('calc.s1') },
+    { n: 2 as const, t: t('calc.s2') },
+    { n: 3 as const, t: t('calc.s3') },
+    { n: 4 as const, t: t('calc.s4') },
   ];
 
   return (
     <div className="min-h-screen bg-paper text-ink">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-5 pb-48 pt-24 sm:px-8 md:px-10 md:pt-36 lg:pb-16">
+      <main className="mx-auto max-w-2xl px-5 pb-52 pt-24 sm:px-8 md:pt-36 lg:pb-32">
         <p className="text-sm font-semibold text-leaf-deep">Assessment Year {TAX_RULES.assessmentYear} · Income year {TAX_RULES.incomeYear}</p>
         <h1 className="mt-2 font-display text-[34px] font-semibold leading-[1.05] tracking-tight sm:text-5xl">{t('calc.title')}</h1>
-        <p className="mt-3 max-w-xl text-[17px] text-muted">
-          {t('calc.intro')}
-        </p>
+        <p className="mt-3 text-[17px] text-muted">{t('calc.intro')}</p>
         <div className="mt-5"><DeadlineChip /></div>
 
-        <ol className="mt-6 flex gap-2 overflow-x-auto pb-1 text-[13px] font-semibold [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {steps.map((s) => (
-            <li key={s.n} className="shrink-0">
-              <a href="/calculator" onClick={(e) => { e.preventDefault(); document.getElementById(`step-${s.n}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
-                className="flex min-h-[40px] items-center gap-2 rounded-full border border-rule bg-surface px-3.5">
-                <span className="grid h-5 w-5 place-items-center rounded-full bg-leaf text-[12px] text-ink">{s.n}</span>{s.t}
-              </a>
-            </li>
-          ))}
-        </ol>
+        {/* Progress: filled up to the current step, earlier steps can be tapped to go back */}
+        <div ref={topRef} className="mt-8 scroll-mt-24">
+          <ol className="grid grid-cols-4 gap-1.5" aria-label="Progress">
+            {steps.map((s) => (
+              <li key={s.n}>
+                <button type="button" disabled={s.n > step} onClick={() => go(s.n)} aria-current={s.n === step ? 'step' : undefined}
+                  className="block min-h-[44px] w-full text-left disabled:cursor-default">
+                  <span className={`block h-1.5 rounded-full transition-colors ${s.n <= step ? 'bg-leaf-deep' : 'bg-rule'}`} />
+                  <span className={`mt-1.5 block text-[12px] font-semibold ${s.n === step ? 'text-ink' : 'text-muted'}`}>{s.n}. {s.t}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="min-w-0 space-y-10 lg:col-span-7">
-            {/* Step 1 */}
-            <section id="step-1" className="scroll-mt-24">
-              <StepTitle n={1} title="Tell us about you" />
-              <p className="mt-2 text-[15px] text-muted">Tap everything that is true. You can pick more than one.</p>
-              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {PROFILES.map((p) => {
-                  const on = profiles.includes(p.id);
-                  return (
-                    <button key={p.id} type="button" onClick={() => toggleProfile(p.id)} aria-pressed={on}
-                      className={`min-h-[56px] rounded-lg border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors ${on ? 'border-leaf-deep bg-leaf/15' : 'border-rule bg-surface hover:border-ink/40'}`}>
-                      {p.label}
-                      {p.note && <span className="block text-[12px] font-normal text-muted">{p.note}</span>}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="mt-6 text-[15px] font-semibold">Who is filing?<Help text="The tax-free amount is higher for women, people 65 or older, people with disability and freedom fighters." /></p>
-              <div className="mt-2 grid grid-cols-2 gap-2">
-                {categories.map(([id, label]) => (
-                  <button key={id} type="button" onClick={() => setCategory(id)} aria-pressed={category === id}
-                    className={`min-h-[48px] rounded-lg border-2 px-3 text-[15px] font-semibold transition-colors ${category === id ? 'border-ink bg-ink text-white' : 'border-rule bg-surface hover:border-ink/40'}`}>
-                    {label}
+        {/* Step 1 */}
+        {step === 1 && (
+          <section className="pop-in-soft mt-6">
+            <h2 className="font-display text-3xl font-semibold tracking-tight">Tell us about you</h2>
+            <p className="mt-2 text-[16px] text-muted">Tap everything that is true. You can pick more than one.</p>
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {PROFILES.map((p) => {
+                const on = profiles.includes(p.id);
+                return (
+                  <button key={p.id} type="button" onClick={() => toggleProfile(p.id)} aria-pressed={on}
+                    className={`min-h-[64px] rounded-lg border-2 px-3 py-2 text-left text-[15px] font-semibold transition-colors ${on ? 'border-leaf-deep bg-leaf/15' : 'border-rule bg-surface hover:border-ink/40'}`}>
+                    {p.label}
+                    {p.note && <span className="block text-[12px] font-normal text-muted">{p.note}</span>}
                   </button>
-                ))}
-              </div>
-              <label className="mt-3 flex min-h-[48px] cursor-pointer items-center gap-3 text-[16px]">
-                <input type="checkbox" checked={firstTime} onChange={(e) => setFirstTime(e.target.checked)} className="h-5 w-5 accent-[#6FA832]" />
-                This is my first time paying income tax
-              </label>
-            </section>
+                );
+              })}
+            </div>
 
-            {/* Step 2 */}
-            <section id="step-2" className="scroll-mt-24">
-              <StepTitle n={2} title="Your income this year" />
-              {profiles.length === 0 && !showAll && (
-                <Notice>Pick at least one option in step 1, or <button type="button" onClick={() => setShowAll(true)} className="font-semibold text-brand underline">show every income type</button>.</Notice>
-              )}
-              {onlyNone && (
-                <Notice good>
-                  <b>No income means no tax to pay.</b> Your tax-free limit is {tk(r.threshold)}. You can still get a TIN and file a return, which helps with a bank account,
-                  loan, visa, job or a future business. Tick anything in step 3 that applies to you.
-                </Notice>
-              )}
-              <div className="mt-4 space-y-5">
-                {visibleIncome.map((id) => (
-                  <HeadCard key={id} def={HEADS.find((h) => h.id === id)!} state={heads[id]} set={(patch) => setHead(id, patch)} />
-                ))}
-              </div>
-              {profiles.length > 0 && !showAll && (
-                <button type="button" onClick={() => setShowAll(true)} className="mt-4 min-h-[44px] text-[15px] font-semibold text-brand underline">
-                  I have another type of income
+            <p className="mt-8 text-[16px] font-semibold">Who is filing?<Help text="The tax-free amount is higher for women, people 65 or older, people with disability and freedom fighters." /></p>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              {categories.map(([id, label]) => (
+                <button key={id} type="button" onClick={() => setCategory(id)} aria-pressed={category === id}
+                  className={`min-h-[48px] rounded-lg border-2 px-3 text-[15px] font-semibold transition-colors ${category === id ? 'border-ink bg-ink text-white' : 'border-rule bg-surface hover:border-ink/40'}`}>
+                  {label}
                 </button>
-              )}
-              {showAll && (
-                <button type="button" onClick={() => setShowAll(false)} className="mt-4 min-h-[44px] text-[15px] font-semibold text-muted underline">
-                  Show only my income types
-                </button>
-              )}
-            </section>
+              ))}
+            </div>
+            <label className="mt-3 flex min-h-[48px] cursor-pointer items-center gap-3 text-[16px]">
+              <input type="checkbox" checked={firstTime} onChange={(e) => setFirstTime(e.target.checked)} className="h-5 w-5 accent-[#6FA832]" />
+              This is my first time paying income tax
+            </label>
+          </section>
+        )}
 
-            {/* Step 3 */}
-            <section id="step-3" className="scroll-mt-24">
-              <StepTitle n={3} title="Ways to pay less" />
-              <div className="mt-4 space-y-5">
-                {hasIncomeProfile || showAll ? (
-                  <>
-                    <HeadCard def={HEADS.find((h) => h.id === 'invest')!} state={heads.invest} set={(p) => setHead('invest', p)} />
-                    <HeadCard def={HEADS.find((h) => h.id === 'paid')!} state={heads.paid} set={(p) => setHead('paid', p)} />
-                  </>
-                ) : (
-                  <Notice>Add income in step 2 to see investment and tax-paid options.</Notice>
-                )}
-
-                <div className="rounded-xl border border-rule bg-surface p-4">
-                  <p className="font-display text-lg font-semibold tracking-tight">Do any of these apply to you?<Help text="Even with a low income, owning these can mean you must file a return and pay a minimum tax. This is general guidance. We confirm it for you." /></p>
-                  <ul className="mt-2">
-                    {TRIGGERS.map((t, i) => (
-                      <li key={t}>
-                        <label className="flex min-h-[48px] cursor-pointer items-center gap-3 py-1 text-[15px]">
-                          <input type="checkbox" checked={triggers.includes(i)} onChange={() => setTriggers((c) => (c.includes(i) ? c.filter((x) => x !== i) : [...c, i]))} className="h-5 w-5 shrink-0 accent-[#6FA832]" />
-                          {t}
-                        </label>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-xl border border-rule bg-surface p-4">
-                  <label htmlFor="wealth" className="font-display text-lg font-semibold tracking-tight">Net wealth (advanced)<Help text="All your assets (land, flats, cars, savings, gold) minus loans. A surcharge only applies above 4 crore Tk. Leave blank if below." /></label>
-                  <MoneyInput id="wealth" value={wealth} onChange={setWealth} className="mt-2" />
-                </div>
-              </div>
-            </section>
-
-            {/* Documents to expect */}
-            {hasIncome && (
-              <section className="rounded-xl bg-leaf/10 p-4">
-                <p className="font-display text-lg font-semibold tracking-tight">Papers to keep ready</p>
-                <ul className="mt-2 space-y-1 text-[15px]">
-                  {needDocs.map((d) => <li key={d.id}><b>{d.category}:</b> {d.items.join(', ')}</li>)}
-                </ul>
-              </section>
+        {/* Step 2 */}
+        {step === 2 && (
+          <section className="pop-in-soft mt-6">
+            <h2 className="font-display text-3xl font-semibold tracking-tight">Your income this year</h2>
+            <p className="mt-2 text-[16px] text-muted">Add what you earned in the income year. Rough numbers are fine.</p>
+            {profiles.length === 0 && !showAll && (
+              <Notice>Pick at least one option in step 1, or <button type="button" onClick={() => setShowAll(true)} className="font-semibold text-brand underline">show every income type</button>.</Notice>
             )}
+            {onlyNone && (
+              <Notice good>
+                <b>No income means no tax to pay.</b> Your tax-free limit is {tk(r.threshold)}. You can still get a TIN and file a return, which helps with a bank account,
+                loan, visa, job or a future business. Tick anything in step 3 that applies to you.
+              </Notice>
+            )}
+            <div className="mt-5 space-y-5">
+              {visibleIncome.map((id) => (
+                <HeadCard key={id} def={HEADS.find((h) => h.id === id)!} state={heads[id]} set={(patch) => setHead(id, patch)} />
+              ))}
+            </div>
+            {profiles.length > 0 && !showAll && (
+              <button type="button" onClick={() => setShowAll(true)} className="mt-4 min-h-[44px] text-[15px] font-semibold text-brand underline">
+                I have another type of income
+              </button>
+            )}
+            {showAll && (
+              <button type="button" onClick={() => setShowAll(false)} className="mt-4 min-h-[44px] text-[15px] font-semibold text-muted underline">
+                Show only my income types
+              </button>
+            )}
+          </section>
+        )}
 
-            <Glossary />
-          </div>
+        {/* Step 3 */}
+        {step === 3 && (
+          <section className="pop-in-soft mt-6">
+            <h2 className="font-display text-3xl font-semibold tracking-tight">Ways to pay less</h2>
+            <p className="mt-2 text-[16px] text-muted">Optional. Skip anything that does not apply.</p>
+            <div className="mt-5 space-y-5">
+              {hasIncomeProfile || showAll ? (
+                <>
+                  <AskCard question="Did you put money into savings, insurance or shares this year?" def={HEADS.find((h) => h.id === 'invest')!} state={heads.invest} set={(p) => setHead('invest', p)} />
+                  <AskCard question="Was any tax already cut or paid for you?" def={HEADS.find((h) => h.id === 'paid')!} state={heads.paid} set={(p) => setHead('paid', p)} />
+                </>
+              ) : (
+                <Notice>Add income in step 2 to see investment and tax-paid options.</Notice>
+              )}
 
-          {/* Result */}
-          <aside id="step-4" className="min-w-0 scroll-mt-24 lg:col-span-5">
-            <div className="rounded-xl border border-ink bg-surface p-5 shadow-[5px_5px_0_0_#0E1B33] sm:p-6 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto" aria-live="polite">
-              <div className="flex items-start justify-between gap-3">
-                <p className="text-sm text-muted">{t('calc.result')}</p>
-                <button type="button" onClick={reset} className="inline-flex min-h-[32px] items-center gap-1 text-[13px] font-semibold text-muted hover:text-ink">
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Start over
-                </button>
-              </div>
-              <p className="mt-1 font-display text-[44px] font-semibold leading-none tracking-tight text-brand sm:text-5xl">{tk(r.totalTax)}</p>
+              <details className="group rounded-xl border border-rule bg-surface" open={triggers.length > 0 || !!wealth || undefined}>
+                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 font-display text-lg font-semibold tracking-tight sm:px-5">
+                  Other things we check (optional)
+                  <Plus className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+                </summary>
+                <div className="space-y-6 px-4 pb-5 sm:px-5">
+                  <div>
+                    <p className="font-semibold">Do any of these apply to you?<Help text="Even with a low income, owning these can mean you must file a return and pay a minimum tax. This is general guidance. We confirm it for you." /></p>
+                    <ul className="mt-1">
+                      {TRIGGERS.map((tr, i) => (
+                        <li key={tr}>
+                          <label className="flex min-h-[48px] cursor-pointer items-center gap-3 py-1 text-[15px]">
+                            <input type="checkbox" checked={triggers.includes(i)} onChange={() => setTriggers((c) => (c.includes(i) ? c.filter((x) => x !== i) : [...c, i]))} className="h-5 w-5 shrink-0 accent-[#6FA832]" />
+                            {tr}
+                          </label>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <label htmlFor="wealth" className="font-semibold">Net wealth (advanced)<Help text="All your assets (land, flats, cars, savings, gold) minus loans. A surcharge only applies above 4 crore Tk. Leave blank if below." /></label>
+                    <MoneyInput id="wealth" value={wealth} onChange={setWealth} className="mt-2" />
+                  </div>
+                </div>
+              </details>
+            </div>
+          </section>
+        )}
+
+        {/* Step 4: the answer */}
+        {step === 4 && (
+          <section className="pop-in-soft mt-6">
+            <div className="rounded-xl border border-ink bg-surface p-5 shadow-[5px_5px_0_0_#0E1B33] sm:p-6" aria-live="polite">
+              <p className="text-sm text-muted">{t('calc.result')}</p>
+              <p className="mt-1 font-display text-[52px] font-semibold leading-none tracking-tight text-brand sm:text-6xl">{tk(r.totalTax)}</p>
               {r.totalTax > 0 && <p className="mt-1 text-sm text-muted">About {tk(r.totalTax / 12)} a month if you set it aside.</p>}
-              <p className="mt-2 text-sm text-muted">
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
                 {!hasIncome && !r.belowLimitButTriggered
                   ? 'Add your income to see your tax.'
                   : r.belowLimitButTriggered
@@ -403,56 +412,94 @@ const Calculator: React.FC = () => {
                       ? 'Your income is above the tax-free limit, so you need to file a return.'
                       : 'Your income is within the tax-free limit. Many people still file to keep a tax certificate.'}
               </p>
-
-              <dl className="mt-5 space-y-2 border-t border-rule pt-4 text-[15px]">
-                <Row label="Taxable income" value={tk(r.totalIncome)} />
-                {r.salaryExempt > 0 && <Row label="Salary part not taxed" value={`− ${tk(r.salaryExempt)}`} muted />}
-                <Row label="Tax-free limit" value={tk(r.threshold)} muted />
-                <Row label="Tax on slabs" value={tk(r.taxBeforeRebate)} />
-                {r.rebate > 0 && <Row label="Investment rebate" value={`− ${tk(r.rebate)}`} good />}
-                {r.minimumApplied && <Row label="Minimum tax applied" value={tk(r.taxAfterRebate)} />}
-                {r.surcharge > 0 && <Row label={`Wealth surcharge (${r.surchargeRate * 100}%)`} value={`+ ${tk(r.surcharge)}`} />}
-                <Row label={t('calc.total')} value={tk(r.totalTax)} bold />
-                {r.taxPaid > 0 && <Row label="Already paid" value={`− ${tk(r.taxPaid)}`} muted />}
-                {(hasIncome || r.belowLimitButTriggered) && (
-                  <div className={`mt-2 rounded-lg p-3 text-[15px] font-semibold ${r.balance > 0 ? 'bg-brand/10 text-brand' : 'bg-leaf/20 text-ink'}`}>
-                    {r.balance > 0 ? `You still need to pay ${tk(r.balance)}` : r.balance < 0 ? `You may get back ${tk(-r.balance)}` : 'Nothing more to pay'}
-                  </div>
-                )}
-              </dl>
-
-              {r.extraRebateAvailable > 0 && (
-                <p className="mt-4 flex items-start gap-2.5 rounded-lg bg-leaf/15 p-3 text-[14px] leading-snug">
-                  <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" aria-hidden="true" />
-                  <span>Invest about <b>{tk(r.extraRebateAvailable / TAX_RULES.rebate.investmentRate)}</b> more in approved savings and your tax could drop by up to <b>{tk(r.extraRebateAvailable)}</b>.</span>
-                </p>
-              )}
-              {visibleIncome.includes('salary') && input.taxPaid === 0 && input.salary > r.threshold && (
-                <p className="mt-3 text-[13px] text-muted">Tip: tax is often already cut from salary. Add it under "Tax you already paid" so you do not pay twice.</p>
-              )}
-
-              {r.bands.some((b) => b.amount > 0) && (
-                <div className="mt-5 border-t border-rule pt-4">
-                  <p className="text-sm font-semibold">How your tax builds up</p>
-                  <ul className="mt-3 space-y-3">
-                    {r.bands.filter((b) => b.amount > 0).map((b) => (
-                      <li key={b.label}>
-                        <div className="flex justify-between gap-3 text-[13px]">
-                          <span className="min-w-0 text-muted">{(b.rate * 100).toFixed(0)}% on {tk(b.amount)}</span>
-                          <span className="shrink-0 font-semibold">{tk(b.tax)}</span>
-                        </div>
-                        <div className="mt-1 h-2 overflow-hidden rounded-full bg-rule">
-                          <div className="h-full rounded-full bg-leaf-deep transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${(b.tax / maxBand) * 100}%` }} />
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
+              {showEstimate && (
+                <div className={`mt-4 rounded-lg p-3 text-[16px] font-semibold ${r.balance > 0 ? 'bg-brand/10 text-brand' : 'bg-leaf/20 text-ink'}`}>
+                  {r.balance > 0 ? `You still need to pay ${tk(r.balance)}` : r.balance < 0 ? `You may get back ${tk(-r.balance)}` : 'Nothing more to pay'}
                 </div>
               )}
+            </div>
 
-              <Button variant="accent" fullWidth className="mt-6" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
-                <MessageCircle className="h-5 w-5" aria-hidden="true" /> {t('calc.expert')}
-              </Button>
+            {/* What to do with the number */}
+            <div className="on-dark mt-5 rounded-xl bg-night p-5 text-white sm:p-6">
+              <h2 className="font-display text-2xl font-semibold leading-tight tracking-tight">Want us to file it for you?</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-white/70">
+                <span>We confirm your exact tax and file within 48 hours.</span> <span>{`Fees start from ${start.amount} for ${start.audience}.`}</span>
+              </p>
+              <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+                <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
+                  <MessageCircle className="h-5 w-5" aria-hidden="true" /> {t('calc.expert')}
+                </Button>
+                <Button variant="light" href={contact.phoneHref}>
+                  <Phone className="h-4 w-4" aria-hidden="true" /> Call
+                </Button>
+              </div>
+            </div>
+
+            {r.extraRebateAvailable > 0 && (
+              <p className="mt-5 flex items-start gap-2.5 rounded-lg bg-leaf/15 p-3 text-[14px] leading-snug">
+                <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-leaf-deep" aria-hidden="true" />
+                <span>Invest about <b>{tk(r.extraRebateAvailable / TAX_RULES.rebate.investmentRate)}</b> more in approved savings and your tax could drop by up to <b>{tk(r.extraRebateAvailable)}</b>.</span>
+              </p>
+            )}
+            {visibleIncome.includes('salary') && input.taxPaid === 0 && input.salary > r.threshold && (
+              <p className="mt-3 text-[13px] text-muted">Tip: tax is often already cut from salary. Add it under "Tax you already paid" so you do not pay twice.</p>
+            )}
+
+            {/* The working, tucked away so the answer stays clear */}
+            <details className="group mt-5 rounded-xl border border-rule bg-surface">
+              <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-3 px-4 font-display text-lg font-semibold tracking-tight sm:px-5">
+                See how we worked this out
+                <Plus className="h-4 w-4 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+              </summary>
+              <div className="px-4 pb-5 sm:px-5">
+                <dl className="space-y-2 text-[15px]">
+                  <Row label="Taxable income" value={tk(r.totalIncome)} />
+                  {r.salaryExempt > 0 && <Row label="Salary part not taxed" value={`− ${tk(r.salaryExempt)}`} muted />}
+                  <Row label="Tax-free limit" value={tk(r.threshold)} muted />
+                  <Row label="Tax on slabs" value={tk(r.taxBeforeRebate)} />
+                  {r.rebate > 0 && <Row label="Investment rebate" value={`− ${tk(r.rebate)}`} good />}
+                  {r.minimumApplied && <Row label="Minimum tax applied" value={tk(r.taxAfterRebate)} />}
+                  {r.surcharge > 0 && <Row label={`Wealth surcharge (${r.surchargeRate * 100}%)`} value={`+ ${tk(r.surcharge)}`} />}
+                  <Row label={t('calc.total')} value={tk(r.totalTax)} bold />
+                  {r.taxPaid > 0 && <Row label="Already paid" value={`− ${tk(r.taxPaid)}`} muted />}
+                </dl>
+                {r.bands.some((b) => b.amount > 0) && (
+                  <div className="mt-5 border-t border-rule pt-4">
+                    <p className="text-sm font-semibold">How your tax builds up</p>
+                    <ul className="mt-3 space-y-3">
+                      {r.bands.filter((b) => b.amount > 0).map((b) => (
+                        <li key={b.label}>
+                          <div className="flex justify-between gap-3 text-[13px]">
+                            <span className="min-w-0 text-muted">{(b.rate * 100).toFixed(0)}% on {tk(b.amount)}</span>
+                            <span className="shrink-0 font-semibold">{tk(b.tax)}</span>
+                          </div>
+                          <div className="mt-1 h-2 overflow-hidden rounded-full bg-rule">
+                            <div className="h-full rounded-full bg-leaf-deep transition-[width] duration-500 ease-out motion-reduce:transition-none" style={{ width: `${(b.tax / maxBand) * 100}%` }} />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </details>
+
+            {hasIncome && (
+              <div className="mt-5 rounded-xl bg-leaf/10 p-4">
+                <p className="font-display text-lg font-semibold tracking-tight">Papers to keep ready</p>
+                <ul className="mt-2 space-y-1 text-[15px]">
+                  {needDocs.map((d) => <li key={d.id}><b>{d.category}:</b> {d.items.join(', ')}</li>)}
+                </ul>
+              </div>
+            )}
+
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+              <button type="button" onClick={() => go(1)} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand underline">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Change my answers
+              </button>
+              <button type="button" onClick={() => { reset(); go(1); }} className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-muted hover:text-ink">
+                <RotateCcw className="h-4 w-4" aria-hidden="true" /> Start over
+              </button>
             </div>
 
             <p className="mt-4 flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
@@ -462,57 +509,84 @@ const Calculator: React.FC = () => {
                 Rates can change with each Finance Act. A qualified accountant will confirm your exact tax.
               </span>
             </p>
-          </aside>
-        </div>
 
-        <NbrNews className="mt-14 border-t border-rule pt-10" />
+            <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight">{t('calc.next')}</h2>
+            <ol className="mt-4 grid gap-3">
+              {[
+                ['Send your papers', 'Photos or PDFs on WhatsApp are fine.'],
+                ['We confirm your exact tax', 'A qualified accountant checks every figure and shows you before filing.'],
+                ['We file within 48 hours', 'We submit to the NBR and send your acknowledgement receipt.'],
+              ].map(([a, b], i) => (
+                <li key={a} className="flex gap-3 rounded-xl border border-rule bg-surface p-4">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-leaf font-bold text-ink">{i + 1}</span>
+                  <span><span className="block font-semibold">{a}</span><span className="block text-[14px] text-muted">{b}</span></span>
+                </li>
+              ))}
+            </ol>
 
-        <section className="mt-14 border-t border-rule pt-10">
-          <h2 className="font-display text-2xl font-semibold tracking-tight">{t('calc.next')}</h2>
-          <ol className="mt-5 grid gap-3 md:grid-cols-3">
-            {[
-              ['Send your papers', 'Photos or PDFs on WhatsApp are fine.'],
-              ['We confirm your exact tax', 'A qualified accountant checks every figure and shows you before filing.'],
-              ['We file within 48 hours', 'We submit to the NBR and send your acknowledgement receipt.'],
-            ].map(([a, b], i) => (
-              <li key={a} className="flex gap-3 rounded-xl border border-rule bg-surface p-4">
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-leaf font-bold text-ink">{i + 1}</span>
-                <span><span className="block font-semibold">{a}</span><span className="block text-[14px] text-muted">{b}</span></span>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
-              <MessageCircle className="h-5 w-5" aria-hidden="true" /> {t('calc.expert')}
-            </Button>
-            <Button variant="outline" href="/#pricing" onClick={linkClick('/#pricing')}>See our fees</Button>
-          </div>
-        </section>
+            <div className="mt-12"><Glossary /></div>
+            <NbrNews className="mt-12 border-t border-rule pt-10" />
+          </section>
+        )}
       </main>
 
-      {/* Phone: always-visible result bar, tap to jump to the full breakdown */}
-      <button type="button" onClick={() => document.getElementById('step-4')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-        className="fixed bottom-[calc(84px+env(safe-area-inset-bottom))] left-3 z-40 flex w-[calc(100%-1.5rem)] min-h-[56px] items-center justify-between gap-3 rounded-2xl bg-ink px-5 text-left text-white shadow-lg lg:hidden">
-        <span>
-          <span className="block text-[12px] text-white/70">{t('calc.result')}</span>
-          <span className="block font-display text-2xl font-semibold leading-tight text-leaf">{tk(r.totalTax)}</span>
-        </span>
-        <span className="rounded-full bg-leaf px-4 py-2 text-[14px] font-semibold text-ink">See breakdown</span>
-      </button>
+      {/* Steps 1 to 3: the estimate and the next move stay in reach */}
+      {step < 4 && (
+        <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg lg:bottom-5">
+          <div className="min-w-0" aria-live="polite">
+            {step === 1 || !showEstimate ? (
+              <span className="block text-[14px] leading-snug text-white/80">{step === 1 ? 'Pick what fits you, then continue.' : 'Add your income to see your tax.'}</span>
+            ) : (
+              <>
+                <span className="block text-[12px] text-white/70">Your tax so far</span>
+                <span className="block font-display text-2xl font-semibold leading-tight text-leaf">{tk(r.totalTax)}</span>
+              </>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            {step > 1 && (
+              <button type="button" onClick={() => go((step - 1) as 1 | 2 | 3)} aria-label="Back" className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20">
+                <ArrowLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+            )}
+            <button type="button" disabled={!canContinue} onClick={() => go((step + 1) as 2 | 3 | 4)}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-leaf px-5 text-[15px] font-semibold text-ink disabled:opacity-40">
+              {step === 3 ? 'See my tax' : 'Continue'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
 
       <TabBar active="calc" waText={message} />
 
-      <ChatBubble hide={false} title="Not sure about your numbers?" body="Send us what you have. We will work it out with you." waText={message} />
+      <ChatBubble hide={step < 4} title="Not sure about your numbers?" body="Send us what you have. We will work it out with you." waText={message} />
     </div>
   );
 };
 
-const StepTitle: React.FC<{ n: number; title: string }> = ({ n, title }) => (
-  <h2 className="flex items-center gap-3 font-display text-2xl font-semibold tracking-tight">
-    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-leaf text-base text-ink">{n}</span>
-    {title}
-  </h2>
-);
+// A yes / no question that opens the full card only when the answer is yes.
+const AskCard: React.FC<{ question: string; def: HeadDef; state: HeadState; set: (p: Partial<HeadState>) => void }> = ({ question, def, state, set }) => {
+  const has = headTotals(def, state).plus > 0;
+  const [open, setOpen] = useState(has);
+  const show = open || has;
+  const clear = () => { set(emptyHead(def)); setOpen(false); };
+  return (
+    <div className="rounded-xl border border-rule bg-surface p-4 sm:p-5">
+      <p className="font-display text-lg font-semibold leading-snug tracking-tight">{question}</p>
+      {!show ? (
+        <div className="mt-3 flex gap-2">
+          <button type="button" onClick={() => setOpen(true)} className="min-h-[44px] rounded-lg border-2 border-rule bg-surface px-4 text-[15px] font-semibold hover:border-ink/40">Yes, add it</button>
+          <span className="inline-flex min-h-[44px] items-center rounded-lg border-2 border-ink bg-ink px-4 text-[15px] font-semibold text-white">No or not sure</span>
+        </div>
+      ) : (
+        <div className="mt-3">
+          <HeadCard def={def} state={state} set={set} />
+          <button type="button" onClick={clear} className="mt-2 min-h-[44px] text-[14px] font-semibold text-muted underline">I do not have this</button>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const Notice: React.FC<{ good?: boolean; children: React.ReactNode }> = ({ good, children }) => (
   <p className={`mt-3 rounded-lg border p-3.5 text-[15px] leading-relaxed ${good ? 'border-leaf/60 bg-leaf/10' : 'border-rule bg-surface text-muted'}`}>{children}</p>
@@ -560,13 +634,6 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
       <h3 className="font-display text-xl font-semibold tracking-tight">{def.title}</h3>
       <p className="text-[14px] text-muted">{def.intro}</p>
 
-      <div className="mt-3 inline-flex overflow-hidden rounded-md border border-ink/25 text-[14px] font-semibold" role="group" aria-label="How to enter">
-        {([['total', 'One total'], ['items', 'Break it down']] as const).map(([m, label]) => (
-          <button key={m} type="button" onClick={() => set({ mode: m })} aria-pressed={state.mode === m}
-            className={`min-h-[40px] px-3.5 ${state.mode === m ? 'bg-ink text-white' : 'bg-surface text-ink'}`}>{label}</button>
-        ))}
-      </div>
-
       {state.mode === 'total' ? (
         <div className="mt-4">
           <label className="block text-[15px] font-semibold">{def.totalLabel}<Help text={def.totalHelp} /></label>
@@ -575,6 +642,7 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
             <PeriodToggle value={state.period} onChange={(p) => set({ period: p })} />
           </div>
           <p className="mt-1.5 text-[13px] text-muted">{def.example}</p>
+          <button type="button" onClick={() => set({ mode: 'items' })} className="mt-1 min-h-[44px] text-[14px] font-semibold text-brand underline">Not sure of the total? Break it down</button>
         </div>
       ) : (
         <div className="mt-4 space-y-3.5">
@@ -615,6 +683,7 @@ const HeadCard: React.FC<{ def: HeadDef; state: HeadState; set: (p: Partial<Head
             </div>
           ))}
 
+          <button type="button" onClick={() => set({ mode: 'total' })} className="block min-h-[44px] text-[14px] font-semibold text-muted underline">Back to one total</button>
           <button type="button" onClick={() => set({ extras: [...state.extras, { id: uid(), label: '', v: '', p: def.defaultPeriod, sign: def.hasCosts ? -1 : 1 }] })}
             className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand">
             <Plus className="h-4 w-4" aria-hidden="true" /> {def.addLabel}

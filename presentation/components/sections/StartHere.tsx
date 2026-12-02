@@ -14,7 +14,7 @@ const PERSONAS = [
 ] as const;
 
 const StartHere: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChange }) => {
-  const tiers = ContentRepository.getPricing();
+  const start = ContentRepository.getStartingPrice();
   const docs = ContentRepository.getDocuments();
   const contact = ContentRepository.getContact();
   const { t } = useLang();
@@ -46,8 +46,8 @@ const StartHere: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChan
         <div key={pick.id} className="pop-in mt-5 grid gap-5 rounded-xl border border-ink bg-surface p-5 md:grid-cols-3 md:p-6">
           <div>
             <p className="text-sm text-muted">Fees start at</p>
-            <p className="font-display text-4xl font-semibold tracking-tight text-brand">{tiers[pick.tier].price}</p>
-            <p className="mt-1 text-[13px] text-muted">{`for ${tiers[pick.tier].label}. Move the slider above to change.`}</p>
+            <p className="font-display text-4xl font-semibold tracking-tight text-brand">{start.amount}</p>
+            <p className="mt-1 text-[13px] text-muted">{`For ${start.audience}. Your exact fee depends on your income, we confirm it before we start.`}</p>
           </div>
           <div>
             <p className="text-sm font-semibold">We will help with</p>
@@ -60,7 +60,7 @@ const StartHere: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChan
             </ul>
           </div>
           <div className="md:col-span-3">
-            <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello InTaxBD, I am a ${pick.label.toLowerCase()} and would like to file my return.`)}`}>
+            <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(`Hello InTaxBD, I am a ${pick.label.toLowerCase()} and would like a quote to file my return.`)}`}>
               <MessageCircle className="h-5 w-5" aria-hidden="true" /> {`Start as ${pick.label}`}
             </Button>
           </div>

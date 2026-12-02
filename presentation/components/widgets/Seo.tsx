@@ -1,48 +1,38 @@
 import React, { useEffect } from 'react';
 import { useLang } from '../../i18n/lang';
+import { translateBn } from '../../i18n/bn';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
-
-const ORIGIN = 'https://intaxbd.online';
-
-const META = {
-  home: {
-    en: {
-      title: 'Income Tax Return Filing in Bangladesh | File in 48 Hours | InTaxBD',
-      desc: 'File your Bangladesh income tax return for assessment year 2026-27 with CA professionals and Income Tax Practitioners (ITP). Clear fees from 1,500 Tk, 48-hour preparation, for individuals, freelancers, NRBs and businesses.',
-    },
-    bn: {
-      title: 'বাংলাদেশে আয়কর রিটার্ন জমা, ৪৮ ঘণ্টায় | InTaxBD',
-      desc: 'CA ও আয়কর প্র্যাকটিশনারদের (ITP) সাহায্যে করবর্ষ ২০২৬-২৭-এর আয়কর রিটার্ন জমা দিন। ফি শুরু ১,৫০০ টাকা থেকে, ৪৮ ঘণ্টায় প্রস্তুত। ব্যক্তি, ফ্রিল্যান্সার, প্রবাসী ও ব্যবসার জন্য।',
-    },
-    path: '/',
-  },
-  calc: {
-    en: {
-      title: 'Income Tax Calculator Bangladesh 2026-27 (Free) | InTaxBD',
-      desc: 'Free income tax calculator for Bangladesh, assessment year 2026-27. For salary, business, freelance, rent and more. See slabs, rebate, minimum tax and what you still owe.',
-    },
-    bn: {
-      title: 'বাংলাদেশ আয়কর ক্যালকুলেটর ২০২৬-২৭ (ফ্রি) | InTaxBD',
-      desc: 'করবর্ষ ২০২৬-২৭-এর জন্য ফ্রি আয়কর ক্যালকুলেটর। বেতন, ব্যবসা, ফ্রিল্যান্স, ভাড়া ও আরও আয়ের জন্য। স্ল্যাব, রিবেট, ন্যূনতম কর ও বাকি কর দেখুন।',
-    },
-    path: '/calculator',
-  },
-} as const;
+import { withLang } from '../../router';
+import { SEO_META, SEO_ORIGIN } from '../../seoMeta';
 
 const setMeta = (sel: string, attr: string, value: string) => {
   const el = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(sel);
   if (el) el.setAttribute(attr, value);
 };
 
-// Keeps the page title, description, canonical and social tags in step with the current page,
-// and adds FAQ structured data on the landing page.
+const setAlternates = (basePath: string) => {
+  document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((n) => n.remove());
+  const add = (hreflang: string, path: string) => {
+    const l = document.createElement('link');
+    l.rel = 'alternate';
+    l.hreflang = hreflang;
+    l.href = `${SEO_ORIGIN}${path}`;
+    document.head.appendChild(l);
+  };
+  add('en', withLang(basePath, 'en'));
+  add('bn', withLang(basePath, 'bn'));
+  add('x-default', withLang(basePath, 'en'));
+};
+
+// Keeps the page title, description, canonical, hreflang and social tags in step with the current
+// page and language, and adds structured data. Every language has its own URL (/ and /bn/).
 const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
   const { lang } = useLang();
 
   useEffect(() => {
-    const m = META[calc ? 'calc' : 'home'];
+    const m = SEO_META[calc ? 'calc' : 'home'];
     const text = m[lang];
-    const url = `${ORIGIN}${m.path}`;
+    const url = `${SEO_ORIGIN}${withLang(m.path, lang)}`;
     document.title = text.title;
     setMeta('meta[name="description"]', 'content', text.desc);
     setMeta('link[rel="canonical"]', 'href', url);
@@ -52,13 +42,16 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     setMeta('meta[name="twitter:title"]', 'content', text.title);
     setMeta('meta[name="twitter:description"]', 'content', text.desc);
     setMeta('meta[property="og:locale"]', 'content', lang === 'bn' ? 'bn_BD' : 'en_BD');
+    setMeta('meta[property="og:locale:alternate"]', 'content', lang === 'bn' ? 'en_BD' : 'bn_BD');
+    setAlternates(m.path);
   }, [calc, lang]);
 
-  // FAQ rich results (landing page only).
+  // FAQ rich results (landing page only), in the page language.
   useEffect(() => {
     const id = 'ld-faq';
     document.getElementById(id)?.remove();
     if (calc) return;
+    const tr = (s: string) => (lang === 'bn' ? translateBn(s) : s);
     const faq = ContentRepository.getFaq();
     const s = document.createElement('script');
     s.id = id;
@@ -66,11 +59,12 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+      inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: tr(f.question), acceptedAnswer: { '@type': 'Answer', text: tr(f.answer) } })),
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [calc]);
+  }, [calc, lang]);
 
   // Calculator: WebApplication schema.
   useEffect(() => {
@@ -83,16 +77,17 @@ const Seo: React.FC<{ calc: boolean }> = ({ calc }) => {
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Bangladesh Income Tax Calculator',
-      url: `${ORIGIN}/calculator`,
+      name: lang === 'bn' ? 'বাংলাদেশ আয়কর ক্যালকুলেটর' : 'Bangladesh Income Tax Calculator',
+      url: `${SEO_ORIGIN}${withLang('/calculator', lang)}`,
+      inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'BDT' },
-      provider: { '@type': 'Organization', name: 'InTaxBD', url: ORIGIN },
+      provider: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [calc]);
+  }, [calc, lang]);
 
   return null;
 };

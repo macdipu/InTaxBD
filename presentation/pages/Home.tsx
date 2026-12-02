@@ -5,6 +5,7 @@ import StartHere from '../components/sections/StartHere';
 import ChatBubble from '../components/widgets/ChatBubble';
 import Services from '../components/sections/Services';
 import Pricing from '../components/sections/Pricing';
+import QuoteStrip from '../components/sections/QuoteStrip';
 import Process from '../components/sections/Process';
 import Documents from '../components/sections/Documents';
 import FAQ from '../components/sections/FAQ';
@@ -38,8 +39,9 @@ const Home: React.FC = () => {
         <Hero tierIndex={tierIndex} onTierChange={setTierIndex} />
         <StartHere onTierChange={setTierIndex} />
         <Services onTierChange={setTierIndex} />
-        <Pricing tierIndex={tierIndex} onTierChange={setTierIndex} />
         <Process />
+        <Pricing tierIndex={tierIndex} onTierChange={setTierIndex} />
+        <QuoteStrip waText="Hello InTaxBD, I would like a quote to file my income tax return." />
         <Documents />
         <Section id="nbr-news-section" className="border-t border-rule empty:hidden"><NbrNews /></Section>
         <FAQ />

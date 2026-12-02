@@ -1,5 +1,5 @@
 import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
-import { ServiceItem, PricingTier, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
+import { ServiceItem, PricingTier, StartingPrice,HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
 
 // This repository acts as the single source of truth for content, 
 // adhering to the "Clean Architecture" data layer principle.
@@ -60,14 +60,19 @@ export const ContentRepository = {
   // Individual return deadline, set by the site owner. The NBR feed overrides it if a notice states a date.
   getDeadline: () => ({ date: '2026-12-31', label: '31 December 2026' }),
 
+  // The only public price. Change it here and it updates everywhere on the page.
+  // Everything else is quoted per client, by income and the work involved.
+  getStartingPrice: (): StartingPrice => ({ amount: '999 Tk', audience: 'existing TIN holders' }),
+
+  // Income bands people pick to tell us their range. No fees attached.
   getPricing: (): PricingTier[] => [
-    { id: 'p1', label: 'Below 4,00,000 Tk', price: '1,500 Tk' },
-    { id: 'p2', label: 'Up to 10 lacs Tk', price: '3,000 Tk' },
-    { id: 'p3', label: '10–25 lacs Tk', price: '5,000 Tk' },
-    { id: 'p4', label: '25–40 lacs Tk', price: '8,000 Tk' },
-    { id: 'p5', label: '40–60 lacs Tk', price: '12,000 Tk' },
-    { id: 'p6', label: '60 lacs–1 crore Tk', price: '20,000 Tk' },
-    { id: 'p7', label: 'More than 1 crore Tk', price: '25,000 Tk' },
+    { id: 'p1', label: 'Below 4,00,000 Tk' },
+    { id: 'p2', label: '4–10 lacs Tk' },
+    { id: 'p3', label: '10–25 lacs Tk' },
+    { id: 'p4', label: '25–40 lacs Tk' },
+    { id: 'p5', label: '40–60 lacs Tk' },
+    { id: 'p6', label: '60 lacs–1 crore Tk' },
+    { id: 'p7', label: 'More than 1 crore Tk' },
   ],
 
   getProcessSteps: (): HowItWorksStep[] => [
@@ -118,8 +123,13 @@ export const ContentRepository = {
       question: 'Who needs to file income tax return in Bangladesh?', 
       answer: 'Generally, if you have a taxable income above the threshold (Tk 4,00,000 for general individuals), own a car, have a trade license, or own specific assets, you must file a return.' 
     },
-    { 
-      id: 'f2', 
+    {
+      id: 'f1b',
+      question: 'How much does it cost?',
+      answer: 'It starts from 999 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.'
+    },
+    {
+      id: 'f2',
       question: 'What happens if I file late?',
       answer: 'Late filing can result in penalties, interest on tax payable, and inability to access certain government services requiring a tax certificate.' 
     },

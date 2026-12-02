@@ -3,10 +3,12 @@ import { Home as HomeIcon, BadgePercent, Calculator, FileText, MessageCircle } f
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { scrollToId } from './Navbar';
 import { openChat } from '../widgets/ChatSheet';
-import { isCalcPath, navigate, linkClick } from '../../router';
+import { isCalcPath, navigate, linkClick, withLang } from '../../router';
+import { useLang } from '../../i18n/lang';
 
 // Native-app style bottom navigation for phones and tablets.
 const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }) => {
+  const { lang } = useLang();
   const contact = ContentRepository.getContact();
   const tabs = [
     { id: 'home', label: 'Home', icon: HomeIcon },
@@ -39,7 +41,7 @@ const TabBar: React.FC<{ active: string; waText: string }> = ({ active, waText }
             const on = active === id;
             return (
               <li key={id}>
-                <a href={href ?? `#${id}`} onClick={href ? linkClick(href) : (e) => go(e, id)} aria-current={on ? 'page' : undefined}
+                <a href={href ? withLang(href, lang) : `#${id}`} onClick={href ? linkClick(href) : (e) => go(e, id)} aria-current={on ? 'page' : undefined}
                   className={`tab relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 rounded-[22px] text-[11px] transition-colors ${on ? 'font-bold text-brand' : 'font-medium text-muted'}`}>
                   <Icon className={`h-[22px] w-[22px] transition-transform duration-300 ${on ? '-translate-y-px scale-110' : ''}`} strokeWidth={on ? 2.4 : 1.8} aria-hidden="true" />
                   {label}

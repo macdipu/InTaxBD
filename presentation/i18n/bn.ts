@@ -10,6 +10,15 @@ export const BN: Record<string, string> = {
   'Assessment Year': 'করবর্ষ', 'Income year': 'আয়বর্ষ', 'AY': 'করবর্ষ', 'Main': 'প্রধান মেনু', 'Mobile': 'মোবাইল মেনু', 'App': 'অ্যাপ মেনু',
   'InTaxBD home': 'InTaxBD হোম', 'Tk': 'টাকা', 'Quick pick': 'দ্রুত বেছে নিন',
 
+  // ---- Calculator flow
+  'Pick what fits you, then continue.': 'আপনার সাথে যা মেলে বেছে নিন, তারপর এগিয়ে যান।', 'Your tax so far': 'এখন পর্যন্ত আপনার কর', 'Continue': 'এগিয়ে যান', 'See my tax': 'আমার কর দেখুন',
+  'Add what you earned in the income year. Rough numbers are fine.': 'আয়বর্ষে যা আয় করেছেন তা লিখুন। মোটামুটি অঙ্ক দিলেও চলবে।', 'Optional. Skip anything that does not apply.': 'ঐচ্ছিক। যা মেলে না তা বাদ দিন।',
+  'Did you put money into savings, insurance or shares this year?': 'এ বছর কি সঞ্চয়, বিমা বা শেয়ারে টাকা রেখেছেন?', 'Was any tax already cut or paid for you?': 'আপনার হয়ে কি আগেই কোনো কর কাটা বা দেওয়া হয়েছে?',
+  'Yes, add it': 'হ্যাঁ, যোগ করব', 'No or not sure': 'না, বা নিশ্চিত না', 'I do not have this': 'আমার এটা নেই', 'Other things we check (optional)': 'আরও যা যা দেখি (ঐচ্ছিক)',
+  'Want us to file it for you?': 'আমরা কি আপনার হয়ে জমা দেব?', 'We confirm your exact tax and file within 48 hours.': 'আমরা আপনার সঠিক কর নিশ্চিত করে ৪৮ ঘণ্টার মধ্যে জমা দিই।',
+  'See how we worked this out': 'কীভাবে হিসাব হলো দেখুন', 'Change my answers': 'উত্তর বদলান', 'Progress': 'অগ্রগতি',
+  'Not sure of the total? Break it down': 'মোট জানেন না? ভেঙে লিখুন', 'Back to one total': 'একটাই মোটে ফিরুন',
+
   // ---- Hero & fee card
   'Total income or assets': 'মোট আয় বা সম্পদ', 'Below 4 lacs': '৪ লাখের নিচে', 'Over 1 crore': '১ কোটির বেশি', 'Ready to file': 'জমা দেওয়ার জন্য তৈরি',
   'Know someone who uses InTaxBD? Pay less.': 'InTaxBD-র কাউকে চেনেন? কম ফিতে করুন।', 'Normal fee': 'সাধারণ ফি', 'With a reference': 'রেফারেন্স থাকলে', 'Lower fee': 'কম ফি',
@@ -30,7 +39,7 @@ export const BN: Record<string, string> = {
   'Company': 'কোম্পানি', 'Company return': 'কোম্পানি রিটার্ন', 'RJSC return': 'RJSC রিটার্ন', 'Internal audit & SOP': 'ইন্টারনাল অডিট ও SOP',
 
   // ---- Services
-  'Who we file for': 'আমরা কাদের রিটার্ন করি', 'Pick the line that matches you. Fees start at 1,500 Tk and depend on your income or assets.': 'আপনার সাথে যেটা মেলে সেটা বেছে নিন। ফি শুরু ১,৫০০ টাকা থেকে, আপনার আয় বা সম্পদের উপর নির্ভর করে।',
+  'Who we file for': 'আমরা কাদের রিটার্ন করি', 'Pick the line that matches you. We quote your fee by your income and the work involved.': 'আপনার সাথে যেটা মেলে সেটা বেছে নিন। আপনার আয় আর কাজ দেখে আমরা ফি জানিয়ে দেব।',
   'Your return is handled by CA professionals, Income Tax Practitioners (ITP), income tax lawyers and qualified accountants, working as one team.': 'আপনার রিটার্ন সামলাবেন CA, আয়কর প্র্যাকটিশনার (ITP), আয়কর আইনজীবী ও দক্ষ হিসাবরক্ষকেরা, সবাই মিলে এক টিমে।',
   'Get a free consultation': 'ফ্রি পরামর্শ নিন', 'See the fee': 'ফি দেখুন',
   'Individual Tax Return': 'ব্যক্তিগত কর রিটার্ন', 'Salaried employees': 'চাকরিজীবী', 'Professionals': 'পেশাজীবী', 'NRBs (Non-Resident Bangladeshis)': 'প্রবাসী বাংলাদেশি (NRB)',
@@ -45,7 +54,20 @@ export const BN: Record<string, string> = {
   'All fees exclude VAT and government taxes. For custom business engagements, call or message us for a quote.': 'সব ফি VAT ও সরকারি করের বাইরে। ব্যবসার বিশেষ কাজের জন্য কল বা মেসেজ করে দর জেনে নিন।',
   'Advisory fee': 'পরামর্শ ফি', 'Advisory fee by total income or assets': 'মোট আয় বা সম্পদ অনুযায়ী পরামর্শ ফি', 'Send this on WhatsApp': 'WhatsApp-এ পাঠান', 'Your fee for': 'আপনার ফি',
   'First time with us, or referred by someone?': 'আমাদের সাথে প্রথমবার, নাকি কেউ রেফার করেছেন?', 'Ask about special pricing': 'বিশেষ দাম জিজ্ঞেস করুন',
-  'Below 4,00,000 Tk': '৪ লাখ টাকার নিচে', 'Up to 10 lacs Tk': '১০ লাখ টাকা পর্যন্ত', '10–25 lacs Tk': '১০–২৫ লাখ টাকা', '25–40 lacs Tk': '২৫–৪০ লাখ টাকা',
+  'Not sure where you fit? Tell us in one message.': 'কোথায় পড়বেন বুঝতে পারছেন না? এক মেসেজেই জানান।',
+  'Send your income range and what you do. A real person replies with your fee. No payment, nothing filed until you approve.': 'আপনার আয়ের পরিসীমা আর আপনি কী করেন জানান। সত্যিকারের একজন মানুষ আপনার ফি জানিয়ে দেবেন। এখন কোনো টাকা লাগবে না, আপনার অনুমোদন ছাড়া কিছু জমা হবে না।',
+  'A fee made for your case':'আপনার কাজ অনুযায়ী ফি',
+  'Your fee depends on your income and the work involved. Tell us your range and we confirm a fixed fee before we start.': 'আপনার আয় আর কাজের ধরন দেখে ফি ঠিক হয়। আপনার আয়ের পরিসীমা জানান, কাজ শুরুর আগেই আমরা একটা নির্দিষ্ট ফি জানিয়ে দেব।',
+  'Fees exclude VAT and government taxes. For business and company work, call or message us for a quote.': 'ফি VAT ও সরকারি করের বাইরে। ব্যবসা ও কোম্পানির কাজের জন্য কল বা মেসেজ করে দর জেনে নিন।',
+  'Starting from': 'ফি শুরু', 'For existing TIN holders.': 'যাদের TIN আছে তাদের জন্য।', 'Excluding VAT.': 'ভ্যাট ছাড়া।',
+  'What is included': 'যা যা পাবেন', 'Your total income or assets': 'আপনার মোট আয় বা সম্পদ',
+  'Tax calculation by a qualified accountant': 'দক্ষ হিসাবরক্ষকের করা কর হিসাব', 'Review by CA or Income Tax Practitioner': 'CA বা আয়কর প্র্যাকটিশনারের পর্যালোচনা',
+  'You confirm every figure before filing': 'জমার আগে প্রতিটা অঙ্ক আপনি দেখে নেন', 'Submission to the NBR': 'NBR-এ জমা', 'Acknowledgement receipt': 'প্রাপ্তিস্বীকারপত্র',
+  'We reply with your fee on WhatsApp': 'আপনার ফি আমরা WhatsApp-এ জানিয়ে দেব', 'Get my quote': 'আমার ফি জানুন', 'Get a quote': 'ফি জানুন',
+  'For existing TIN holders. Your exact fee depends on your income, we confirm it before we start.': 'যাদের TIN আছে তাদের জন্য। আপনার সঠিক ফি আয়ের উপর নির্ভর করে, কাজ শুরুর আগেই জানিয়ে দেব।',
+  'How much does it cost?': 'খরচ কত পড়বে?',
+  'It starts from 999 Tk for existing TIN holders. Your exact fee depends on your income and the work involved, so message us your income range and we will confirm a fixed fee before we start. Fees exclude VAT.': 'যাদের TIN আছে তাদের জন্য ৯৯৯ টাকা থেকে শুরু। সঠিক ফি আপনার আয় আর কাজের উপর নির্ভর করে, তাই আয়ের পরিসীমা মেসেজ করে জানান, কাজ শুরুর আগেই আমরা একটা নির্দিষ্ট ফি জানিয়ে দেব। ফি VAT ছাড়া।',
+  'Below 4,00,000 Tk': '৪ লাখ টাকার নিচে', '4–10 lacs Tk': '৪–১০ লাখ টাকা', '10–25 lacs Tk': '১০–২৫ লাখ টাকা', '25–40 lacs Tk': '২৫–৪০ লাখ টাকা',
   '40–60 lacs Tk': '৪০–৬০ লাখ টাকা', '60 lacs–1 crore Tk': '৬০ লাখ–১ কোটি টাকা', 'More than 1 crore Tk': '১ কোটি টাকার বেশি',
 
   // ---- Process
@@ -207,6 +229,8 @@ export const BN_RULES: [RegExp, (...m: string[]) => string][] = [
   [/^(\d+)% on (.+)$/, (_m, p, a) => `${a} এর উপর ${p}%`],
   [/^Wealth surcharge \((.+)\)$/, (_m, a) => `সম্পদ সারচার্জ (${a})`],
   [/^Fees start at (.+)$/, (_m, a) => `ফি শুরু ${a}`],
+  [/^Fees start from (.+) for existing TIN holders.$/, (_m, a) => `যাদের TIN আছে তাদের জন্য ফি ${a} থেকে শুরু।`],
+  [/^Your range: (.+)$/, (_m, a) => `আপনার আয়ের পরিসীমা: ${a}`],
   [/^for (.+)\. Move the slider above to change\.$/, (_m, a) => `${a} এর জন্য। বদলাতে উপরের স্লাইডার সরান।`],
   [/^Your fee for (.+)$/, (_m, a) => `${a} এর জন্য আপনার ফি`],
   [/^(\d+) of (\d+) done$/, (_m, a, b) => `${b} এর মধ্যে ${a} শেষ`],

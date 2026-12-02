@@ -25,7 +25,7 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
           <div className="lg:sticky lg:top-28">
             <SectionHeading
               title="Who we file for"
-              intro="Pick the line that matches you. Fees start at 1,500 Tk and depend on your income or assets."
+              intro="Pick the line that matches you. We quote your fee by your income and the work involved."
             />
             <div data-reveal className="relative mt-6 max-w-md pl-4">
               <span className="rv-bar absolute inset-y-0 left-0 w-[3px] rounded bg-leaf" aria-hidden="true" />
@@ -63,7 +63,7 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
                     onClick={() => seeFee(service.id)}
                     className="mt-3 hidden min-h-[44px] text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand md:inline-block"
                   >
-                    See the fee
+                    Get a quote
                   </button>
                 </div>
                 <ul className="space-y-2.5 md:col-span-7 md:space-y-3">
@@ -81,7 +81,7 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
                   onClick={() => seeFee(service.id)}
                   className="min-h-[44px] justify-self-start text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 md:hidden"
                 >
-                  See the fee
+                  Get a quote
                 </button>
               </div>
             </div>

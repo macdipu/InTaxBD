@@ -6,7 +6,7 @@ import { useInView, usePrefersReducedMotion } from '../../motion/hooks';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { scrollToId } from '../layout/Navbar';
 import { useLang } from '../../i18n/lang';
-import { linkClick } from '../../router';
+import { linkClick, withLang } from '../../router';
 import DeadlineChip from '../widgets/DeadlineChip';
 
 interface HeroProps {
@@ -19,9 +19,10 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
   const tiers = ContentRepository.getPricing();
   const year = ContentRepository.getTaxYear();
   const contact = ContentRepository.getContact();
+  const start = ContentRepository.getStartingPrice();
   const tier = tiers[tierIndex];
   const reduce = usePrefersReducedMotion();
-  const { t } = useLang();
+  const { t, lang } = useLang();
 
   // Slip timeline: slide in → fee rolls up from zero → "Ready to file" stamp lands.
   const slipRef = useRef<HTMLDivElement>(null);
@@ -57,7 +58,7 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
     window.addEventListener('pointercancel', restamp, { once: true });
   };
 
-  const message = `Hello InTaxBD, my total income/assets is ${tier.label}. I would like to file my ${year.assessmentYear} return.`;
+  const message = `Hello InTaxBD, my total income/assets is ${tier.label}. Please share your fee for my ${year.assessmentYear} return.`;
   const fill = (tierIndex / (tiers.length - 1)) * 100;
 
   return (
@@ -90,13 +91,14 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             className="rv-fade mt-9 hidden flex-wrap gap-3 lg:flex"
             style={{ '--d': '520ms' } as React.CSSProperties}
           >
-            <Button variant="primary" href="#pricing" onClick={(e) => { e.preventDefault(); scrollToId('pricing'); }}>
+            <Button variant="accent" href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(message)}`}>
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
               {t('hero.fees')}
             </Button>
             <Button variant="outline" href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToId('how-it-works'); }}>
               {t('hero.how')}
             </Button>
-            <Button variant="accent" href="/calculator" onClick={linkClick('/calculator')} className="relative">
+            <Button variant="primary" href={withLang('/calculator', lang)} onClick={linkClick('/calculator')} className="relative">
               <Calculator className="h-4 w-4" aria-hidden="true" /> {t('calc.nav')}
             </Button>
           </div>
@@ -141,7 +143,7 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
                 style={{ '--fill': `${fill}%` } as React.CSSProperties}
                 aria-label="Total income or assets"
                 aria-describedby="fee-help"
-                aria-valuetext={`${tier.label}, fee ${tier.price}`}
+                aria-valuetext={tier.label}
               />
               <div className="flex justify-between px-[15px]" aria-hidden="true">
                 {tiers.map((t, i) => (
@@ -179,9 +181,9 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             <div className="relative pt-3" aria-live="polite">
               <p className="text-sm text-muted">{t('fee.advisory')}</p>
               <p className="mt-1 font-display text-[52px] font-semibold leading-none tracking-tight text-brand sm:text-6xl">
-                <Odometer value={tier.price} active={rolled} />
+                <Odometer value={start.amount} active={rolled} />
               </p>
-              <p className="mt-2 text-sm text-muted">{t('fee.vat')}</p>
+              <p className="mt-2 text-sm text-muted"><span>{`For ${start.audience}.`}</span> <span>{t('fee.vat')}</span></p>
 
 
               <Stamp
@@ -217,17 +219,9 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
               onClick={() => scrollToId('contact')}
               className="group mt-4 block w-full rounded-lg border border-leaf/60 bg-leaf/10 p-3.5 text-left transition-colors hover:bg-leaf/20"
             >
-              <span className="block text-[15px] font-semibold text-ink">Know someone who uses InTaxBD? Pay less.</span>
-              <span className="mt-2.5 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center">
-                <span className="rounded-md bg-surface px-2 py-2">
-                  <span className="block text-[11px] text-muted">Normal fee</span>
-                  <span className="block font-display text-lg font-semibold text-ink/60 line-through decoration-2">{tier.price}</span>
-                </span>
-                <TrendingDown className="h-5 w-5 text-leaf-deep transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
-                <span className="rounded-md bg-leaf px-2 py-2">
-                  <span className="block text-[11px] text-ink/70">With a reference</span>
-                  <span className="block font-display text-lg font-semibold text-ink">Lower fee</span>
-                </span>
+              <span className="flex items-center gap-2 text-[15px] font-semibold text-ink">
+                <TrendingDown className="h-5 w-5 shrink-0 text-leaf-deep transition-transform duration-300 group-hover:translate-y-0.5" aria-hidden="true" />
+                Know someone who uses InTaxBD? Pay less.
               </span>
               <span className="mt-2 block text-[13px] leading-snug text-muted">
                 Tell us who referred you. We confirm your lower fee before we start. Tap to add.
@@ -236,12 +230,12 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
           </div>
 
           {/* Mobile: secondary links sit under the slip */}
-          <Button variant="accent" fullWidth href="/calculator" onClick={linkClick('/calculator')} className="relative mt-6 lg:hidden">
+          <Button variant="accent" fullWidth href={withLang('/calculator', lang)} onClick={linkClick('/calculator')} className="relative mt-6 lg:hidden">
             <Calculator className="h-4 w-4" aria-hidden="true" /> {t('calc.nav')}
           </Button>
           <div className="mt-3 grid grid-cols-2 gap-3 lg:hidden">
             <Button variant="outline" href="#pricing" onClick={(e) => { e.preventDefault(); scrollToId('pricing'); }} className="!px-3">
-              All fees
+              Get a quote
             </Button>
             <Button variant="outline" href="#how-it-works" onClick={(e) => { e.preventDefault(); scrollToId('how-it-works'); }} className="!px-3">
               How it works

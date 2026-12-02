@@ -1,14 +1,47 @@
 import type React from 'react';
-// Tiny path router: "/" is the landing page, "/calculator" is the tax calculator.
-// Real paths (not #hashes) so each page can be indexed by search engines and shared.
+// Tiny path router. Each language has its own real URL so search engines can index both:
+//   /            English landing page      /calculator       English calculator
+//   /bn/         Bangla landing page       /bn/calculator    Bangla calculator
+// The language is read from the URL, never guessed from the browser.
 export const CALC_PATH = '/calculator';
+export type PathLang = 'en' | 'bn';
 
-export const isCalcPath = () => window.location.pathname.replace(/\/+$/, '') === CALC_PATH;
+const BN_PREFIX = '/bn';
+const clean = (p: string) => p.replace(/\/+$/, '');
 
-/** Go to a path, optionally with a #section, without reloading. */
+export const langFromPath = (path: string = window.location.pathname): PathLang => {
+  const p = clean(path);
+  return p === BN_PREFIX || p.startsWith(`${BN_PREFIX}/`) ? 'bn' : 'en';
+};
+
+/** "/bn/calculator" -> "/calculator", "/bn/" -> "/". */
+export const stripLang = (path: string): string => {
+  const p = clean(path);
+  if (p === BN_PREFIX) return '/';
+  return p.startsWith(`${BN_PREFIX}/`) ? p.slice(BN_PREFIX.length) : path || '/';
+};
+
+/** "/calculator" + "bn" -> "/bn/calculator". "/" + "bn" -> "/bn/". */
+export const withLang = (path: string, lang: PathLang): string => {
+  const base = stripLang(path);
+  if (lang === 'en') return base;
+  return base === '/' ? `${BN_PREFIX}/` : `${BN_PREFIX}${base}`;
+};
+
+export const isCalcPath = () => stripLang(window.location.pathname) === CALC_PATH;
+
+/** Go to a path, optionally with a #section, without reloading. Keeps the current language. */
 export const navigate = (to: string) => {
   const url = new URL(to, window.location.origin);
-  window.history.pushState({}, '', url.pathname + url.hash);
+  const path = withLang(url.pathname, langFromPath());
+  window.history.pushState({}, '', path + url.hash);
+  window.dispatchEvent(new Event('intaxbd:nav'));
+};
+
+/** Switch language on the same page: "/calculator" <-> "/bn/calculator". */
+export const switchLanguage = (lang: PathLang) => {
+  const path = withLang(window.location.pathname, lang);
+  window.history.pushState({}, '', path + window.location.hash);
   window.dispatchEvent(new Event('intaxbd:nav'));
 };
 
