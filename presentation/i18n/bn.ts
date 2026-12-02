@@ -44,6 +44,8 @@ export const BN: Record<string, string> = {
   'Salary certificate and payslip review': 'বেতনের সার্টিফিকেট ও পেস্লিপ যাচাই', 'Rebate planning for your savings': 'আপনার সঞ্চয়ের জন্য রিবেট পরিকল্পনা', 'Foreign remittance declaration': 'বৈদেশিক রেমিট্যান্স ঘোষণা', 'Investment and asset disclosure': 'বিনিয়োগ ও সম্পদের বিবরণ',
   'Income and expense statement': 'আয়-ব্যয়ের বিবরণী', 'Company income tax return': 'কোম্পানির আয়কর রিটার্ন', 'RJSC annual return': 'RJSC বার্ষিক রিটার্ন',
 
+  'Plus for your type': 'আপনার ধরনের জন্য বাড়তি', 'Quoted': 'ফি জানানো হবে', 'Included': 'অন্তর্ভুক্ত', 'Not included': 'অন্তর্ভুক্ত নয়', 'Select': 'বেছে নিন', 'Selected': 'বেছে নেওয়া হয়েছে',
+
   // ---- Business and company tax page
   'Business and company tax': 'ব্যবসা ও কোম্পানির কর', 'Tax, VAT and RJSC for companies and businesses.': 'কোম্পানি ও ব্যবসার জন্য কর, VAT ও RJSC।',
   'One team of CA professionals, Income Tax Practitioners, income tax lawyers and qualified accountants for your returns, books and compliance. Tell us about the company and get a fixed quote. You pay nothing until you accept it.': 'আপনার রিটার্ন, হিসাব আর কমপ্লায়েন্সের জন্য CA, আয়কর প্র্যাকটিশনার, আয়কর আইনজীবী ও দক্ষ হিসাবরক্ষকদের একটাই টিম। কোম্পানির কথা জানান, নির্দিষ্ট ফি পান। রাজি না হওয়া পর্যন্ত কোনো টাকা লাগবে না।',

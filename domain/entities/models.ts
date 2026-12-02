@@ -28,7 +28,12 @@ export interface PackageLevel {
   id: string;
   label: string;
   tagline: string;
-  includes: string[];
+}
+
+export interface PackageFeature {
+  label: string;
+  /** Index of the first level that includes this row. */
+  level: number;
 }
 
 export interface StartingPrice {

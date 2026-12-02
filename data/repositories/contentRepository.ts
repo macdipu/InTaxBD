@@ -1,6 +1,6 @@
 import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
 import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
-import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
+import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, PackageFeature, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
 import { getGuides as buildGuides, Guide } from '../content/guides';
 
 // This repository acts as the single source of truth for content, 
@@ -219,24 +219,20 @@ export const ContentRepository = {
   ],
 
   getPackageLevels: (): PackageLevel[] => [
-    {
-      id: 'basic',
-      label: 'Basic',
-      tagline: 'We prepare, you submit',
-      includes: ['Tax calculation by a qualified accountant', 'Return prepared for you', 'You confirm every figure'],
-    },
-    {
-      id: 'standard',
-      label: 'Standard',
-      tagline: 'We prepare and submit',
-      includes: ['Everything in Basic', 'Submission to the NBR', 'Acknowledgement receipt'],
-    },
-    {
-      id: 'complete',
-      label: 'Complete',
-      tagline: 'Filing plus support',
-      includes: ['Everything in Standard', 'Tax certificate support', 'Help if the NBR sends a notice'],
-    },
+    { id: 'basic', label: 'Basic', tagline: 'We prepare, you submit' },
+    { id: 'standard', label: 'Standard', tagline: 'We prepare and submit' },
+    { id: 'complete', label: 'Complete', tagline: 'Filing plus support' },
+  ],
+
+  // Rows of the comparison table. "level" is the first level (0 Basic, 1 Standard, 2 Complete) that includes it.
+  getPackageFeatures: (): PackageFeature[] => [
+    { label: 'Tax calculation by a qualified accountant', level: 0 },
+    { label: 'Return prepared for you', level: 0 },
+    { label: 'You confirm every figure', level: 0 },
+    { label: 'Submission to the NBR', level: 1 },
+    { label: 'Acknowledgement receipt', level: 1 },
+    { label: 'Tax certificate support', level: 2 },
+    { label: 'Help if the NBR sends a notice', level: 2 },
   ],
 
   getGuides: (): Guide[] => buildGuides(ContentRepository.getDeadline().label),
