@@ -112,5 +112,63 @@ export const getGuides = (deadlineLabel: string): Guide[] => {
         { note: 'We prepare the declaration for you and show you every figure before filing.' },
       ],
     },
+    {
+      id: 'how-to-file-income-tax-return-online',
+      title: 'How to file your income tax return online in Bangladesh',
+      summary: 'The NBR e-Return steps, from TIN to acknowledgement receipt.',
+      blocks: [
+        { p: 'Individual taxpayers file through the NBR e-Return system at etaxnbr.gov.bd. Here is the path in plain steps:' },
+        {
+          ul: [
+            'Get your 12-digit TIN. Register for one first if you do not have it',
+            'Have a mobile number registered in your own name to sign in',
+            'Register or sign in on the e-Return portal',
+            'Fill in your income, investments, expenses, and assets and liabilities',
+            'Pay any tax due through the portal',
+            'Submit, then download your acknowledgement receipt and tax certificate',
+          ],
+        },
+        { p: `The date for individual returns this year is ${deadlineLabel}.` },
+        { note: 'Stuck on a step, or short of time? We prepare and file it for you, and confirm the fee before we start.' },
+      ],
+    },
+    {
+      id: 'income-tax-return-documents',
+      title: 'Documents you need to file an income tax return',
+      summary: 'A checklist so you have everything ready before you start.',
+      blocks: [
+        { p: 'Gather these before you sit down to file. You will not need every item, only those that apply to you.' },
+        {
+          ul: [
+            'Your TIN and NID',
+            'Salary certificate or payslips, and your employer’s tax-deducted (TDS) certificate',
+            'Bank statements, and bank interest certificates',
+            'Rent agreements and rent received, if you have rental income',
+            'Business or freelance income records, and remittance records if you earn from abroad',
+            'Proof of savings and investments, such as DPS, savings certificates, life insurance or shares',
+            'Details of your assets and liabilities: land, flats, vehicles, bank balances, loans',
+          ],
+        },
+        { note: 'Missing something? Send what you have on WhatsApp and we tell you what else is needed.' },
+      ],
+    },
+    {
+      id: 'investment-tax-rebate',
+      title: 'How the investment tax rebate works',
+      summary: 'Saving in approved places can lower your income tax.',
+      blocks: [
+        { p: 'If you put money into approved savings and investments, you can get a rebate, which is a discount on the tax you owe.' },
+        { p: 'The rebate is the lowest of these three amounts:' },
+        {
+          ul: [
+            `${Math.round(TAX_RULES.rebate.incomeRate * 100)}% of your total taxable income`,
+            `${Math.round(TAX_RULES.rebate.investmentRate * 100)}% of the approved amount you invested`,
+            `A fixed cap of ${lakh(TAX_RULES.rebate.cap)}`,
+          ],
+        },
+        { p: 'Approved options include DPS, savings certificates, life insurance premiums and certain shares and funds.' },
+        { note: 'Our free calculator shows how much more you could invest to get the full rebate.' },
+      ],
+    },
   ];
 };
