@@ -84,4 +84,74 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/tds-vds-calculator" />
     <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.9</priority>
   </url>
+  <url>
+    <loc>https://intaxbd.com/guides/who-must-file</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/who-must-file" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/who-must-file" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/who-must-file" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/bn/guides/who-must-file</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/who-must-file" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/who-must-file" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/who-must-file" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/guides/what-is-a-tin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/what-is-a-tin" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/what-is-a-tin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/what-is-a-tin" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/bn/guides/what-is-a-tin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/what-is-a-tin" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/what-is-a-tin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/what-is-a-tin" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/guides/tax-slabs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/tax-slabs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/tax-slabs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/tax-slabs" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/bn/guides/tax-slabs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/tax-slabs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/tax-slabs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/tax-slabs" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/guides/late-filing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/late-filing" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/late-filing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/late-filing" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/bn/guides/late-filing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/late-filing" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/late-filing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/late-filing" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/guides/freelancers-and-nrbs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/freelancers-and-nrbs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/freelancers-and-nrbs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/freelancers-and-nrbs" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://intaxbd.com/bn/guides/freelancers-and-nrbs</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/freelancers-and-nrbs" />
+    <xhtml:link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/freelancers-and-nrbs" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/freelancers-and-nrbs" />
+    <lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

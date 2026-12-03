@@ -6,6 +6,7 @@ import { logoSvg } from './presentation/logo/logoSvg';
 import { cursorCss } from './presentation/logo/cursor';
 import { SEO_META, SEO_FALLBACK, SEO_ORIGIN } from './presentation/seoMeta';
 import { getGuides, DEADLINE } from './data/content/guides';
+import { guideMeta, guideIds } from './presentation/guideSeo';
 import { translateBn } from './presentation/i18n/bn';
 
 // GitHub Pages serves static files only, so give /calculator its own index.html (with its own
@@ -35,18 +36,21 @@ const staticRoutes = () => ({
       return SEO_ORIGIN + (lang === 'en' ? base : base === '/' ? '/bn/' : `/bn${base}`);
     };
 
-    const build = (kind: Kind, lang: 'en' | 'bn') => {
-      const meta = SEO_META[kind][lang];
+    const build = (kind: Kind, lang: 'en' | 'bn', gid = '') => {
+      const gm = gid ? guideMeta(gid, lang) : null;
+      const meta = gm ? { title: gm.title, desc: gm.desc } : SEO_META[kind][lang];
       const fb = SEO_FALLBACK[kind][lang];
-      const url = urlOf(kind, lang);
+      const gpath = (l: 'en' | 'bn') => `${SEO_ORIGIN}${l === 'en' ? '' : '/bn'}/guides/${gid}`;
+      const url = gid ? gpath(lang) : urlOf(kind, lang);
       const list = fb.items.length ? `<ul>${fb.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
-      const other = urlOf(kind, lang === 'en' ? 'bn' : 'en');
+      const other = gid ? gpath(lang === 'en' ? 'bn' : 'en') : urlOf(kind, lang === 'en' ? 'bn' : 'en');
       const linkTo = kind === 'home' ? (lang === 'en' ? '/calculator' : '/bn/calculator') : lang === 'en' ? '/' : '/bn/';
       // The guides page ships its full text so crawlers index the real answers, not just the titles.
       const tr = (x: string) => (lang === 'bn' ? translateBn(x) : x);
       const articles =
         kind === 'guides'
           ? getGuides(DEADLINE.label)
+              .filter((g) => !gid || g.id === gid)
               .map(
                 (g) =>
                   `<article id="${g.id}"><h2>${esc(tr(g.title))}</h2><p>${esc(tr(g.summary))}</p>` +
@@ -61,13 +65,13 @@ const staticRoutes = () => ({
           : '';
       const body =
         `<main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">` +
-        `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>${articles || list}` +
+        (gm ? `<h1>${esc(gm.title.split(' | ')[0])}</h1>` : `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>`) + `${articles || list}` +
         `<p><a href="${linkTo}">${esc(fb.link)}</a> · ${esc(fb.contact)} · intaxbd.ca@gmail.com · <a href="${other.replace(SEO_ORIGIN, '')}" hreflang="${lang === 'en' ? 'bn' : 'en'}">${esc(fb.switch)}</a></p>` +
         `</main>`;
       const hreflang =
-        `<link rel="alternate" hreflang="en" href="${urlOf(kind, 'en')}" />` +
-        `<link rel="alternate" hreflang="bn" href="${urlOf(kind, 'bn')}" />` +
-        `<link rel="alternate" hreflang="x-default" href="${urlOf(kind, 'en')}" />`;
+        `<link rel="alternate" hreflang="en" href="${gid ? gpath('en') : urlOf(kind, 'en')}" />` +
+        `<link rel="alternate" hreflang="bn" href="${gid ? gpath('bn') : urlOf(kind, 'bn')}" />` +
+        `<link rel="alternate" hreflang="x-default" href="${gid ? gpath('en') : urlOf(kind, 'en')}" />`;
       return home
         .replace(/<html lang="[^"]*"/, `<html lang="${lang}"`)
         .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
@@ -94,6 +98,11 @@ const staticRoutes = () => ({
       const base = SEO_META[kind].path;
       write(base === '/' ? 'index.html' : `${base.slice(1)}/index.html`, build(kind, 'en'));
       write(base === '/' ? 'bn/index.html' : `bn${base}/index.html`, build(kind, 'bn'));
+    });
+    // One page per guide, in both languages.
+    guideIds().forEach((id) => {
+      write(`guides/${id}/index.html`, build('guides', 'en', id));
+      write(`bn/guides/${id}/index.html`, build('guides', 'bn', id));
     });
     // Unknown URLs get the English home page (the app then shows it).
     fs.writeFileSync(path.join(dist, '404.html'), build('home', 'en'));

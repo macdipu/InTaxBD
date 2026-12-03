@@ -1,7 +1,7 @@
 import React from 'react';
 import { MessageCircle, Calculator, Info } from 'lucide-react';
 import { Button } from '../components/ui/Primitives';
-import Navbar, { scrollToId } from '../components/layout/Navbar';
+import Navbar from '../components/layout/Navbar';
 import TabBar from '../components/layout/TabBar';
 import ChatBubble from '../components/widgets/ChatBubble';
 import { ContentRepository } from '../../data/repositories/contentRepository';
@@ -10,10 +10,11 @@ import { useLang } from '../i18n/lang';
 import { useRevealObserver } from '../motion/hooks';
 
 // Plain-language guides on one page, each with its own anchor. Content lives in data/content/guides.ts.
-const GuidesPage: React.FC = () => {
+const GuidesPage: React.FC<{ guideId?: string }> = ({ guideId = '' }) => {
   const { lang } = useLang();
   const contact = ContentRepository.getContact();
-  const guides = ContentRepository.getGuides();
+  const allGuides = ContentRepository.getGuides();
+  const guides = guideId ? allGuides.filter((g) => g.id === guideId) : allGuides;
   useRevealObserver();
 
   const waFor = (title: string) =>
@@ -38,11 +39,11 @@ const GuidesPage: React.FC = () => {
               <div className="lg:sticky lg:top-28">
                 <p className="text-sm font-semibold text-muted">In this page</p>
                 <ol className="mt-3 divide-y divide-rule border-y border-rule">
-                  {guides.map((g, i) => (
+                  {allGuides.map((g, i) => (
                     <li key={g.id}>
                       <a
-                        href={`#${g.id}`}
-                        onClick={(e) => { e.preventDefault(); scrollToId(g.id); }}
+                        href={withLang(`/guides/${g.id}`, lang)}
+                        onClick={linkClick(`/guides/${g.id}`)}
                         className="flex min-h-[56px] items-center gap-3 py-2 text-[16px] font-semibold hover:text-brand"
                       >
                         <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-leaf text-[13px] text-ink">{i + 1}</span>
@@ -62,7 +63,7 @@ const GuidesPage: React.FC = () => {
             <div className="space-y-14 lg:col-span-8">
               {guides.map((g) => (
                 <article key={g.id} id={g.id} data-reveal className="scroll-mt-28">
-                  <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{g.title}</h2>
+                  {guideId ? <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{g.title}</h1> : <h2 className="font-display text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{g.title}</h2>}
                   <p className="mt-2 text-[17px] text-muted">{g.summary}</p>
                   <div className="mt-5 space-y-4 text-[17px] leading-relaxed text-ink/90">
                     {g.blocks.map((b, i) => {

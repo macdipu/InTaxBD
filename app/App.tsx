@@ -9,17 +9,23 @@ import Notice from '../presentation/pages/NoticePage';
 import Corporate from '../presentation/pages/CorporatePage';
 import Guides from '../presentation/pages/GuidesPage';
 import TdsVds from '../presentation/pages/TdsVdsPage';
-import { currentPage } from '../presentation/router';
+import { currentPage, currentGuideId } from '../presentation/router';
 
 // Old links used "#/calculator". Send them to the real path.
 if (window.location.hash.startsWith('#/calculator')) window.history.replaceState({}, '', '/calculator');
 
 const App: React.FC = () => {
   const [page, setPage] = useState(currentPage);
+  const [guideId, setGuideId] = useState(currentGuideId);
 
   useEffect(() => {
     const onNav = () => {
       const next = currentPage();
+      const nextGuide = currentGuideId();
+      setGuideId((prev) => {
+        if (prev !== nextGuide) window.scrollTo(0, 0);
+        return nextGuide;
+      });
       setPage((prev) => {
         if (prev !== next) {
           window.scrollTo(0, 0);
@@ -41,8 +47,8 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-paper font-sans text-ink selection:bg-leaf selection:text-ink">
       <LangProvider>
-        <Seo page={page} />
-        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : page === 'corporate' ? <Corporate /> : page === 'guides' ? <Guides /> : page === 'tdsvds' ? <TdsVds /> : <Home />}
+        <Seo page={page} guideId={guideId} />
+        {page === 'calc' ? <Calculator /> : page === 'notice' ? <Notice /> : page === 'corporate' ? <Corporate /> : page === 'guides' || page === 'guide' ? <Guides guideId={page === 'guide' ? guideId : ''} /> : page === 'tdsvds' ? <TdsVds /> : <Home />}
         <ChatSheet />
         <CursorFx />
       </LangProvider>

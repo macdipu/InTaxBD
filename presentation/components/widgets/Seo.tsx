@@ -3,6 +3,7 @@ import { useLang } from '../../i18n/lang';
 import { translateBn } from '../../i18n/bn';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { withLang, type Page } from '../../router';
+import { guideMeta } from '../../guideSeo';
 import { SEO_META, SEO_ORIGIN } from '../../seoMeta';
 
 const setMeta = (sel: string, attr: string, value: string) => {
@@ -26,12 +27,14 @@ const setAlternates = (basePath: string) => {
 
 // Keeps the page title, description, canonical, hreflang and social tags in step with the current
 // page and language, and adds structured data. Every language has its own URL (/ and /bn/).
-const Seo: React.FC<{ page: Page }> = ({ page }) => {
+const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' }) => {
   const { lang } = useLang();
 
   useEffect(() => {
-    const m = SEO_META[page === 'home' ? 'home' : page];
-    const text = m[lang];
+    const gid = page === 'guide' ? guideId : '';
+    const gm = gid ? guideMeta(gid, lang) : null;
+    const m = page === 'guide' ? { ...SEO_META.guides, path: `/guides/${gid}` } : SEO_META[page];
+    const text = gm ? { title: gm.title, desc: gm.desc } : m[lang];
     const url = `${SEO_ORIGIN}${withLang(m.path, lang)}`;
     document.title = text.title;
     setMeta('meta[name="description"]', 'content', text.desc);
@@ -44,7 +47,7 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     setMeta('meta[property="og:locale"]', 'content', lang === 'bn' ? 'bn_BD' : 'en_BD');
     setMeta('meta[property="og:locale:alternate"]', 'content', lang === 'bn' ? 'en_BD' : 'bn_BD');
     setAlternates(m.path);
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   // FAQ rich results (landing and notice pages), in the page language.
   useEffect(() => {
@@ -52,7 +55,7 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     document.getElementById(id)?.remove();
     if (page === 'calc' || page === 'tdsvds') return;
     const tr = (s: string) => (lang === 'bn' ? translateBn(s) : s);
-    if (page === 'guides' || page === 'tdsvds') return;
+    if (page === 'guides' || page === 'guide' || page === 'tdsvds') return;
     const faq = page === 'notice' ? ContentRepository.getNoticeFaq() : page === 'corporate' ? ContentRepository.getCorporateFaq() : ContentRepository.getFaq();
     const s = document.createElement('script');
     s.id = id;
@@ -65,7 +68,7 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   // Calculator: WebApplication schema.
   useEffect(() => {
@@ -91,7 +94,7 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   // Notice help and corporate pages: Service schema.
   useEffect(() => {
@@ -116,53 +119,58 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   // Breadcrumbs on inner pages (Home > Page) so Google can show the path in results.
   useEffect(() => {
     const id = 'ld-crumbs';
     document.getElementById(id)?.remove();
     if (page === 'home') return;
-    const m = SEO_META[page];
+    const gid = page === 'guide' ? guideId : '';
+    const gm = gid ? guideMeta(gid, lang) : null;
+    const m = SEO_META[page === 'guide' ? 'guides' : page];
+    const crumbs = [
+      { name: 'InTaxBD', path: '/' },
+      { name: m[lang].title.split(' | ')[0], path: m.path },
+      ...(gm ? [{ name: gm.title.split(' | ')[0], path: `/guides/${gid}` }] : []),
+    ];
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'InTaxBD', item: `${SEO_ORIGIN}${withLang('/', lang)}` },
-        { '@type': 'ListItem', position: 2, name: m[lang].title.split(' | ')[0], item: `${SEO_ORIGIN}${withLang(m.path, lang)}` },
-      ],
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SEO_ORIGIN}${withLang(c.path, lang)}` })),
     });
     document.head.appendChild(s);
     return () => s.remove();
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   // Guides: each guide as an Article by InTaxBD.
   useEffect(() => {
     const id = 'ld-guides';
     document.getElementById(id)?.remove();
-    if (page !== 'guides') return;
+    if (page !== 'guides' && page !== 'guide') return;
+    const only = page === 'guide' ? guideId : '';
     const tr = (x: string) => (lang === 'bn' ? translateBn(x) : x);
     const s = document.createElement('script');
     s.id = id;
     s.type = 'application/ld+json';
     s.text = JSON.stringify(
-      ContentRepository.getGuides().map((g) => ({
+      ContentRepository.getGuides().filter((g) => !only || g.id === only).map((g) => ({
         '@context': 'https://schema.org',
         '@type': 'Article',
         headline: tr(g.title),
         description: tr(g.summary),
         inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
-        url: `${SEO_ORIGIN}${withLang('/guides', lang)}#${g.id}`,
+        url: `${SEO_ORIGIN}${withLang(`/guides/${g.id}`, lang)}`,
         author: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
         publisher: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
       })),
     );
     document.head.appendChild(s);
     return () => s.remove();
-  }, [page, lang]);
+  }, [page, lang, guideId]);
 
   return null;
 };

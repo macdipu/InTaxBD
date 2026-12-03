@@ -1,4 +1,5 @@
 import type React from 'react';
+import { guideIds } from './guideSeo';
 // Tiny path router. Each language has its own real URL so search engines can index both:
 //   /            English landing page      /calculator       English calculator
 //   /bn/         Bangla landing page       /bn/calculator    Bangla calculator
@@ -7,9 +8,9 @@ import type React from 'react';
 // The language is read from the URL, never guessed from the browser.
 export const CALC_PATH = '/calculator';
 export const NOTICE_PATH = '/notice';
-export type Page = 'home' | 'calc' | 'notice' | 'corporate' | 'guides' | 'tdsvds';
+export type Page = 'home' | 'calc' | 'notice' | 'corporate' | 'guides' | 'tdsvds' | 'guide';
 // Every page and its English path. Bangla pages add the /bn prefix.
-export const PAGE_PATHS: Record<Exclude<Page, 'home'>, string> = {
+export const PAGE_PATHS: Record<Exclude<Page, 'home' | 'guide'>, string> = {
   calc: CALC_PATH,
   notice: NOTICE_PATH,
   corporate: '/corporate-tax',
@@ -40,9 +41,16 @@ export const withLang = (path: string, lang: PathLang): string => {
   return base === '/' ? `${BN_PREFIX}/` : `${BN_PREFIX}${base}`;
 };
 
+/** "/guides/tax-slabs" -> "tax-slabs". Empty when not on a single guide. */
+export const currentGuideId = (): string => {
+  const m = clean(stripLang(window.location.pathname)).match(/^\/guides\/([^/]+)$/);
+  return m && guideIds().includes(m[1]) ? m[1] : '';
+};
+
 export const currentPage = (): Page => {
-  const p = stripLang(window.location.pathname);
-  const hit = (Object.entries(PAGE_PATHS) as [Exclude<Page, 'home'>, string][]).find(([, path]) => path === p);
+  const p = clean(stripLang(window.location.pathname));
+  if (currentGuideId()) return 'guide';
+  const hit = (Object.entries(PAGE_PATHS) as [Exclude<Page, 'home' | 'guide'>, string][]).find(([, path]) => path === p);
   return hit ? hit[0] : 'home';
 };
 
