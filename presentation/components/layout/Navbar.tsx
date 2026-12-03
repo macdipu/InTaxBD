@@ -343,7 +343,7 @@ const Navbar: React.FC = () => {
       {/* Mobile menu: a sheet that unrolls from the top */}
       <div
         id="mobile-menu"
-        className={`fixed inset-0 z-40 flex flex-col bg-paper px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-24 transition-[clip-path] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:px-8 xl:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-paper px-5 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-24 transition-[clip-path] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none sm:px-8 xl:hidden ${
           isMobileOpen ? '[clip-path:inset(0_0_0_0)]' : 'pointer-events-none [clip-path:inset(0_0_100%_0)]'
         }`}
         aria-hidden={!isMobileOpen}
@@ -360,7 +360,7 @@ const Navbar: React.FC = () => {
                 onClick={(e) => handleNavClick(e, link.href)}
                 className={`flex items-center justify-between border-b border-rule py-3.5 font-display text-[28px] font-semibold tracking-tight transition-[opacity,transform] duration-500 ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${
                   active ? 'text-brand' : 'text-ink'
-                } ${link.href === '/calculator' ? 'rounded-xl bg-leaf/20 px-3' : ''} ${isMobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'}`}
+                } ${isMobileOpen ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'}`}
                 style={{ transitionDelay: isMobileOpen ? `${120 + i * 45}ms` : '0ms' }}
               >
                 {t('nav.' + link.name, link.name)}
