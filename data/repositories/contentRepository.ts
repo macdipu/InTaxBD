@@ -31,7 +31,7 @@ export const ContentRepository = {
       id: 'special',
       title: 'Specialized Services',
       iconName: 'Briefcase',
-      description: ['Freelancer income tax', 'Investment & asset disclosure', 'Tax certificate support', 'Tax planning', 'Rebate planning', 'Financial statements preparation', 'Internal audit & process development', 'SOP development', 'Company registration', 'RJSC return', 'VAT return', 'Training on tax, VAT & regulatory compliance'],
+      description: ['Freelancer income tax', 'Investment & asset disclosure', 'Tax certificate support', 'Tax planning', 'Rebate planning', 'Financial statements preparation', 'Internal audit & process development', 'SOP development', 'Company registration', 'RJSC return', 'VAT return', 'WHT/VAT computation & return', 'Accounting & bookkeeping', 'Payroll management', 'Internal control outsourcing', 'Interim review & internal audit', 'Business & asset valuation', 'Tax due diligence & review', 'Training on tax, VAT & regulatory compliance'],
     },
   ],
 

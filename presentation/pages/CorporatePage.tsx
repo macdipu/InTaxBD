@@ -16,6 +16,12 @@ const SERVICES: [string, string][] = [
   ['Financial statements and bookkeeping', 'Day-to-day books and year-end financial statements.'],
   ['Internal audit and SOP development', 'A review of your controls and clear written procedures.'],
   ['Tax planning and compliance review', 'Find gaps and save tax the legal way, before the year ends.'],
+  ['Payroll management', 'Salary sheets, tax deducted from pay and payslips handled for you.'],
+  ['Internal control outsourcing', 'We run and monitor your internal controls as an outside team.'],
+  ['Interim review and internal audit', 'Periodic checks of your books and processes, with a written report.'],
+  ['Business and asset valuation', 'A written valuation of your business or assets for filing, sale or funding.'],
+  ['Tax due diligence and review', 'Check a company\'s tax position before a deal, or review your own.'],
+  ['Tax certificate support', 'Help getting tax certificates and the documents behind them.'],
   ['Training for your team', 'Tax, VAT and regulatory compliance, explained to your staff.'],
 ];
 
