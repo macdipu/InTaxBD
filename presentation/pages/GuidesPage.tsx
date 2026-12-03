@@ -27,9 +27,11 @@ const GuidesPage: React.FC<{ guideId?: string }> = ({ guideId = '' }) => {
       <main className="px-5 pb-24 pt-28 sm:px-8 md:px-10 md:pt-40">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold text-leaf-deep">Guides</p>
-          <h1 className="mt-3 max-w-3xl font-display text-[36px] font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl">
-            Income tax in Bangladesh, in plain words.
-          </h1>
+          {React.createElement(
+            guideId ? 'p' : 'h1',
+            { className: 'mt-3 max-w-3xl font-display text-[36px] font-semibold leading-[1.04] tracking-tight sm:text-5xl md:text-6xl' },
+            'Income tax in Bangladesh, in plain words.',
+          )}
           <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-muted md:text-lg">
             Short guides for people who file for the first time, or who are not sure where they stand. Written for assessment year 2026-27.
           </p>
