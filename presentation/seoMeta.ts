@@ -2,6 +2,9 @@
 // Shared by the running app (Seo.tsx) and the build step (vite.config.ts) that writes the static
 // HTML for each URL, so crawlers and link previews see the right text without running JavaScript.
 export const SEO_ORIGIN = 'https://intaxbd.com';
+// GitHub Pages serves every page folder at a trailing-slash URL (/notice redirects to /notice/), so
+// canonicals, hreflang pairs, structured data and the sitemap all use that final URL.
+export const absUrl = (path: string) => SEO_ORIGIN + (path.endsWith('/') ? path : `${path}/`);
 
 export const SEO_META = {
   home: {

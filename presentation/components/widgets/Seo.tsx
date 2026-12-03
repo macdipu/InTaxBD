@@ -4,7 +4,7 @@ import { translateBn } from '../../i18n/bn';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { withLang, type Page } from '../../router';
 import { guideMeta } from '../../guideSeo';
-import { SEO_META, SEO_ORIGIN } from '../../seoMeta';
+import { SEO_META, SEO_ORIGIN, absUrl } from '../../seoMeta';
 
 const setMeta = (sel: string, attr: string, value: string) => {
   const el = document.head.querySelector<HTMLMetaElement | HTMLLinkElement>(sel);
@@ -17,7 +17,7 @@ const setAlternates = (basePath: string) => {
     const l = document.createElement('link');
     l.rel = 'alternate';
     l.hreflang = hreflang;
-    l.href = `${SEO_ORIGIN}${path}`;
+    l.href = absUrl(path);
     document.head.appendChild(l);
   };
   add('en', withLang(basePath, 'en'));
@@ -35,7 +35,7 @@ const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' })
     const gm = gid ? guideMeta(gid, lang) : null;
     const m = page === 'guide' ? { ...SEO_META.guides, path: `/guides/${gid}` } : SEO_META[page];
     const text = gm ? { title: gm.title, desc: gm.desc } : m[lang];
-    const url = `${SEO_ORIGIN}${withLang(m.path, lang)}`;
+    const url = absUrl(withLang(m.path, lang));
     document.title = text.title;
     setMeta('meta[name="description"]', 'content', text.desc);
     setMeta('link[rel="canonical"]', 'href', url);
@@ -85,7 +85,7 @@ const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' })
       name: tds
         ? (lang === 'bn' ? 'বাংলাদেশের TDS ও VDS ক্যালকুলেটর' : 'Bangladesh TDS and VDS Calculator')
         : (lang === 'bn' ? 'বাংলাদেশ আয়কর ক্যালকুলেটর' : 'Bangladesh Income Tax Calculator'),
-      url: `${SEO_ORIGIN}${withLang(tds ? '/tds-vds-calculator' : '/calculator', lang)}`,
+      url: absUrl(withLang(tds ? '/tds-vds-calculator' : '/calculator', lang)),
       inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',
@@ -112,7 +112,7 @@ const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' })
         ? (lang === 'bn' ? 'কোম্পানির কর, VAT ও RJSC সেবা' : 'Corporate tax, VAT and RJSC services')
         : (lang === 'bn' ? 'NBR আয়কর নোটিশ ও অডিট সহায়তা' : 'NBR income tax notice and audit support'),
       serviceType: corp ? 'Corporate tax, VAT and company compliance' : 'Tax notice and audit support',
-      url: `${SEO_ORIGIN}${withLang(corp ? '/corporate-tax' : '/notice', lang)}`,
+      url: absUrl(withLang(corp ? '/corporate-tax' : '/notice', lang)),
       inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
       areaServed: { '@type': 'Country', name: 'Bangladesh' },
       provider: { '@type': 'AccountingService', name: 'InTaxBD', url: SEO_ORIGIN },
@@ -140,7 +140,7 @@ const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' })
     s.text = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${SEO_ORIGIN}${withLang(c.path, lang)}` })),
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: absUrl(withLang(c.path, lang)) })),
     });
     document.head.appendChild(s);
     return () => s.remove();
@@ -163,7 +163,7 @@ const Seo: React.FC<{ page: Page; guideId?: string }> = ({ page, guideId = '' })
         headline: tr(g.title),
         description: tr(g.summary),
         inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
-        url: `${SEO_ORIGIN}${withLang(`/guides/${g.id}`, lang)}`,
+        url: absUrl(withLang(`/guides/${g.id}`, lang)),
         author: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
         publisher: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
       })),

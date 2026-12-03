@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import { logoSvg } from './presentation/logo/logoSvg';
 import { cursorCss } from './presentation/logo/cursor';
-import { SEO_META, SEO_FALLBACK, SEO_ORIGIN } from './presentation/seoMeta';
+import { SEO_META, SEO_FALLBACK, SEO_ORIGIN, absUrl } from './presentation/seoMeta';
 import { getGuides, DEADLINE } from './data/content/guides';
 import { guideMeta, guideIds } from './presentation/guideSeo';
 import { translateBn } from './presentation/i18n/bn';
@@ -33,14 +33,14 @@ const staticRoutes = () => ({
     type Kind = keyof typeof SEO_META;
     const urlOf = (kind: Kind, lang: 'en' | 'bn') => {
       const base = SEO_META[kind].path;
-      return SEO_ORIGIN + (lang === 'en' ? base : base === '/' ? '/bn/' : `/bn${base}`);
+      return absUrl(lang === 'en' ? base : base === '/' ? '/bn/' : `/bn${base}`);
     };
 
     const build = (kind: Kind, lang: 'en' | 'bn', gid = '') => {
       const gm = gid ? guideMeta(gid, lang) : null;
       const meta = gm ? { title: gm.title, desc: gm.desc } : SEO_META[kind][lang];
       const fb = SEO_FALLBACK[kind][lang];
-      const gpath = (l: 'en' | 'bn') => `${SEO_ORIGIN}${l === 'en' ? '' : '/bn'}/guides/${gid}`;
+      const gpath = (l: 'en' | 'bn') => absUrl(`${l === 'en' ? '' : '/bn'}/guides/${gid}`);
       const url = gid ? gpath(lang) : urlOf(kind, lang);
       const list = fb.items.length ? `<ul>${fb.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
       const other = gid ? gpath(lang === 'en' ? 'bn' : 'en') : urlOf(kind, lang === 'en' ? 'bn' : 'en');
