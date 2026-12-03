@@ -1,7 +1,7 @@
 import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
 import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
 import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, PackageFeature, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
-import { getGuides as buildGuides, Guide } from '../content/guides';
+import { getGuides as buildGuides, DEADLINE, Guide } from '../content/guides';
 
 // This repository acts as the single source of truth for content, 
 // adhering to the "Clean Architecture" data layer principle.
@@ -60,7 +60,7 @@ export const ContentRepository = {
   }),
 
   // Individual return deadline, set by the site owner. The NBR feed overrides it if a notice states a date.
-  getDeadline: () => ({ date: '2026-12-31', label: '31 December 2026' }),
+  getDeadline: () => DEADLINE,
 
   // The only public price. Change it here and it updates everywhere on the page.
   // Everything else is quoted per client, by income and the work involved.

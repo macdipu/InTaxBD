@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import { logoSvg } from './presentation/logo/logoSvg';
 import { cursorCss } from './presentation/logo/cursor';
 import { SEO_META, SEO_FALLBACK, SEO_ORIGIN } from './presentation/seoMeta';
+import { getGuides, DEADLINE } from './data/content/guides';
+import { translateBn } from './presentation/i18n/bn';
 
 // GitHub Pages serves static files only, so give /calculator its own index.html (with its own
 // title and tags for crawlers and link previews) and use the home page as the 404 fallback.
@@ -40,9 +42,26 @@ const staticRoutes = () => ({
       const list = fb.items.length ? `<ul>${fb.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : '';
       const other = urlOf(kind, lang === 'en' ? 'bn' : 'en');
       const linkTo = kind === 'home' ? (lang === 'en' ? '/calculator' : '/bn/calculator') : lang === 'en' ? '/' : '/bn/';
+      // The guides page ships its full text so crawlers index the real answers, not just the titles.
+      const tr = (x: string) => (lang === 'bn' ? translateBn(x) : x);
+      const articles =
+        kind === 'guides'
+          ? getGuides(DEADLINE.label)
+              .map(
+                (g) =>
+                  `<article id="${g.id}"><h2>${esc(tr(g.title))}</h2><p>${esc(tr(g.summary))}</p>` +
+                  g.blocks
+                    .map((b) =>
+                      'p' in b ? `<p>${esc(tr(b.p))}</p>` : 'ul' in b ? `<ul>${b.ul.map((i) => `<li>${esc(tr(i))}</li>`).join('')}</ul>` : `<p>${esc(tr(b.note))}</p>`,
+                    )
+                    .join('') +
+                  `</article>`,
+              )
+              .join('')
+          : '';
       const body =
         `<main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">` +
-        `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>${list}` +
+        `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>${articles || list}` +
         `<p><a href="${linkTo}">${esc(fb.link)}</a> · ${esc(fb.contact)} · intaxbd.ca@gmail.com · <a href="${other.replace(SEO_ORIGIN, '')}" hreflang="${lang === 'en' ? 'bn' : 'en'}">${esc(fb.switch)}</a></p>` +
         `</main>`;
       const hreflang =

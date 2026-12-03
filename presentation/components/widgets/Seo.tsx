@@ -118,6 +118,52 @@ const Seo: React.FC<{ page: Page }> = ({ page }) => {
     return () => s.remove();
   }, [page, lang]);
 
+  // Breadcrumbs on inner pages (Home > Page) so Google can show the path in results.
+  useEffect(() => {
+    const id = 'ld-crumbs';
+    document.getElementById(id)?.remove();
+    if (page === 'home') return;
+    const m = SEO_META[page];
+    const s = document.createElement('script');
+    s.id = id;
+    s.type = 'application/ld+json';
+    s.text = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'InTaxBD', item: `${SEO_ORIGIN}${withLang('/', lang)}` },
+        { '@type': 'ListItem', position: 2, name: m[lang].title.split(' | ')[0], item: `${SEO_ORIGIN}${withLang(m.path, lang)}` },
+      ],
+    });
+    document.head.appendChild(s);
+    return () => s.remove();
+  }, [page, lang]);
+
+  // Guides: each guide as an Article by InTaxBD.
+  useEffect(() => {
+    const id = 'ld-guides';
+    document.getElementById(id)?.remove();
+    if (page !== 'guides') return;
+    const tr = (x: string) => (lang === 'bn' ? translateBn(x) : x);
+    const s = document.createElement('script');
+    s.id = id;
+    s.type = 'application/ld+json';
+    s.text = JSON.stringify(
+      ContentRepository.getGuides().map((g) => ({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: tr(g.title),
+        description: tr(g.summary),
+        inLanguage: lang === 'bn' ? 'bn-BD' : 'en-BD',
+        url: `${SEO_ORIGIN}${withLang('/guides', lang)}#${g.id}`,
+        author: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
+        publisher: { '@type': 'Organization', name: 'InTaxBD', url: SEO_ORIGIN },
+      })),
+    );
+    document.head.appendChild(s);
+    return () => s.remove();
+  }, [page, lang]);
+
   return null;
 };
 

@@ -3,6 +3,9 @@ import { TAX_RULES } from '../../domain/tax/bangladeshTax';
 // Plain-language guides, in English. Bangla comes from presentation/i18n/bn.ts (keys are the exact English text).
 // Numbers come from TAX_RULES, so the guides and the calculator always agree.
 
+// Individual return deadline, set by the site owner. Lives here so the build step can read it without the app's asset imports.
+export const DEADLINE = { date: '2026-12-31', label: '31 December 2026' };
+
 export type Block = { p: string } | { ul: string[] } | { note: string };
 
 export interface Guide {
