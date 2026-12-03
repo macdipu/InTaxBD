@@ -339,7 +339,8 @@ export const BN: Record<string, string> = {
   'Get a free consultation': 'ফ্রি পরামর্শ নিন', 'See the fee': 'ফি দেখুন',
   'Individual Tax Return': 'ব্যক্তিগত কর রিটার্ন', 'Salaried employees': 'চাকরিজীবী', 'Professionals': 'পেশাজীবী', 'NRBs (Non-Resident Bangladeshis)': 'প্রবাসী বাংলাদেশি (NRB)',
   'Business Tax Services': 'ব্যবসার কর সেবা', 'Proprietorship': 'একক মালিকানা', 'Partnership firms': 'অংশীদারি প্রতিষ্ঠান', 'Financial statements review': 'আর্থিক বিবরণী পর্যালোচনা',
-  'Specialized Services': 'বিশেষ সেবা', 'Financial statements preparation': 'আর্থিক বিবরণী তৈরি',
+  'Tax advisory': 'কর পরামর্শ', 'VAT & company compliance': 'VAT ও কোম্পানি কমপ্লায়েন্স', 'Accounting & finance': 'হিসাব ও ফাইন্যান্স', 'Audit, controls & training': 'অডিট, কন্ট্রোল ও ট্রেনিং',
+  'Specialized Services': 'বিশেষ সেবা','Financial statements preparation': 'আর্থিক বিবরণী তৈরি',
   'Internal audit & process development': 'ইন্টারনাল অডিট ও প্রসেস উন্নয়ন', 'SOP development': 'SOP তৈরি', 'Company registration': 'কোম্পানি নিবন্ধন',
   'Training on tax, VAT & regulatory compliance': 'কর, VAT ও আইনি কমপ্লায়েন্স ট্রেনিং',
 

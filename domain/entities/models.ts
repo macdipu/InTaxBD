@@ -5,6 +5,8 @@ export interface ServiceItem {
   title: string;
   description: string[];
   iconName: string;
+  /** Optional sub-groups for long lists. When set, the list is shown grouped instead of flat. */
+  groups?: { label: string; items: string[] }[];
 }
 
 // An income band. Bands are only used to tell us the client's range for a quote.

@@ -47,44 +47,58 @@ const Services: React.FC<{ onTierChange: (i: number) => void }> = ({ onTierChang
         </div>
 
         <div className="lg:col-span-8">
-          {services.map((service) => (
-            <div key={service.id} data-reveal className="nudge-row">
-              <Rule className="text-ink" />
-              <div className="grid gap-4 py-7 md:grid-cols-12 md:gap-8 md:py-8">
-                <div className="md:col-span-5">
-                  <h3 className="nudge font-display text-2xl font-semibold leading-tight tracking-tight">
-                    {service.title}
-                  </h3>
-                  <a
-                    href={quoteHref(service.title)}
-                    target="_blank"
-                    rel="noopener"
-                    className="mt-3 hidden min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand md:inline-flex"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
-                  </a>
+          {services.map((service) => {
+            // Short lists become one wide card in two columns; long lists come pre-grouped.
+            const single = !service.groups;
+            const groups = service.groups ?? [{ label: '', items: service.description }];
+            return (
+              <div key={service.id} data-reveal className="nudge-row">
+                <Rule className="text-ink" />
+                <div className="py-7 md:py-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                    <h3 className="nudge font-display text-2xl font-semibold leading-tight tracking-tight">
+                      {service.title}
+                    </h3>
+                    <a
+                      href={quoteHref(service.title)}
+                      target="_blank"
+                      rel="noopener"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
+                    </a>
+                  </div>
+                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                    {groups.map((group, gi) => (
+                      <div
+                        key={group.label || service.id}
+                        className={`rv-fade rounded-xl border border-rule bg-paper p-3 transition-colors hover:border-leaf/50 ${single ? 'sm:col-span-2' : ''}`}
+                        style={{ '--d': `${250 + gi * 90}ms` } as React.CSSProperties}
+                      >
+                        {group.label && (
+                          <h4 className="flex items-center gap-2 px-2 pb-1 pt-2 text-[13px] font-bold uppercase tracking-wider text-leaf-deep">
+                            <span className="h-1.5 w-1.5 rounded-full bg-leaf" aria-hidden="true" />
+                            {group.label}
+                          </h4>
+                        )}
+                        <ul className={`grid gap-0.5 ${single ? 'sm:grid-cols-2 sm:gap-x-4' : ''}`}>
+                          {group.items.map((item) => (
+                            <li
+                              key={item}
+                              className="group/item flex items-start gap-2.5 rounded-lg px-2 py-2 text-[15px] leading-snug text-ink transition-colors duration-200 hover:bg-leaf/10 hover:text-leaf-deep"
+                            >
+                              <Tick className="mt-0.5 h-3.5 w-3.5 shrink-0 text-leaf-deep transition-transform duration-200 group-hover/item:scale-125" delay={350 + gi * 90} strokeWidth={3} />
+                              <span className="transition-transform duration-200 group-hover/item:translate-x-0.5">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <ul className="space-y-2.5 md:col-span-7 md:space-y-3">
-                  {service.description.map((item, i) => (
-                    <li key={item} className="flex items-start gap-3 text-[17px] text-ink">
-                      <Tick className="mt-1 h-4 w-4 shrink-0 text-leaf-deep" delay={350 + i * 70} strokeWidth={3} />
-                      <span className="rv-fade" style={{ '--d': `${300 + i * 70}ms` } as React.CSSProperties}>
-                        {item}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <a
-                  href={quoteHref(service.title)}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 justify-self-start text-[15px] font-semibold text-brand underline decoration-brand/30 underline-offset-4 md:hidden"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" /> Get a quote
-                </a>
               </div>
-            </div>
-          ))}
+            );
+          })}
           <Button
             variant="primary"
             fullWidth

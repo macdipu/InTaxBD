@@ -3,6 +3,26 @@ import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
 import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, PackageFeature, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
 import { getGuides as buildGuides, DEADLINE, Guide } from '../content/guides';
 
+// Specialized services, grouped so the long list reads as four short ones.
+const SPECIAL_GROUPS: { label: string; items: string[] }[] = [
+  {
+    label: 'Tax advisory',
+    items: ['Freelancer income tax', 'Investment & asset disclosure', 'Tax certificate support', 'Tax planning', 'Rebate planning', 'Tax due diligence & review'],
+  },
+  {
+    label: 'VAT & company compliance',
+    items: ['Company registration', 'RJSC return', 'VAT return', 'WHT/VAT computation & return'],
+  },
+  {
+    label: 'Accounting & finance',
+    items: ['Accounting & bookkeeping', 'Financial statements preparation', 'Payroll management', 'Business & asset valuation'],
+  },
+  {
+    label: 'Audit, controls & training',
+    items: ['Internal audit & process development', 'Interim review & internal audit', 'Internal control outsourcing', 'SOP development', 'Training on tax, VAT & regulatory compliance'],
+  },
+];
+
 // This repository acts as the single source of truth for content, 
 // adhering to the "Clean Architecture" data layer principle.
 
@@ -31,7 +51,8 @@ export const ContentRepository = {
       id: 'special',
       title: 'Specialized Services',
       iconName: 'Briefcase',
-      description: ['Freelancer income tax', 'Investment & asset disclosure', 'Tax certificate support', 'Tax planning', 'Rebate planning', 'Financial statements preparation', 'Internal audit & process development', 'SOP development', 'Company registration', 'RJSC return', 'VAT return', 'WHT/VAT computation & return', 'Accounting & bookkeeping', 'Payroll management', 'Internal control outsourcing', 'Interim review & internal audit', 'Business & asset valuation', 'Tax due diligence & review', 'Training on tax, VAT & regulatory compliance'],
+      description: SPECIAL_GROUPS.flatMap((g) => g.items),
+      groups: SPECIAL_GROUPS,
     },
   ],
 
