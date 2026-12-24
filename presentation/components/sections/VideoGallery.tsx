@@ -1,8 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight, Facebook, Play } from 'lucide-react';
 import { SectionHeading } from '../ui/Primitives';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import { videoTitle } from '../../../data/content/videos';
+import { useRowScroll } from '../../hooks/useRowScroll';
 import { useVideos } from '../../hooks/useVideos';
 import { useLang } from '../../i18n/lang';
 import VideoPlayer from '../widgets/VideoPlayer';
@@ -16,27 +17,24 @@ const VideoGallery: React.FC = () => {
   const { lang, tx } = useLang();
   const contact = ContentRepository.getContact();
   const [playing, setPlaying] = useState<number | null>(null);
-  const row = useRef<HTMLUListElement>(null);
+  const { ref, more, slide, row } = useRowScroll<HTMLUListElement>(videos.length);
   if (!videos.length) return null;
 
-  const slide = (dir: 1 | -1) => row.current?.scrollBy({
-    left: dir * row.current.clientWidth * 0.7,
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-  });
-  const arrow = 'grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25';
+  const arrow = 'grid h-11 w-11 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 disabled:opacity-35 disabled:hover:bg-white/10';
   return (
     <section id="videos" className="on-dark overflow-x-clip bg-night py-12 text-white [--gut:1.25rem] sm:[--gut:2rem] md:py-20 md:[--gut:2.5rem]">
       <div className="flex items-end justify-between gap-6" style={{ paddingInline: EDGE }}>
         <SectionHeading onDark title="Tax questions, answered on video" intro="Short videos from our Facebook page." />
         <div className="hidden shrink-0 gap-2 md:flex">
-          <button type="button" onClick={() => slide(-1)} aria-label="Earlier videos" className={arrow}><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
-          <button type="button" onClick={() => slide(1)} aria-label="More videos" className={arrow}><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
+          <button type="button" onClick={() => slide(-1)} disabled={!more.left} aria-label="Earlier videos" className={arrow}><ChevronLeft className="h-5 w-5" aria-hidden="true" /></button>
+          <button type="button" onClick={() => slide(1)} disabled={!more.right} aria-label="More videos" className={arrow}><ChevronRight className="h-5 w-5" aria-hidden="true" /></button>
         </div>
       </div>
       <ul
-        ref={row}
+        ref={ref}
+        {...row}
         data-reveal
-        className="mt-7 flex snap-x gap-3.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:mt-10 md:gap-5 [&::-webkit-scrollbar]:hidden"
+        className="mt-7 flex select-none snap-x gap-3.5 overflow-x-auto overscroll-x-contain [scrollbar-width:none] md:mt-10 md:gap-5 [&::-webkit-scrollbar]:hidden"
         style={{ paddingInline: EDGE, scrollPaddingInline: EDGE }}
       >
         {videos.map((v, i) => (

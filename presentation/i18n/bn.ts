@@ -426,7 +426,7 @@ export const BN: Record<string, string> = {
   'What we stand for': 'আমরা যা বিশ্বাস করি', 'Tell us what you need to file': 'কী জমা দিতে চান আমাদের বলুন',
   'Send a message and we reply on WhatsApp. Or call, if you would rather talk it through.': 'একটা মেসেজ দিন, আমরা WhatsApp-এ উত্তর দেব। কথা বলতে চাইলে কল করুন।',
   'Tax questions, answered on video': 'করের প্রশ্ন, উত্তর ভিডিওতে', 'Short videos from our Facebook page.': 'আমাদের Facebook পেজের ছোট ছোট ভিডিও।', 'Quick tax answers, on video': 'ভিডিওতে করের ঝটপট উত্তর',
-  'Play video': 'ভিডিও চালান', 'Close video': 'ভিডিও বন্ধ করুন', 'Watch on Facebook': 'Facebook-এ দেখুন', 'Next video': 'পরের ভিডিও', 'Earlier videos': 'আগের ভিডিও', 'More videos': 'আরও ভিডিও', 'See all on Facebook': 'Facebook-এ সব দেখুন', 'InTaxBD video': 'InTaxBD ভিডিও',
+  'Play video': 'ভিডিও চালান', 'Close video': 'ভিডিও বন্ধ করুন', 'Watch on Facebook': 'Facebook-এ দেখুন', 'Tap for sound': 'শব্দের জন্য ট্যাপ করুন', 'Next video': 'পরের ভিডিও', 'Earlier videos': 'আগের ভিডিও', 'More videos': 'আরও ভিডিও', 'See all on Facebook': 'Facebook-এ সব দেখুন', 'InTaxBD video': 'InTaxBD ভিডিও',
   'Follow us on Facebook': 'Facebook-এ আমাদের ফলো করুন', 'InTaxBD on Facebook': 'Facebook-এ InTaxBD',
   'Phone and WhatsApp': 'ফোন ও WhatsApp', 'Name': 'নাম', 'Phone': 'ফোন', 'Email (optional)': 'ইমেইল (ঐচ্ছিক)', 'Referred by someone?': 'কেউ রেফার করেছেন?', 'Get special pricing.': 'পান বিশেষ দাম।',
   'First time with us counts too. Tap to add a name.': 'আমাদের সাথে প্রথমবার হলেও হবে। ট্যাপ করে নাম দিন।', 'Referred by (optional)': 'রেফার করেছেন (ঐচ্ছিক)',

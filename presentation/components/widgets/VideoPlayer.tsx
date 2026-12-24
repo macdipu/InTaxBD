@@ -5,8 +5,9 @@ import { videoTitle } from '../../../data/content/videos';
 import { track } from '../../analytics';
 import type { Video } from '../../hooks/useVideos';
 import { useLang } from '../../i18n/lang';
+import FacebookVideo from './FacebookVideo';
 
-// Plays videos in Facebook's own player. Nothing loads from Facebook until a visitor opens one.
+// Plays videos in Facebook's own player, one after another like stories. Nothing loads from Facebook until a visitor opens one.
 const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => void }> = ({ videos, start, onClose }) => {
   const [i, setI] = useState(start);
   const ref = useRef<HTMLDialogElement>(null);
@@ -23,8 +24,7 @@ const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => voi
   }, []);
   useEffect(() => { track('video_play', { id: video.id }); }, [video.id]);
 
-  const [w, h] = video.portrait ? [405, 720] : [1280, 720];
-  const src = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(video.url)}&show_text=false&autoplay=true&width=${w}&height=${h}`;
+  const next = () => setI((n) => (n + 1) % videos.length);
   const ask = `Hello InTaxBD, I watched your video "${videoTitle(video, 'en') || video.url}" and I have a question.`;
   const action = 'inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-lg px-3 text-[14.5px] font-semibold';
   return (
@@ -43,14 +43,14 @@ const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => voi
         </button>
       </div>
       <div className={`overflow-hidden rounded-xl bg-black ${video.portrait ? 'aspect-[9/16]' : 'aspect-video'}`}>
-        <iframe key={video.id} src={src} title={title} className="h-full w-full border-0" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen />
+        <FacebookVideo key={video.id} url={video.url} title={title} portrait={video.portrait} onEnd={() => videos.length > 1 && next()} />
       </div>
       <div className="mt-3 flex gap-2">
         <a href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(ask)}`} target="_blank" rel="noopener" className={`${action} bg-leaf text-[#0E1B33]`}>
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" /> Ask us about this
         </a>
         {videos.length > 1 && (
-          <button type="button" onClick={() => setI((i + 1) % videos.length)} className={`${action} bg-white/15 text-white hover:bg-white/30`}>
+          <button type="button" onClick={next} className={`${action} bg-white/15 text-white hover:bg-white/30`}>
             <SkipForward className="h-4 w-4 shrink-0" aria-hidden="true" /> Next video
           </button>
         )}
