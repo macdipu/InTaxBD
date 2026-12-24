@@ -1,7 +1,7 @@
 // Privacy-friendly, opt-in analytics. Nothing loads unless one of these is set when building:
 //   VITE_PLAUSIBLE_DOMAIN=intaxbd.com     (Plausible)
 //   VITE_GA_ID=G-XXXXXXXXXX                  (Google Analytics 4)
-// Tracked: WhatsApp clicks, phone clicks, Facebook clicks, chat opens, calculator use, language and theme switches.
+// Tracked: WhatsApp clicks, phone clicks, Facebook clicks, chat opens, video plays, calculator use, language and theme switches.
 type Gtag = (...a: unknown[]) => void;
 declare global {
   interface Window { plausible?: (name: string, o?: { props?: Record<string, string> }) => void; gtag?: Gtag; dataLayer?: unknown[] }

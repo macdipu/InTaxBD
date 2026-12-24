@@ -39,6 +39,7 @@ const Home: React.FC = () => {
       <Navbar />
       <main>
         <Hero tierIndex={tierIndex} onTierChange={setTierIndex} />
+        <VideoGallery />
         <StartHere onTierChange={setTierIndex} />
         <Services onTierChange={setTierIndex} />
         <Process />
@@ -47,7 +48,6 @@ const Home: React.FC = () => {
         <Documents />
         <Section id="nbr-news-section" className="border-t border-rule empty:hidden"><NbrNews /></Section>
         <NoticeTeaser />
-        <VideoGallery />
         <FAQ />
         <AboutContact />
       </main>

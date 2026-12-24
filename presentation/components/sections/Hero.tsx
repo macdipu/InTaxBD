@@ -7,6 +7,7 @@ import { ContentRepository } from '../../../data/repositories/contentRepository'
 import { scrollToId } from '../layout/Navbar';
 import { useLang } from '../../i18n/lang';
 import { linkClick, withLang } from '../../router';
+import VideoStories from './VideoStories';
 import DeadlineChip from '../widgets/DeadlineChip';
 
 interface HeroProps {
@@ -86,7 +87,9 @@ const Hero: React.FC<HeroProps> = ({ tierIndex, onTierChange }) => {
             </Button>
           </div>
 
-          <div className="rv-fade mt-7 md:mt-9"><DeadlineChip /></div>
+          <VideoStories />
+
+          <div className="rv-fade mt-7 md:mt-8"><DeadlineChip /></div>
         </div>
 
         {/* Right: the return slip (fee finder) */}

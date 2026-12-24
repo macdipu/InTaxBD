@@ -1,0 +1,45 @@
+import React, { useState } from 'react';
+import { Play } from 'lucide-react';
+import { videoLabel, videoTitle } from '../../../data/content/videos';
+import { useVideos } from '../../hooks/useVideos';
+import { useLang } from '../../i18n/lang';
+import VideoPlayer from '../widgets/VideoPlayer';
+
+// Round video covers in the hero, like Facebook stories. A quick way in; the full shelf follows below.
+const VideoStories: React.FC = () => {
+  const { videos, loading } = useVideos();
+  const { lang, tx } = useLang();
+  const [playing, setPlaying] = useState<number | null>(null);
+  const [seen, setSeen] = useState<string[]>([]);
+  if (!videos.length) return loading ? <div className="mt-6 h-[148px]" aria-hidden="true" /> : null;
+
+  const open = (i: number) => {
+    setSeen((s) => [...s, videos[i].id]);
+    setPlaying(i);
+  };
+  return (
+    <div className="rv-fade mt-6 min-h-[148px]" style={{ '--d': '620ms' } as React.CSSProperties}>
+      <p className="text-[14px] font-semibold text-ink">Quick tax answers, on video</p>
+      <ul data-no-translate className="-mx-5 mt-1 flex snap-x gap-2.5 overflow-x-auto overscroll-x-contain scroll-px-5 px-5 pb-1 pt-2.5 [scrollbar-width:none] sm:-mx-3 sm:scroll-px-3 sm:px-3 [&::-webkit-scrollbar]:hidden">
+        {videos.map((v, i) => (
+          <li key={v.id} className="w-[78px] shrink-0 snap-start">
+            <button type="button" onClick={() => open(i)} aria-label={`${tx('Play video')}: ${videoTitle(v, lang) || tx('InTaxBD video')}`} className="group block w-full text-center">
+              <span className={`relative mx-auto block h-[72px] w-[72px] rounded-full p-[3px] transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none ${seen.includes(v.id) ? 'bg-rule' : 'story-ring'}`}>
+                <span className="block h-full w-full overflow-hidden rounded-full border-[3px] border-paper bg-night">
+                  {v.thumb && <img src={`${import.meta.env.BASE_URL}${v.thumb}`} alt="" className="h-full w-full scale-125 object-cover" />}
+                </span>
+                <span className="absolute -bottom-0.5 -right-0.5 grid h-6 w-6 place-items-center rounded-full bg-leaf text-[#0E1B33] shadow" aria-hidden="true">
+                  <Play className="ml-px h-3 w-3 fill-current" />
+                </span>
+              </span>
+              <span className="mt-1.5 line-clamp-2 text-[12px] font-semibold leading-[1.4] text-ink">{videoLabel(v, lang) || tx('InTaxBD video')}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      {playing !== null && <VideoPlayer videos={videos} start={playing} onClose={() => setPlaying(null)} />}
+    </div>
+  );
+};
+
+export default VideoStories;
