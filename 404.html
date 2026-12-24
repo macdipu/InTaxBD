@@ -213,6 +213,11 @@
       .site-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
       @keyframes site-line { 0% { transform: scaleX(0); } 55%, 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
+      /* hero video circles: a green and blue ring, one soft pulse on the first */
+      .story-ring { background: conic-gradient(rgb(var(--c-leaf)), #1877F2, rgb(var(--c-leaf))); }
+      li:first-child .story-ring { animation: story-pulse 1.6s var(--ease-out) 2.5s 2; }
+      @keyframes story-pulse { from { box-shadow: 0 0 0 0 rgba(124, 184, 47, .6); } to { box-shadow: 0 0 0 12px rgba(124, 184, 47, 0); } }
+
       /* rule: ledger lines draw left to right */
       .rv-rule {
         display: block;
@@ -417,12 +422,12 @@
       @keyframes fb-wiggle { 20% { transform: rotate(-14deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-7deg); } }
       .fb-peek { opacity: 0; transform: translate(10px, -50%); transition: opacity .3s, transform .3s; animation: fb-peek 5s ease 3s 1; }
       a:is(:hover, :focus-visible) > .fb-peek { opacity: 1; transform: translate(0, -50%); }
-      /* phones: sit above the calculator's result bar */
-      @media (max-width: 1023px) { body:has([data-bottom-bar]) .fb-float { bottom: calc(172px + env(safe-area-inset-bottom)); } }
+      /* phones: no label, it would cover the page; and sit above the calculator's result bar */
+      @media (max-width: 1023px) { .fb-peek { display: none; } body:has([data-bottom-bar]) .fb-float { bottom: calc(172px + env(safe-area-inset-bottom)); } }
       @keyframes fb-peek { 8%, 90% { opacity: 1; transform: translate(0, -50%); } }
 
       @media (prefers-reduced-motion: reduce) {
-        .fb-badge, .fb-badge path, .fb-peek, .site-link :is(path, circle), .site-link::after { animation: none !important; }
+        .story-ring, .fb-badge, .fb-badge path, .fb-peek, .site-link :is(path, circle), .site-link::after { animation: none !important; }
         .site-link, .site-link::after { transition: none !important; }
         .mw > span, .rv-fade, .rv-rule, .rv-bar, .leader, .tick path, .rv-print, .rv-print img,
         .rv-open, .odo-strip, .strike::after, .field-wrap::after, .tick-t path { transition: none !important; }
@@ -560,8 +565,8 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/assets/index-Da_gglNw.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ByZaSU5T.css">
+  <script type="module" crossorigin src="/assets/index-s01Em4mB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BfR0KMq_.css">
 <link rel="alternate" hreflang="en" href="https://intaxbd.com/" /><link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/" /><link rel="alternate" hreflang="x-default" href="https://intaxbd.com/" /></head>
   <body>
     <!-- Boot loader: plain HTML so it shows before the app's JS arrives. Removed by index.tsx. -->
@@ -588,7 +593,7 @@
     </div>
     <div id="root">
       <!-- Crawler and no-JS fallback. React replaces this when the app starts. -->
-      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>Income tax return filing in Bangladesh, in 48 hours</h1><p>InTaxBD helps individuals, freelancers, NRBs and businesses file their income tax return for assessment year 2026-27. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers prepare your return, confirm the figures with you and submit to the NBR. Fees start from 500 Tk for existing TIN holders. Message us your income range and we confirm a fixed fee before we start.</p><ul><li>Individual tax return: salaried employees, professionals, NRBs</li><li>Business tax: proprietorship, partnership, company</li><li>VAT return, RJSC return, company registration</li><li>Financial statements, internal audit, SOP development</li><li>Training on tax, VAT and regulatory compliance</li></ul><h2>Watch and learn</h2><ul><li><a href="https://www.facebook.com/reel/1179179301364364/">Tax already cut from your salary? You may not be done yet</a></li><li><a href="https://www.facebook.com/reel/1165767389690276/">Have an FDR? Check if too much tax is being cut</a></li><li><a href="https://www.facebook.com/reel/1183179274071114/">Our services: returns, e-TIN, rebate planning, tax and VAT advice</a></li><li><a href="https://www.facebook.com/reel/1926025185489489/">Returns, e-TIN and tax planning, done by InTaxBD</a></li><li><a href="https://www.facebook.com/reel/2354033208513949/">InTaxBD prepares and files your return</a></li><li><a href="https://www.facebook.com/reel/1750625893090302/">What can get stuck without a PSR</a></li><li><a href="https://www.facebook.com/reel/1630147731712519/">Tax, VAT or compliance worries? InTaxBD has the answer</a></li><li><a href="https://www.facebook.com/reel/2393520917851318/">Income tax, VAT, compliance: feels like a hassle?</a></li><li><a href="https://www.facebook.com/reel/1847035313248434/">Extra tax, by when you file your return</a></li><li><a href="https://www.facebook.com/reel/29474488182206329/">Hiding income or assets in your return? Be careful</a></li></ul><p><a href="/calculator">Free income tax calculator for Bangladesh</a> · Call 01717170575 · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="/bn/" hreflang="bn">বাংলায় দেখুন</a></p></main>
+      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>Income tax return filing in Bangladesh, in 48 hours</h1><p>InTaxBD helps individuals, freelancers, NRBs and businesses file their income tax return for assessment year 2026-27. CA professionals, Income Tax Practitioners (ITP) and income tax lawyers prepare your return, confirm the figures with you and submit to the NBR. Fees start from 500 Tk for existing TIN holders. Message us your income range and we confirm a fixed fee before we start.</p><ul><li>Individual tax return: salaried employees, professionals, NRBs</li><li>Business tax: proprietorship, partnership, company</li><li>VAT return, RJSC return, company registration</li><li>Financial statements, internal audit, SOP development</li><li>Training on tax, VAT and regulatory compliance</li></ul><h2>Tax questions, answered on video</h2><ul><li><a href="https://www.facebook.com/reel/1847035313248434/">Extra tax, by when you file your return</a></li><li><a href="https://www.facebook.com/reel/1179179301364364/">Tax already cut from your salary? You may not be done yet</a></li><li><a href="https://www.facebook.com/reel/1165767389690276/">Have an FDR? Check if too much tax is being cut</a></li><li><a href="https://www.facebook.com/reel/1750625893090302/">What can get stuck without a PSR</a></li><li><a href="https://www.facebook.com/reel/29474488182206329/">Hiding income or assets in your return? Be careful</a></li><li><a href="https://www.facebook.com/reel/1183179274071114/">Our services: returns, e-TIN, rebate planning, tax and VAT advice</a></li><li><a href="https://www.facebook.com/reel/1926025185489489/">Returns, e-TIN and tax planning, done by InTaxBD</a></li><li><a href="https://www.facebook.com/reel/2354033208513949/">InTaxBD prepares and files your return</a></li><li><a href="https://www.facebook.com/reel/1630147731712519/">Tax, VAT or compliance worries? InTaxBD has the answer</a></li><li><a href="https://www.facebook.com/reel/2393520917851318/">Income tax, VAT, compliance: feels like a hassle?</a></li></ul><p><a href="/calculator">Free income tax calculator for Bangladesh</a> · Call 01717170575 · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="/bn/" hreflang="bn">বাংলায় দেখুন</a></p></main>
     </div>
 </body>
 </html>

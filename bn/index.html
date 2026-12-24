@@ -213,6 +213,11 @@
       .site-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
       @keyframes site-line { 0% { transform: scaleX(0); } 55%, 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
+      /* hero video circles: a green and blue ring, one soft pulse on the first */
+      .story-ring { background: conic-gradient(rgb(var(--c-leaf)), #1877F2, rgb(var(--c-leaf))); }
+      li:first-child .story-ring { animation: story-pulse 1.6s var(--ease-out) 2.5s 2; }
+      @keyframes story-pulse { from { box-shadow: 0 0 0 0 rgba(124, 184, 47, .6); } to { box-shadow: 0 0 0 12px rgba(124, 184, 47, 0); } }
+
       /* rule: ledger lines draw left to right */
       .rv-rule {
         display: block;
@@ -417,12 +422,12 @@
       @keyframes fb-wiggle { 20% { transform: rotate(-14deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-7deg); } }
       .fb-peek { opacity: 0; transform: translate(10px, -50%); transition: opacity .3s, transform .3s; animation: fb-peek 5s ease 3s 1; }
       a:is(:hover, :focus-visible) > .fb-peek { opacity: 1; transform: translate(0, -50%); }
-      /* phones: sit above the calculator's result bar */
-      @media (max-width: 1023px) { body:has([data-bottom-bar]) .fb-float { bottom: calc(172px + env(safe-area-inset-bottom)); } }
+      /* phones: no label, it would cover the page; and sit above the calculator's result bar */
+      @media (max-width: 1023px) { .fb-peek { display: none; } body:has([data-bottom-bar]) .fb-float { bottom: calc(172px + env(safe-area-inset-bottom)); } }
       @keyframes fb-peek { 8%, 90% { opacity: 1; transform: translate(0, -50%); } }
 
       @media (prefers-reduced-motion: reduce) {
-        .fb-badge, .fb-badge path, .fb-peek, .site-link :is(path, circle), .site-link::after { animation: none !important; }
+        .story-ring, .fb-badge, .fb-badge path, .fb-peek, .site-link :is(path, circle), .site-link::after { animation: none !important; }
         .site-link, .site-link::after { transition: none !important; }
         .mw > span, .rv-fade, .rv-rule, .rv-bar, .leader, .tick path, .rv-print, .rv-print img,
         .rv-open, .odo-strip, .strike::after, .field-wrap::after, .tick-t path { transition: none !important; }
@@ -560,8 +565,8 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/assets/index-Da_gglNw.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-ByZaSU5T.css">
+  <script type="module" crossorigin src="/assets/index-s01Em4mB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BfR0KMq_.css">
 <link rel="alternate" hreflang="en" href="https://intaxbd.com/" /><link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/" /><link rel="alternate" hreflang="x-default" href="https://intaxbd.com/" /></head>
   <body>
     <!-- Boot loader: plain HTML so it shows before the app's JS arrives. Removed by index.tsx. -->
@@ -588,7 +593,7 @@
     </div>
     <div id="root">
       <!-- Crawler and no-JS fallback. React replaces this when the app starts. -->
-      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>বাংলাদেশে আয়কর রিটার্ন জমা, ৪৮ ঘণ্টায়</h1><p>চাকরিজীবী, ফ্রিল্যান্সার, প্রবাসী ও ব্যবসার করবর্ষ ২০২৬-২৭-এর আয়কর রিটার্ন জমা দিতে সাহায্য করে InTaxBD। CA, আয়কর প্র্যাকটিশনার (ITP) ও আয়কর আইনজীবীরা আপনার রিটার্ন তৈরি করেন, অঙ্কগুলো আপনার সাথে মিলিয়ে নেন এবং NBR-এ জমা দেন। যাদের TIN আছে তাদের জন্য ফি ৫০০ টাকা থেকে শুরু। আপনার আয়ের পরিসীমা মেসেজ করুন, কাজ শুরুর আগেই আমরা নির্দিষ্ট ফি জানিয়ে দেব।</p><ul><li>ব্যক্তিগত কর রিটার্ন: চাকরিজীবী, পেশাজীবী, প্রবাসী (NRB)</li><li>ব্যবসার কর: একক মালিকানা, অংশীদারি, কোম্পানি</li><li>VAT রিটার্ন, RJSC রিটার্ন, কোম্পানি নিবন্ধন</li><li>আর্থিক বিবরণী, ইন্টারনাল অডিট, SOP তৈরি</li><li>কর, VAT ও আইনি কমপ্লায়েন্স ট্রেনিং</li></ul><h2>ভিডিও দেখে জানুন</h2><ul><li><a href="https://www.facebook.com/reel/1179179301364364/">বেতন থেকে ট্যাক্স কেটে রেখেছে? ভাবছেন, কাজ শেষ?</a></li><li><a href="https://www.facebook.com/reel/1165767389690276/">এফডিআর আছে? মুনাফা থেকে বেশি ট্যাক্স কাটছে না তো?</a></li><li><a href="https://www.facebook.com/reel/1183179274071114/">আমাদের সেবা: রিটার্ন, e-TIN, রেয়াত পরিকল্পনা, ট্যাক্স ও ভ্যাট পরামর্শ</a></li><li><a href="https://www.facebook.com/reel/1926025185489489/">রিটার্ন, ই-টিআইএন, কর পরিকল্পনা: করে দেবে InTaxBD</a></li><li><a href="https://www.facebook.com/reel/2354033208513949/">রিটার্ন প্রস্তুত ও দাখিল, InTaxBD করে দেবে</a></li><li><a href="https://www.facebook.com/reel/1750625893090302/">পিএসআর ছাড়া আটকে যেতে পারে</a></li><li><a href="https://www.facebook.com/reel/1630147731712519/">আয়কর, ভ্যাট, কমপ্লায়েন্স নিয়ে ঝামেলা? সমাধান আছে InTaxBD-তে</a></li><li><a href="https://www.facebook.com/reel/2393520917851318/">আয়কর, ভ্যাট, কমপ্লায়েন্স: ঝামেলা মনে হচ্ছে?</a></li><li><a href="https://www.facebook.com/reel/1847035313248434/">রিটার্ন দাখিলের সময় অনুযায়ী অতিরিক্ত কর</a></li><li><a href="https://www.facebook.com/reel/29474488182206329/">রিটার্নে আয় বা সম্পদের তথ্য গোপন করছেন? সাবধান!</a></li></ul><p><a href="/bn/calculator">বাংলাদেশের জন্য ফ্রি আয়কর ক্যালকুলেটর</a> · কল করুন 01717170575 · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="/" hreflang="en">View in English</a></p></main>
+      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>বাংলাদেশে আয়কর রিটার্ন জমা, ৪৮ ঘণ্টায়</h1><p>চাকরিজীবী, ফ্রিল্যান্সার, প্রবাসী ও ব্যবসার করবর্ষ ২০২৬-২৭-এর আয়কর রিটার্ন জমা দিতে সাহায্য করে InTaxBD। CA, আয়কর প্র্যাকটিশনার (ITP) ও আয়কর আইনজীবীরা আপনার রিটার্ন তৈরি করেন, অঙ্কগুলো আপনার সাথে মিলিয়ে নেন এবং NBR-এ জমা দেন। যাদের TIN আছে তাদের জন্য ফি ৫০০ টাকা থেকে শুরু। আপনার আয়ের পরিসীমা মেসেজ করুন, কাজ শুরুর আগেই আমরা নির্দিষ্ট ফি জানিয়ে দেব।</p><ul><li>ব্যক্তিগত কর রিটার্ন: চাকরিজীবী, পেশাজীবী, প্রবাসী (NRB)</li><li>ব্যবসার কর: একক মালিকানা, অংশীদারি, কোম্পানি</li><li>VAT রিটার্ন, RJSC রিটার্ন, কোম্পানি নিবন্ধন</li><li>আর্থিক বিবরণী, ইন্টারনাল অডিট, SOP তৈরি</li><li>কর, VAT ও আইনি কমপ্লায়েন্স ট্রেনিং</li></ul><h2>করের প্রশ্ন, উত্তর ভিডিওতে</h2><ul><li><a href="https://www.facebook.com/reel/1847035313248434/">রিটার্ন দাখিলের সময় অনুযায়ী অতিরিক্ত কর</a></li><li><a href="https://www.facebook.com/reel/1179179301364364/">বেতন থেকে ট্যাক্স কেটে রেখেছে? ভাবছেন, কাজ শেষ?</a></li><li><a href="https://www.facebook.com/reel/1165767389690276/">এফডিআর আছে? মুনাফা থেকে বেশি ট্যাক্স কাটছে না তো?</a></li><li><a href="https://www.facebook.com/reel/1750625893090302/">পিএসআর ছাড়া আটকে যেতে পারে</a></li><li><a href="https://www.facebook.com/reel/29474488182206329/">রিটার্নে আয় বা সম্পদের তথ্য গোপন করছেন? সাবধান!</a></li><li><a href="https://www.facebook.com/reel/1183179274071114/">আমাদের সেবা: রিটার্ন, e-TIN, রেয়াত পরিকল্পনা, ট্যাক্স ও ভ্যাট পরামর্শ</a></li><li><a href="https://www.facebook.com/reel/1926025185489489/">রিটার্ন, ই-টিআইএন, কর পরিকল্পনা: করে দেবে InTaxBD</a></li><li><a href="https://www.facebook.com/reel/2354033208513949/">রিটার্ন প্রস্তুত ও দাখিল, InTaxBD করে দেবে</a></li><li><a href="https://www.facebook.com/reel/1630147731712519/">আয়কর, ভ্যাট, কমপ্লায়েন্স নিয়ে ঝামেলা? সমাধান আছে InTaxBD-তে</a></li><li><a href="https://www.facebook.com/reel/2393520917851318/">আয়কর, ভ্যাট, কমপ্লায়েন্স: ঝামেলা মনে হচ্ছে?</a></li></ul><p><a href="/bn/calculator">বাংলাদেশের জন্য ফ্রি আয়কর ক্যালকুলেটর</a> · কল করুন 01717170575 · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="/" hreflang="en">View in English</a></p></main>
     </div>
 </body>
 </html>
