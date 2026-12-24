@@ -22,6 +22,7 @@ const VIDEO_TITLES: Record<string, { en: string; bn: string }> = {
   '1926025185489489': { en: 'Returns, e-TIN and tax planning, done by InTaxBD', bn: 'রিটার্ন, ই-টিআইএন, কর পরিকল্পনা: করে দেবে InTaxBD' },
   '2354033208513949': { en: 'InTaxBD prepares and files your return', bn: 'রিটার্ন প্রস্তুত ও দাখিল, InTaxBD করে দেবে' },
   '1750625893090302': { en: 'What can get stuck without a PSR', bn: 'পিএসআর ছাড়া আটকে যেতে পারে' },
+  '1630147731712519': { en: 'Tax, VAT or compliance worries? InTaxBD has the answer', bn: 'আয়কর, ভ্যাট, কমপ্লায়েন্স নিয়ে ঝামেলা? সমাধান আছে InTaxBD-তে' },
   '2393520917851318': { en: 'Income tax, VAT, compliance: feels like a hassle?', bn: 'আয়কর, ভ্যাট, কমপ্লায়েন্স: ঝামেলা মনে হচ্ছে?' },
   '1847035313248434': { en: 'Extra tax, by when you file your return', bn: 'রিটার্ন দাখিলের সময় অনুযায়ী অতিরিক্ত কর' },
   '29474488182206329': { en: 'Hiding income or assets in your return? Be careful', bn: 'রিটার্নে আয় বা সম্পদের তথ্য গোপন করছেন? সাবধান!' },
