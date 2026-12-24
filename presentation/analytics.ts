@@ -1,7 +1,7 @@
 // Privacy-friendly, opt-in analytics. Nothing loads unless one of these is set when building:
 //   VITE_PLAUSIBLE_DOMAIN=intaxbd.com     (Plausible)
 //   VITE_GA_ID=G-XXXXXXXXXX                  (Google Analytics 4)
-// Tracked: WhatsApp clicks, phone clicks, chat opens, calculator use, language and theme switches.
+// Tracked: WhatsApp clicks, phone clicks, Facebook clicks, chat opens, calculator use, language and theme switches.
 type Gtag = (...a: unknown[]) => void;
 declare global {
   interface Window { plausible?: (name: string, o?: { props?: Record<string, string> }) => void; gtag?: Gtag; dataLayer?: unknown[] }
@@ -38,13 +38,14 @@ export const initAnalytics = () => {
   }
   if (!plausible && !ga) return;
 
-  // One delegated listener catches every WhatsApp and phone link, wherever it is.
+  // One delegated listener catches every WhatsApp, phone and Facebook link, wherever it is.
   document.addEventListener('click', (e) => {
     const a = (e.target as Element | null)?.closest?.('a[href]');
     const href = a?.getAttribute('href') ?? '';
     const page = window.location.pathname;
     if (href.startsWith('https://wa.me')) track('whatsapp_click', { page });
     else if (href.startsWith('tel:')) track('phone_click', { page });
+    else if (href.startsWith('https://www.facebook.com/intaxbd')) track('facebook_click', { page });
   }, { capture: true });
   window.addEventListener('intaxbd:chat', () => track('chat_open', { page: window.location.pathname }));
 };

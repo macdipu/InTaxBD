@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
-import { Phone, MessageCircle, ChevronDown } from 'lucide-react';
+import { Phone, MessageCircle, Facebook, ChevronDown } from 'lucide-react';
 import { Button } from '../ui/Primitives';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import AnimatedLogo from '../ui/AnimatedLogo';
@@ -180,7 +180,7 @@ const Navbar: React.FC = () => {
       >
         <nav
           aria-label="Main"
-          className={`mx-auto flex max-w-7xl items-center justify-between gap-8 px-5 transition-[padding] duration-300 sm:px-8 md:px-10 ${
+          className={`mx-auto flex max-w-7xl items-center justify-between gap-8 2xl:max-w-[1480px] px-5 transition-[padding] duration-300 sm:px-8 md:px-10 ${
             isScrolled ? 'py-2.5 md:py-3' : 'py-3.5 md:py-5'
           }`}
         >
@@ -280,6 +280,11 @@ const Navbar: React.FC = () => {
           </div>
 
           <div className="hidden shrink-0 items-center gap-2 xl:flex">
+            <a href={contact.facebookHref} target="_blank" rel="noopener" aria-label="InTaxBD on Facebook" className="group grid h-11 w-11 shrink-0 place-items-center">
+              <span className="fb-badge fb-badge--quiet grid h-9 w-9 place-items-center rounded-full bg-[#1877F2] text-white" aria-hidden="true">
+                <Facebook className="h-[19px] w-[19px] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none" />
+              </span>
+            </a>
             <LangToggle />
             <ThemeToggle />
             <span className="mx-1 h-6 w-px bg-rule" aria-hidden="true" />
@@ -299,6 +304,11 @@ const Navbar: React.FC = () => {
 
           {/* Burger morphs into a close mark */}
           <div className="-mr-2 flex items-center gap-1 xl:hidden">
+            <a href={contact.facebookHref} target="_blank" rel="noopener" aria-label="InTaxBD on Facebook" className="group hidden h-11 w-11 shrink-0 place-items-center min-[350px]:grid">
+              <span className="fb-badge fb-badge--quiet grid h-9 w-9 place-items-center rounded-full bg-[#1877F2] text-white" aria-hidden="true">
+                <Facebook className="h-[19px] w-[19px] transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none" />
+              </span>
+            </a>
             <LangToggle className="!h-10" />
             <ThemeToggle className="!h-10 !w-10" />
           <button
@@ -382,6 +392,10 @@ const Navbar: React.FC = () => {
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             WhatsApp
           </Button>
+          <a href={contact.facebookHref} target="_blank" rel="noopener" className="col-span-2 flex min-h-[44px] items-center justify-center gap-2 text-[15px] font-semibold text-muted transition-colors hover:text-ink">
+            <Facebook className="h-5 w-5" aria-hidden="true" />
+            Follow us on Facebook
+          </a>
         </div>
       </div>
     </>

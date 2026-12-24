@@ -78,6 +78,7 @@ export const ContentRepository = {
     email: 'intaxbd.ca@gmail.com',
     website: 'www.intaxbd.com',
     websiteHref: 'https://www.intaxbd.com',
+    facebookHref: 'https://www.facebook.com/intaxbd',
   }),
 
   // Individual return deadline, set by the site owner. The NBR feed overrides it if a notice states a date.
@@ -279,6 +280,7 @@ export const ContentRepository = {
       'Head of Internal Control & Compliance, ICAB',
     ],
     photo: leaderPhoto,
+    website: 'https://reyad.intaxbd.com/',
     bio: [
       "Md. Reyad Chowdhury is a Finance, Taxation, Internal Control, and Compliance professional with over seven years of experience across institutional governance, financial services, regulatory compliance, and business advisory. He is currently Assistant Director and Head of the Internal Control & Compliance Department at the Institute of Chartered Accountants of Bangladesh (ICAB), where he leads internal audit, risk management, regulatory compliance, and the organisation's internal control framework.",
       'Alongside his role at ICAB, Reyad has been serving for over five years as Managing Partner of IntaxBD, a consultancy firm providing tax, VAT, and corporate advisory services to individuals and businesses. His practice covers personal and corporate Income Tax planning, return preparation, Tax and VAT compliance, and corporate regulatory services, including filings with the Registrar of Joint Stock Companies and Firms (RJSC). He helps clients meet their statutory obligations with confidence and manage complex regulatory requirements.',

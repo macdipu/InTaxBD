@@ -738,7 +738,7 @@ const Calculator: React.FC = () => {
 
       {/* Steps 1 to 3: the estimate and the next move stay in reach */}
       {view === 'full' && step < 4 && (
-        <div className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg lg:bottom-5">
+        <div data-bottom-bar className="fixed inset-x-3 bottom-[calc(84px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-2xl items-center justify-between gap-3 rounded-2xl bg-ink px-4 py-3 text-white shadow-lg lg:bottom-5">
           <div className="min-w-0" aria-live="polite">
             {step === 1 || !showEstimate ? (
               <span className="block text-[14px] leading-snug text-white/80">{step === 1 ? 'Pick what fits you, then continue.' : 'Add your income to see your tax.'}</span>

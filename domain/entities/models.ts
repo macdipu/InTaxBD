@@ -85,4 +85,6 @@ export interface TeamMember {
   photo?: string;
   /** Short biography, one paragraph per entry. The first is shown, the rest sit under "Read full bio". */
   bio?: string[];
+  /** Personal website, shown as a link on the profile card. */
+  website?: string;
 }

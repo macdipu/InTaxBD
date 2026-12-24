@@ -1,6 +1,6 @@
 import { useLang } from '../../i18n/lang';
 import React, { useRef, useState } from 'react';
-import { Phone, Mail, Globe, MessageCircle, Loader2, BadgePercent, ChevronDown } from 'lucide-react';
+import { Phone, Mail, Globe, Facebook, ArrowUpRight, MessageCircle, Loader2, BadgePercent, ChevronDown } from 'lucide-react';
 import { Section, SectionHeading, Button } from '../ui/Primitives';
 import { PenMark, Rule, Stamp } from '../ui/Motion';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
@@ -74,6 +74,24 @@ const PersonCard: React.FC<{ m: TeamMember }> = ({ m }) => {
         </li>
       ))}
     </ul>
+    {m.website && (
+      <a
+        href={m.website}
+        target="_blank"
+        rel="noopener"
+        className="site-link rv-fade group relative mt-5 flex min-h-[60px] items-center gap-3.5 overflow-hidden rounded-lg border border-rule bg-paper px-3.5 py-2.5 hover:border-brand"
+        style={{ '--d': '250ms' } as React.CSSProperties}
+      >
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-md bg-brand/10 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-[rgb(var(--c-on-ink))]" aria-hidden="true">
+          <Globe className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-[15px] font-semibold leading-snug text-ink">View full profile</span>
+          <span className="block truncate text-[13px] text-muted">{m.website.replace(/^https?:\/\/|\/$/g, '')}</span>
+        </span>
+        <ArrowUpRight className="h-5 w-5 shrink-0 text-brand transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+      </a>
+    )}
     {bio.length > 0 && (
       <div className="mt-4 border-t border-rule pt-4 text-[15px] leading-relaxed text-ink/85">
         {open ? (
@@ -289,6 +307,14 @@ export const Contact: React.FC = () => {
                       <Globe className="h-5 w-5 text-leaf" aria-hidden="true" />
                     </span>
                     {contact.website}
+                  </a>
+                </li>
+                <li>
+                  <a href={contact.facebookHref} target="_blank" rel="noopener" className="group flex min-h-[56px] items-center gap-4 hover:text-leaf">
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 transition-transform duration-300 group-hover:scale-110">
+                      <Facebook className="h-5 w-5 text-leaf" aria-hidden="true" />
+                    </span>
+                    Follow us on Facebook
                   </a>
                 </li>
               </ul>

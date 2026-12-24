@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Send, X, CheckCheck, MessageCircle } from 'lucide-react';
+import { Send, X, CheckCheck, MessageCircle, Facebook } from 'lucide-react';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
 import AnimatedLogo from '../ui/AnimatedLogo';
 
@@ -92,6 +92,17 @@ const ChatSheet: React.FC = () => {
 
   return (
     <>
+      {/* Facebook: floats above the chat button, on every page. Its label slides out once, then shows on hover. */}
+      <a href={contact.facebookHref} target="_blank" rel="noopener"
+        className={`fb-float group fixed bottom-[calc(92px+env(safe-area-inset-bottom))] right-3.5 z-30 rounded-full transition-opacity duration-300 lg:bottom-24 lg:right-6 ${open || nudge ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+        {...(open || nudge ? { inert: true } : {})}>
+        <span className="fb-peek pointer-events-none absolute right-full top-1/2 mr-2.5 whitespace-nowrap rounded-xl border border-rule bg-surface px-3.5 py-2 text-[14px] font-semibold text-ink shadow-lg">
+          Follow us on Facebook
+        </span>
+        <span className="fb-badge fb-badge--float grid h-12 w-12 place-items-center rounded-full bg-[#1877F2] text-white shadow-lg lg:h-14 lg:w-14" aria-hidden="true">
+          <Facebook className="h-6 w-6 transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110 motion-reduce:transition-none lg:h-7 lg:w-7" />
+        </span>
+      </a>
       {/* Desktop launcher (phones use the Chat tab in the bottom bar) */}
       <button type="button" onClick={() => setOpen(true)} aria-label="Open chat"
         className={`fixed bottom-6 right-6 z-[55] hidden h-14 w-14 place-items-center rounded-full bg-leaf text-ink shadow-[0_5px_0_0_#4a7f12] transition-all active:translate-y-[3px] active:shadow-[0_2px_0_0_#4a7f12] lg:grid ${open || nudge ? 'pointer-events-none scale-75 opacity-0' : 'scale-100 opacity-100'}`}>

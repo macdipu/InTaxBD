@@ -174,7 +174,7 @@ export const BN: Record<string, string> = {
   'InTaxBD home': 'InTaxBD হোম', 'Tk': 'টাকা', 'Quick pick': 'দ্রুত বেছে নিন',
 
   // ---- The people behind InTaxBD
-  'The people behind InTaxBD': 'InTaxBD-র পেছনের মানুষ', 'Read more': 'আরও পড়ুন', 'Show less': 'কম দেখান',
+  'The people behind InTaxBD': 'InTaxBD-র পেছনের মানুষ', 'View full profile': 'সম্পূর্ণ প্রোফাইল দেখুন', 'Read more': 'আরও পড়ুন', 'Show less': 'কম দেখান',
   'Md Saddam Hossain': 'মোঃ সাদ্দাম হোসেন', 'Partner': 'পার্টনার',
   'Income Tax Practitioner (ITP), certified by the NBR': 'আয়কর প্র্যাকটিশনার (ITP), NBR-সনদপ্রাপ্ত', 'LLB, National University': 'LLB, জাতীয় বিশ্ববিদ্যালয়',
   'CACC, M. Shahidul Islam & Co. (Professional Level in progress)': 'CACC, এম. শহিদুল ইসলাম অ্যান্ড কোং (প্রফেশনাল লেভেল চলছে)',
@@ -425,6 +425,7 @@ export const BN: Record<string, string> = {
   'Qualified accountants': 'দক্ষ হিসাবরক্ষক', 'Day-to-day calculation, VAT and bookkeeping support': 'দৈনন্দিন হিসাব, VAT ও বুককিপিং সহায়তা',
   'What we stand for': 'আমরা যা বিশ্বাস করি', 'Tell us what you need to file': 'কী জমা দিতে চান আমাদের বলুন',
   'Send a message and we reply on WhatsApp. Or call, if you would rather talk it through.': 'একটা মেসেজ দিন, আমরা WhatsApp-এ উত্তর দেব। কথা বলতে চাইলে কল করুন।',
+  'Follow us on Facebook': 'Facebook-এ আমাদের ফলো করুন', 'InTaxBD on Facebook': 'Facebook-এ InTaxBD',
   'Phone and WhatsApp': 'ফোন ও WhatsApp', 'Name': 'নাম', 'Phone': 'ফোন', 'Email (optional)': 'ইমেইল (ঐচ্ছিক)', 'Referred by someone?': 'কেউ রেফার করেছেন?', 'Get special pricing.': 'পান বিশেষ দাম।',
   'First time with us counts too. Tap to add a name.': 'আমাদের সাথে প্রথমবার হলেও হবে। ট্যাপ করে নাম দিন।', 'Referred by (optional)': 'রেফার করেছেন (ঐচ্ছিক)',
   'Name and phone of the person who referred you': 'যিনি রেফার করেছেন তাঁর নাম ও ফোন', 'How can we help?': 'আমরা কীভাবে সাহায্য করতে পারি?',

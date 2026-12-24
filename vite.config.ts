@@ -66,7 +66,7 @@ const staticRoutes = () => ({
       const body =
         `<main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">` +
         (gm ? `<h1>${esc(gm.title.split(' | ')[0])}</h1>` : `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>`) + `${articles || list}` +
-        `<p><a href="${linkTo}">${esc(fb.link)}</a> · ${esc(fb.contact)} · intaxbd.ca@gmail.com · <a href="${other.replace(SEO_ORIGIN, '')}" hreflang="${lang === 'en' ? 'bn' : 'en'}">${esc(fb.switch)}</a></p>` +
+        `<p><a href="${linkTo}">${esc(fb.link)}</a> · ${esc(fb.contact)} · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="${other.replace(SEO_ORIGIN, '')}" hreflang="${lang === 'en' ? 'bn' : 'en'}">${esc(fb.switch)}</a></p>` +
         `</main>`;
       const hreflang =
         `<link rel="alternate" hreflang="en" href="${gid ? gpath('en') : urlOf(kind, 'en')}" />` +
