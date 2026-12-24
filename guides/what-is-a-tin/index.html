@@ -32,9 +32,10 @@
       "description": "Income tax return filing, VAT, company registration (RJSC) and compliance services in Bangladesh by CA professionals, Income Tax Practitioners (ITP) and income tax lawyers.",
       "telephone": "+8801717170575",
       "email": "intaxbd.ca@gmail.com",
+      "sameAs": ["https://www.facebook.com/intaxbd"],
       "areaServed": { "@type": "Country", "name": "Bangladesh" },
       "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
-      "founder": { "@type": "Person", "name": "MD. Reyad Chowdhury", "jobTitle": "CEO" },
+      "founder": { "@type": "Person", "name": "MD. Reyad Chowdhury", "url": "https://reyad.intaxbd.com/", "jobTitle": "CEO" },
       "knowsLanguage": ["bn", "en"],
       "availableLanguage": ["bn", "en"],
       "makesOffer": [
@@ -188,6 +189,10 @@
         transform: translateY(108%);
         transition: transform .75s var(--ease-out) calc(var(--i, 0) * 45ms + var(--d, 0ms));
       }
+      /* Bangla vowel signs rise above the line: give the mask headroom and the lines more space */
+      html[lang="bn"] :is(h1, h2):has(.mw) { line-height: 1.25; }
+      html[lang="bn"] .mw { padding-top: .3em; margin-top: -.3em; padding-bottom: .2em; margin-bottom: -.2em; }
+      html[lang="bn"] [data-reveal]:not([data-in]) .mw > span { transform: translateY(150%); }
       [data-in] .mw > span { transform: none; }
 
       /* soft fade for supporting copy */
@@ -197,6 +202,16 @@
         transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms);
       }
       [data-in] .rv-fade, [data-in].rv-fade { opacity: 1; transform: none; }
+
+      /* profile website link: the globe draws itself, a green line runs along the bottom edge; the line returns on hover */
+      .site-link { transition: opacity .6s var(--ease-out) var(--d, 0ms), transform .6s var(--ease-out) var(--d, 0ms), border-color .3s; }
+      .site-link span:first-child :is(path, circle) { stroke-dasharray: 64; }
+      [data-in] .site-link span:first-child :is(path, circle) { animation: site-draw 1.1s var(--ease-in-out) .6s both; }
+      @keyframes site-draw { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+      .site-link::after { content: ''; position: absolute; inset: auto 0 0 0; height: 2px; background: rgb(var(--c-leaf)); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out); }
+      [data-in] .site-link::after { animation: site-line 1.6s var(--ease-in-out) .8s 1; }
+      .site-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+      @keyframes site-line { 0% { transform: scaleX(0); } 55%, 70% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
 
       /* rule: ledger lines draw left to right */
       .rv-rule {
@@ -392,7 +407,23 @@
       }
       .strike.on::after { transform: scaleX(1); }
 
+      /* Facebook links (header, floating): badge lands, the "f" draws itself; floating adds two rings */
+      @keyframes fb-land { from { transform: scale(0) rotate(-90deg); } to { transform: none; } }
+      @keyframes fb-draw { from { stroke-dashoffset: 68; } to { stroke-dashoffset: 0; } }
+      @keyframes fb-ring { from { box-shadow: 0 0 0 0 rgba(24, 119, 242, .5); } to { box-shadow: 0 0 0 14px rgba(24, 119, 242, 0); } }
+      .fb-badge path { stroke-dasharray: 68; animation: fb-draw .8s var(--ease-in-out) 1.2s both; }
+      .fb-badge--quiet { animation: fb-land .6s var(--ease-stamp) .8s both; }
+      .fb-badge--float { animation: fb-land .6s var(--ease-stamp) .8s both, fb-ring 1.3s var(--ease-out) 2.1s 2, fb-wiggle .7s ease-in-out 10s 1; }
+      @keyframes fb-wiggle { 20% { transform: rotate(-14deg); } 45% { transform: rotate(12deg); } 70% { transform: rotate(-7deg); } }
+      .fb-peek { opacity: 0; transform: translate(10px, -50%); transition: opacity .3s, transform .3s; animation: fb-peek 5s ease 3s 1; }
+      a:is(:hover, :focus-visible) > .fb-peek { opacity: 1; transform: translate(0, -50%); }
+      /* phones: sit above the calculator's result bar */
+      @media (max-width: 1023px) { body:has([data-bottom-bar]) .fb-float { bottom: calc(172px + env(safe-area-inset-bottom)); } }
+      @keyframes fb-peek { 8%, 90% { opacity: 1; transform: translate(0, -50%); } }
+
       @media (prefers-reduced-motion: reduce) {
+        .fb-badge, .fb-badge path, .fb-peek, .site-link :is(path, circle), .site-link::after { animation: none !important; }
+        .site-link, .site-link::after { transition: none !important; }
         .mw > span, .rv-fade, .rv-rule, .rv-bar, .leader, .tick path, .rv-print, .rv-print img,
         .rv-open, .odo-strip, .strike::after, .field-wrap::after, .tick-t path { transition: none !important; }
         .mw > span, .rv-fade, .rv-rule, .rv-bar, .rv-print img { transform: none !important; opacity: 1 !important; }
@@ -529,8 +560,8 @@
   }
 }
 </script>
-  <script type="module" crossorigin src="/assets/index-Bs8uxeRW.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-EbR1WQVn.css">
+  <script type="module" crossorigin src="/assets/index-DYCcV5S8.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-COmySFW3.css">
 <link rel="alternate" hreflang="en" href="https://intaxbd.com/guides/what-is-a-tin/" /><link rel="alternate" hreflang="bn" href="https://intaxbd.com/bn/guides/what-is-a-tin/" /><link rel="alternate" hreflang="x-default" href="https://intaxbd.com/guides/what-is-a-tin/" /></head>
   <body>
     <!-- Boot loader: plain HTML so it shows before the app's JS arrives. Removed by index.tsx. -->
@@ -557,7 +588,7 @@
     </div>
     <div id="root">
       <!-- Crawler and no-JS fallback. React replaces this when the app starts. -->
-      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>What is a TIN and why do you need one?</h1><article id="what-is-a-tin"><h2>What is a TIN and why do you need one?</h2><p>The Taxpayer Identification Number is your number with the NBR.</p><p>A TIN (Taxpayer Identification Number) is the number the NBR uses to identify you as a taxpayer. You need one to file an income tax return.</p><p>Many people also need a TIN certificate for a bank account, loan, visa, job or a future business.</p><ul><li>Get a TIN once. It stays with you</li><li>File a return every year, even when you owe no tax</li><li>Keep your acknowledgement receipt and tax certificate safe</li></ul><p>No TIN yet? Message us and we will guide you.</p></article><p><a href="/">Back to InTaxBD</a> · Call 01717170575 · intaxbd.ca@gmail.com · <a href="/bn/guides/what-is-a-tin/" hreflang="bn">বাংলায় দেখুন</a></p></main>
+      <main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif"><h1>What is a TIN and why do you need one?</h1><article id="what-is-a-tin"><h2>What is a TIN and why do you need one?</h2><p>The Taxpayer Identification Number is your number with the NBR.</p><p>A TIN (Taxpayer Identification Number) is the number the NBR uses to identify you as a taxpayer. You need one to file an income tax return.</p><p>Many people also need a TIN certificate for a bank account, loan, visa, job or a future business.</p><ul><li>Get a TIN once. It stays with you</li><li>File a return every year, even when you owe no tax</li><li>Keep your acknowledgement receipt and tax certificate safe</li></ul><p>No TIN yet? Message us and we will guide you.</p></article><p><a href="/">Back to InTaxBD</a> · Call 01717170575 · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="/bn/guides/what-is-a-tin/" hreflang="bn">বাংলায় দেখুন</a></p></main>
     </div>
 </body>
 </html>
