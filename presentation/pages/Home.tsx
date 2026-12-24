@@ -9,6 +9,7 @@ import QuoteStrip from '../components/sections/QuoteStrip';
 import NoticeTeaser from '../components/sections/NoticeTeaser';
 import Process from '../components/sections/Process';
 import Documents from '../components/sections/Documents';
+import VideoGallery from '../components/sections/VideoGallery';
 import FAQ from '../components/sections/FAQ';
 import AboutContact from '../components/sections/AboutContact';
 import { Section } from '../components/ui/Primitives';
@@ -46,6 +47,7 @@ const Home: React.FC = () => {
         <Documents />
         <Section id="nbr-news-section" className="border-t border-rule empty:hidden"><NbrNews /></Section>
         <NoticeTeaser />
+        <VideoGallery />
         <FAQ />
         <AboutContact />
       </main>

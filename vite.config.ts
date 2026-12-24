@@ -8,6 +8,7 @@ import { SEO_META, SEO_FALLBACK, SEO_ORIGIN, absUrl } from './presentation/seoMe
 import { getGuides, DEADLINE } from './data/content/guides';
 import { guideMeta, guideIds } from './presentation/guideSeo';
 import { translateBn } from './presentation/i18n/bn';
+import { MANUAL_VIDEOS, videoTitle } from './data/content/videos';
 
 // GitHub Pages serves static files only, so give /calculator its own index.html (with its own
 // title and tags for crawlers and link previews) and use the home page as the 404 fallback.
@@ -63,9 +64,15 @@ const staticRoutes = () => ({
               )
               .join('')
           : '';
+      // Home lists the gallery's videos as plain links, matching what the page shows.
+      const fetched: { id?: string; url: string; title: string; titleBn?: string }[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'public/fb-videos.json'), 'utf8')).items;
+      const vids = kind === 'home' ? [...MANUAL_VIDEOS, ...fetched].filter((v) => videoTitle(v, lang)) : [];
+      const videos = vids.length
+        ? `<h2>${esc(tr('Watch and learn'))}</h2><ul>${vids.map((v) => `<li><a href="${esc(v.url)}">${esc(videoTitle(v, lang))}</a></li>`).join('')}</ul>`
+        : '';
       const body =
         `<main style="padding:24px;max-width:720px;margin:0 auto;font-family:sans-serif">` +
-        (gm ? `<h1>${esc(gm.title.split(' | ')[0])}</h1>` : `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>`) + `${articles || list}` +
+        (gm ? `<h1>${esc(gm.title.split(' | ')[0])}</h1>` : `<h1>${esc(fb.h1)}</h1><p>${esc(fb.p)}</p>`) + `${articles || list}${videos}` +
         `<p><a href="${linkTo}">${esc(fb.link)}</a> · ${esc(fb.contact)} · intaxbd.ca@gmail.com · <a href="https://www.facebook.com/intaxbd">Facebook</a> · <a href="${other.replace(SEO_ORIGIN, '')}" hreflang="${lang === 'en' ? 'bn' : 'en'}">${esc(fb.switch)}</a></p>` +
         `</main>`;
       const hreflang =

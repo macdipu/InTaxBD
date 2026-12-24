@@ -10,6 +10,8 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+# Facebook video covers, downloaded at build time
+public/fb-videos/
 *.local
 
 # Editor directories and files

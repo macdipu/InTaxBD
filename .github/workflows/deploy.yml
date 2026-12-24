@@ -42,6 +42,11 @@ jobs:
       - name: Fetch latest NBR notices
         run: node scripts/fetch-nbr.mjs
 
+      - name: Fetch Facebook videos
+        run: node scripts/fetch-videos.mjs
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+
       - name: Build project
         run: npm run build
         env:
