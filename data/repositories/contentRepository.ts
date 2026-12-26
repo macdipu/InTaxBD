@@ -1,5 +1,12 @@
-import leaderPhoto from '@/assets/jpg/reyad-chowdhury.jpg';
-import saddamPhoto from '@/assets/jpg/saddam-hossain.jpg';
+// Portraits are pre-shrunk to display sizes: browsers shrink the full-size originals badly (white specks in hair and beards).
+import reyad176 from '@/assets/jpg/reyad-chowdhury-176.jpg';
+import reyad264 from '@/assets/jpg/reyad-chowdhury-264.jpg';
+import reyad352 from '@/assets/jpg/reyad-chowdhury-352.jpg';
+import reyad528 from '@/assets/jpg/reyad-chowdhury-528.jpg';
+import saddam176 from '@/assets/jpg/saddam-hossain-176.jpg';
+import saddam264 from '@/assets/jpg/saddam-hossain-264.jpg';
+import saddam352 from '@/assets/jpg/saddam-hossain-352.jpg';
+import saddam528 from '@/assets/jpg/saddam-hossain-528.jpg';
 import { ServiceItem, PricingTier, StartingPrice, PackageType, PackageLevel, PackageFeature, HowItWorksStep, DocRequirement, FaqItem, Stat, TeamMember } from '../../domain/entities/models';
 import { getGuides as buildGuides, DEADLINE, Guide } from '../content/guides';
 
@@ -195,7 +202,8 @@ export const ContentRepository = {
         'LLB, National University',
         'CACC, M. Shahidul Islam & Co. (Professional Level in progress)',
       ],
-      photo: saddamPhoto,
+      photo: saddam528,
+      photoSrcSet: `${saddam176} 176w, ${saddam264} 264w, ${saddam352} 352w, ${saddam528} 528w`,
       bio: [
         'Md Saddam Hossain is a seasoned Tax, VAT, and Corporate Consultant with over five years of practical experience helping businesses and individuals navigate complex regulatory landscapes. Certified as an Income Tax Practitioner (ITP) by the National Board of Revenue (NBR), he specializes in comprehensive tax planning, VAT compliance, and Registrar of Joint Stock Companies and Firms (RJSC) affairs.',
         'Saddam holds both a BBA and an MBA in Finance from the University of Dhaka, alongside an LLB from National University, a multidisciplinary background that bridges financial acumen with legal precision. Further strengthening his accounting and auditing expertise, he completed his Chartered Accountancy Course (CACC) at M. Shahidul Islam & Co., having cleared the Certificate Level and currently advancing through the Professional Level.',
@@ -279,7 +287,8 @@ export const ContentRepository = {
       'MBA & BBA (Finance, University of Dhaka)',
       'Head of Internal Control & Compliance, ICAB',
     ],
-    photo: leaderPhoto,
+    photo: reyad528,
+    photoSrcSet: `${reyad176} 176w, ${reyad264} 264w, ${reyad352} 352w, ${reyad528} 528w`,
     website: 'https://reyad.intaxbd.com/',
     bio: [
       "Md. Reyad Chowdhury is a Finance, Taxation, Internal Control, and Compliance professional with over seven years of experience across institutional governance, financial services, regulatory compliance, and business advisory. He is currently Assistant Director and Head of the Internal Control & Compliance Department at the Institute of Chartered Accountants of Bangladesh (ICAB), where he leads internal audit, risk management, regulatory compliance, and the organisation's internal control framework.",

@@ -83,6 +83,8 @@ export interface TeamMember {
   role: string;
   qualifications: string[];
   photo?: string;
+  /** The same portrait at several widths, so the browser can pick one close to the display size. */
+  photoSrcSet?: string;
   /** Short biography, one paragraph per entry. The first is shown, the rest sit under "Read full bio". */
   bio?: string[];
   /** Personal website, shown as a link on the profile card. */

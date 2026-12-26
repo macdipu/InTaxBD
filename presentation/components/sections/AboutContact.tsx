@@ -53,12 +53,14 @@ const PersonCard: React.FC<{ m: TeamMember }> = ({ m }) => {
     <div className="flex items-center gap-4">
       {m.photo && (
         <img
+          srcSet={m.photoSrcSet}
+          sizes="(min-width: 1024px) 176px, (min-width: 640px) 138px, 115px"
           src={m.photo}
           alt={`Portrait of ${m.name}`}
-          width={160}
-          height={200}
+          width={176}
+          height={220}
           loading="lazy"
-          className="h-[138px] w-[115px] shrink-0 rounded-lg object-cover object-top sm:h-[161px] sm:w-[138px]"
+          className="h-[144px] w-[115px] shrink-0 rounded-lg object-cover object-top sm:h-[172px] sm:w-[138px] lg:h-[220px] lg:w-[176px]"
         />
       )}
       <div className="min-w-0">
