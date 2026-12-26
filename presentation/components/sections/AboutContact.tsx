@@ -58,7 +58,7 @@ const PersonCard: React.FC<{ m: TeamMember }> = ({ m }) => {
           width={160}
           height={200}
           loading="lazy"
-          className="h-[115px] w-24 shrink-0 rounded-lg object-cover object-top sm:h-[134px] sm:w-[115px]"
+          className="h-[138px] w-[115px] shrink-0 rounded-lg object-cover object-top sm:h-[161px] sm:w-[138px]"
         />
       )}
       <div className="min-w-0">
