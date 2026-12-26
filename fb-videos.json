@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T19:24:02.512Z",
+  "fetchedAt": "2026-12-26T19:33:22.357Z",
   "items": [
     {
       "id": "1136456789423812",
@@ -7,6 +7,7 @@
       "title": "রিটার্ন দিলেই কি ট্যাক্স দিতে হবে?",
       "date": "2026-12-26",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1136456789423812.jpg"
     },
     {
@@ -15,6 +16,7 @@
       "title": "আর মাত্র ৫ দিন!",
       "date": "2026-12-25",
       "portrait": false,
+      "ratio": 1,
       "thumb": "fb-videos/2198264887492506.jpg"
     },
     {
@@ -23,6 +25,7 @@
       "title": "3 Mistakes to avoid for filing Return!",
       "date": "2026-12-25",
       "portrait": false,
+      "ratio": 1,
       "thumb": "fb-videos/1689350949315078.jpg"
     },
     {
@@ -31,6 +34,7 @@
       "title": "ব্যবসার জন্য টিআইএন খুলেছেন, কিন্তু রিটার্ন দেননি?",
       "date": "2026-12-25",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1195342402980813.jpg"
     },
     {
@@ -39,6 +43,7 @@
       "title": "What's your case in this regard?",
       "date": "2026-12-24",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/29222268580806703.jpg"
     },
     {
@@ -47,6 +52,7 @@
       "title": "",
       "date": "2026-12-24",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1179179301364364.jpg"
     },
     {
@@ -55,6 +61,7 @@
       "title": "FDR এর টিডিএস বেশি কাটছে না তো?",
       "date": "2026-12-23",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1165767389690276.jpg"
     },
     {
@@ -63,6 +70,7 @@
       "title": "",
       "date": "2026-12-23",
       "portrait": false,
+      "ratio": 1,
       "thumb": "fb-videos/1183179274071114.jpg"
     },
     {
@@ -71,6 +79,7 @@
       "title": "",
       "date": "2026-12-21",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1926025185489489.jpg"
     },
     {
@@ -79,6 +88,7 @@
       "title": "",
       "date": "2026-12-19",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/2354033208513949.jpg"
     },
     {
@@ -87,6 +97,7 @@
       "title": "",
       "date": "2026-12-16",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1750625893090302.jpg"
     },
     {
@@ -95,6 +106,7 @@
       "title": "",
       "date": "2026-12-12",
       "portrait": true,
+      "ratio": 0.5625,
       "thumb": "fb-videos/1630147731712519.jpg"
     }
   ]
