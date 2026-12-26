@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, MessageCircle, SkipForward, X } from 'lucide-react';
 import { ContentRepository } from '../../../data/repositories/contentRepository';
-import { videoTitle } from '../../../data/content/videos';
+import { videoRatio, videoTitle } from '../../../data/content/videos';
 import { track } from '../../analytics';
 import type { Video } from '../../hooks/useVideos';
 import { useLang } from '../../i18n/lang';
@@ -14,6 +14,8 @@ const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => voi
   const { lang, tx } = useLang();
   const contact = ContentRepository.getContact();
   const video = videos[i];
+  const ratio = videoRatio(video);
+  const maxWidth = ratio < 0.7 ? 405 : ratio < 1.3 ? 640 : 960;
   const title = videoTitle(video, lang) || tx('InTaxBD video');
 
   useEffect(() => {
@@ -34,7 +36,7 @@ const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => voi
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="m-auto max-h-none max-w-none overflow-visible bg-transparent p-0 text-left backdrop:bg-black/80"
-      style={{ width: video.portrait ? 'min(92vw, 405px, calc((100dvh - 220px) * 9 / 16))' : 'min(94vw, 960px, calc((100dvh - 220px) * 16 / 9))' }}
+      style={{ width: `min(94vw, ${maxWidth}px, calc((100dvh - 220px) * ${ratio}))` }}
     >
       <div className="mb-3 flex items-center justify-between gap-3 text-white">
         <p data-no-translate className="line-clamp-2 min-w-0 pt-1 text-[15px] font-semibold leading-normal">{title}</p>
@@ -42,8 +44,8 @@ const VideoPlayer: React.FC<{ videos: Video[]; start: number; onClose: () => voi
           <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
-      <div className={`overflow-hidden rounded-xl bg-black ${video.portrait ? 'aspect-[9/16]' : 'aspect-video'}`}>
-        <FacebookVideo key={video.id} url={video.url} title={title} portrait={video.portrait} onEnd={() => videos.length > 1 && next()} />
+      <div className="overflow-hidden rounded-xl bg-black" style={{ aspectRatio: ratio }}>
+        <FacebookVideo key={video.id} url={video.url} title={title} ratio={ratio} onEnd={() => videos.length > 1 && next()} />
       </div>
       <div className="mt-3 flex gap-2">
         <a href={`https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(ask)}`} target="_blank" rel="noopener" className={`${action} bg-leaf text-[#0E1B33]`}>

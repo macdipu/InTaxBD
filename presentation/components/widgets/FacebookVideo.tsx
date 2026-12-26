@@ -36,7 +36,7 @@ let count = 0;
 // Facebook's page forbids sound until the visitor taps inside its frame, so a button of ours cannot turn it on.
 // Instead a label asks for a tap on the video: the first tap pauses it, and we answer by resuming with sound.
 // If the SDK is blocked or slow, the plain embed is shown.
-const FacebookVideo: React.FC<{ url: string; title: string; portrait?: boolean; onEnd: () => void }> = ({ url, title, portrait, onEnd }) => {
+const FacebookVideo: React.FC<{ url: string; title: string; ratio: number; onEnd: () => void }> = ({ url, title, ratio, onEnd }) => {
   const box = useRef<HTMLDivElement>(null);
   const end = useRef(onEnd);
   end.current = onEnd;
@@ -92,7 +92,7 @@ const FacebookVideo: React.FC<{ url: string; title: string; portrait?: boolean; 
   }, [url]);
 
   if (plain) {
-    const [w, h] = portrait ? [405, 720] : [1280, 720];
+    const [w, h] = [Math.round(720 * ratio), 720];
     return (
       <iframe
         src={`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=true&width=${w}&height=${h}`}

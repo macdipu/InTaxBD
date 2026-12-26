@@ -87,6 +87,7 @@ const fromFacebook = async () => {
       title: titleOf(post.message) || titleOf(v.title),
       date: post.created_time?.slice(0, 10) ?? null,
       portrait: Boolean(img && img.height > img.width),
+      ratio: img?.width && img?.height ? Number((img.width / img.height).toFixed(4)) : null, // sizes the player
       cover: await coverOf(id, img?.src),
     };
   }));

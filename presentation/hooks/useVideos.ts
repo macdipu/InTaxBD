@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { MANUAL_VIDEOS, orderVideos } from '../../data/content/videos';
 
-export interface Video { id: string; url: string; title: string; titleBn?: string; date?: string | null; portrait?: boolean; thumb?: string | null }
+export interface Video { id: string; url: string; title: string; titleBn?: string; date?: string | null; portrait?: boolean; ratio?: number | null; thumb?: string | null }
 
 const idOf = (url: string) => url.match(/(\d{6,})\/?(?:[?#].*)?$/)?.[1] ?? url;
 const manual: Video[] = MANUAL_VIDEOS.map((v) => ({ ...v, id: idOf(v.url) }));

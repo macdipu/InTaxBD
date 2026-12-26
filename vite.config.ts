@@ -65,7 +65,7 @@ const staticRoutes = () => ({
               .join('')
           : '';
       // Home lists the gallery's videos as plain links, matching what the page shows.
-      const fetched: { id?: string; url: string; title: string; titleBn?: string }[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'public/fb-videos.json'), 'utf8')).items;
+      const fetched: { id?: string; url: string; title: string; titleBn?: string; date?: string | null }[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'public/fb-videos.json'), 'utf8')).items;
       const vids = kind === 'home' ? [...MANUAL_VIDEOS, ...orderVideos(fetched)].filter((v) => videoTitle(v, lang)) : [];
       const videos = vids.length
         ? `<h2>${esc(tr('Tax questions, answered on video'))}</h2><ul>${vids.map((v) => `<li><a href="${esc(v.url)}">${esc(videoTitle(v, lang))}</a></li>`).join('')}</ul>`
