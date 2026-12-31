@@ -15,8 +15,10 @@ const pad = (n: number) => String(Math.max(0, n)).padStart(2, '0');
 const DeadlineChip: React.FC = () => {
   const fallback = ContentRepository.getDeadline();
   const feed = useNbrFeed();
-  const official = feed?.deadline ?? null;
+  // Ignore a feed date older than ours, so a stale notice cannot undo an extension.
+  const official = feed?.deadline && feed.deadline.date >= fallback.date ? feed.deadline : null;
   const d = official ?? fallback;
+  const extendedFrom = fallback.extendedFrom;
   const reduce = usePrefersReducedMotion();
 
   const end = new Date(`${d.date}T23:59:59+06:00`).getTime();
@@ -34,7 +36,8 @@ const DeadlineChip: React.FC = () => {
   const mins = Math.floor((left % 3600000) / 60000);
   const secs = Math.floor((left % 60000) / 1000);
 
-  const start = SEASON_START(end);
+  // After an extension the bar restarts from the original deadline.
+  const start = extendedFrom ? new Date(`${extendedFrom.date}T23:59:59+06:00`).getTime() : SEASON_START(end);
   const progress = Math.min(1, Math.max(0, (now - start) / (end - start)));
   const startBy = new Date(end - 2 * 86400000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 
@@ -56,7 +59,7 @@ const DeadlineChip: React.FC = () => {
       <div className="flex items-center justify-between gap-3 border-b border-rule bg-ink px-3.5 py-2 text-[12px] font-semibold text-[rgb(var(--c-on-ink))]">
         <span className="flex items-center gap-2">
           <span className={`h-2 w-2 rounded-full ${accent} ${mood.tone === 'hot' ? 'animate-pulse' : ''}`} aria-hidden="true" />
-          {passed ? 'Deadline passed' : 'Return deadline'}
+          {passed ? 'Deadline passed' : extendedFrom ? 'Extended deadline' : 'Return deadline'}
         </span>
         <span>{d.label}</span>
       </div>
@@ -79,7 +82,7 @@ const DeadlineChip: React.FC = () => {
           <span className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface bg-ink shadow" style={{ left: `${progress * 100}%` }} />
         </div>
         <div className="mt-1.5 flex justify-between text-[11px] text-muted" aria-hidden="true">
-          <span>Season opens</span>
+          <span>{extendedFrom ? `Season ended ${extendedFrom.label}` : 'Season opens'}</span>
           <span>{d.label}</span>
         </div>
 

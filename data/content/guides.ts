@@ -4,7 +4,12 @@ import { TAX_RULES } from '../../domain/tax/bangladeshTax';
 // Numbers come from TAX_RULES, so the guides and the calculator always agree.
 
 // Individual return deadline, set by the site owner. Lives here so the build step can read it without the app's asset imports.
-export const DEADLINE = { date: '2026-12-31', label: '31 December 2026' };
+// `extendedFrom` is the original date when the NBR gives more time. Remove it when there is no extension.
+export const DEADLINE: { date: string; label: string; extendedFrom?: { date: string; label: string } } = {
+  date: '2027-01-31',
+  label: '31 January 2027',
+  extendedFrom: { date: '2026-12-31', label: '31 December 2026' },
+};
 
 export type Block = { p: string } | { ul: string[] } | { note: string };
 
