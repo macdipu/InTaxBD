@@ -82,7 +82,7 @@ const DeadlineChip: React.FC = () => {
           <span className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-surface bg-ink shadow" style={{ left: `${progress * 100}%` }} />
         </div>
         <div className="mt-1.5 flex justify-between text-[11px] text-muted" aria-hidden="true">
-          <span>{extendedFrom ? `Season ended ${extendedFrom.label}` : 'Season opens'}</span>
+          <span>{extendedFrom ? 'Season ends' : 'Season opens'}</span>
           <span>{d.label}</span>
         </div>
 
